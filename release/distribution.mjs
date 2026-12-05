@@ -4,6 +4,7 @@ export const owners = Object.freeze({
   SentinelHUD: 'MarshalTitan/SentinelHUD',
   ClassySentinel: 'MarshalTitan/ClassySentinel', SentinelProfiles: 'MarshalTitan/SentinelProfiles',
   SentinelRelay: 'MarshalTitan/SentinelRelay', SentinelHub: 'MarshalTitan/SentinelHub',
+  SentinelTrain: 'MarshalTitan/SentinelTrain-Releases',
 });
 export function versionParts(version) {
   if (!/^\d+\.\d+\.\d+\.\d+$/.test(version)) throw new Error('Expected four-part numeric version');

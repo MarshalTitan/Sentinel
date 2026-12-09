@@ -1,0 +1,28 @@
+[
+  {
+    "Author": "MarshalTitan",
+    "Name": "Sentinel Leves",
+    "Punchline": "Run selected kill-enemies battleleves.",
+    "Description": "Validation build for Rurubana battleleves in Northern Thanalan. Uses vnavmesh and supports an optional BossMod rotation.",
+    "InternalName": "SentinelLeves",
+    "AssemblyVersion": "0.1.0.0",
+    "TestingAssemblyVersion": "0.1.0.0",
+    "DalamudApiLevel": 15,
+    "TestingDalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/MarshalTitan/Sentinel/tree/sentinel-leves-preview/previews/sentinel-leves",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/sentinel-leves-preview/previews/sentinel-leves/0.1.0.0/SentinelLeves.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/sentinel-leves-preview/previews/sentinel-leves/0.1.0.0/SentinelLeves.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/sentinel-leves-preview/previews/sentinel-leves/0.1.0.0/SentinelLeves.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "IsAvailableForTesting": true,
+    "Tags": [
+      "sentinel",
+      "levequests",
+      "battleleves"
+    ],
+    "DownloadCount": 0,
+    "LastUpdate": 1796794477
+  }
+]

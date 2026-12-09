@@ -40,5 +40,11 @@
     "repository": "SentinelTrain-Releases",
     "branch": "main",
     "internalName": "SentinelTrain"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelLeves",
+    "branch": "main",
+    "internalName": "SentinelLeves"
   }
 ]

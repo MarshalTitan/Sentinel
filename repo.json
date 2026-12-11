@@ -146,8 +146,8 @@
     "Author": "MTitan",
     "Name": "Sentinel Hub",
     "InternalName": "SentinelHub",
-    "AssemblyVersion": "0.10.0.1",
-    "TestingAssemblyVersion": "0.10.0.1",
+    "AssemblyVersion": "0.10.0.2",
+    "TestingAssemblyVersion": "0.10.0.2",
     "Description": "Sentinel ecosystem control center with health/dependency checks, sanitized diagnostics, compatibility protection, passive player inspection and collections and recent activity. Other Sentinel plugins remain independent.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/MarshalTitan/SentinelHub",
@@ -162,10 +162,10 @@
     "LoadSync": true,
     "Punchline": "Optional Sentinel ecosystem control center.",
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelHub/main/assets/icon.png",
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.1/SentinelHub.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.1/SentinelHub.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.1/SentinelHub.zip",
-    "LastUpdate": 1796962154
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.2/SentinelHub.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.2/SentinelHub.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.10.0.2/SentinelHub.zip",
+    "LastUpdate": 1796967009
   },
   {
     "Author": "MTitan",
@@ -182,16 +182,16 @@
       "Sentinel"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelTrain-Releases/main/assets/icon.png",
-    "AssemblyVersion": "0.1.0.3",
-    "TestingAssemblyVersion": "0.1.0.3",
+    "AssemblyVersion": "0.1.0.4",
+    "TestingAssemblyVersion": "0.1.0.4",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.3/SentinelTrain.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.3/SentinelTrain.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.3/SentinelTrain.zip",
-    "LastUpdate": 1796591115
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.4/SentinelTrain.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.4/SentinelTrain.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.4/SentinelTrain.zip",
+    "LastUpdate": 1796966967
   },
   {
     "Author": "MarshalTitan",

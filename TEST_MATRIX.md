@@ -2,6 +2,8 @@
 
 ## Compact UI acceptance
 
+For crest changes, construct the affected plugin or settings window from an assembly loaded from memory. Use the DLL location reported by Dalamud to find the bundled icon and verify that an unavailable path uses the fallback. Validate startup separately in the live client.
+
 | Scope | Automated validation | Remaining in-game check |
 |---|---|---|
 | Shared header | Native ImGui slider input, drag isolation, collapse/restore, and viewport sizing at multiple UI scales | Change opacity, drag the title, minimize and restore, then reload to confirm each plugin retains its own value |

@@ -1,5 +1,21 @@
 # Sentinel Ecosystem
 
+## Compact UI releases
+
+| Component | Version |
+|---|---|
+| [SentinelCore](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.4.1.6) | 0.4.1.6 |
+| [S Rank Sentinel](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.7.82.0) | 0.7.82.0 |
+| [Classy Sentinel](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.6.4) | 0.8.6.4 |
+| [Sentinel Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.1.18) | 0.2.1.18 |
+| [Sentinel Relay](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.13) | 0.5.0.13 |
+| [Sentinel HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.9.9) | 0.8.9.9 |
+| [Sentinel Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.10.0.3) | 0.10.0.3 |
+| [Sentinel Train](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.4) | 0.1.0.4 |
+| [Sentinel Leves](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.0.1) | 0.1.0.1 |
+
+The [current catalog](repo.json) owns live versions. See the [test matrix](TEST_MATRIX.md) for the in-game checklist.
+
 > NAVIGATION DELIVERY - 27 November 2026: shared Modern presentation and the focused SRank panel polish are published in Core 0.4.1.3, SRank 0.7.79.0, HUD 0.8.9.7, Hub 0.9.0.5, Profiles 0.2.1.17, Classy 0.8.6.3 and Relay stable 0.5.0.12. Gameplay/services remain unchanged; native automated UI validation is distinct from in-game acceptance. See [versions, scope and validation](docs/NAVIGATION_POLISH.md).
 
 > CURRENT SUPPORT OVERRIDE - 21 November 2026: PvPSentinel, SentinelHunts, SentinelRemote and MinionFrontline are retired and unsupported. Older dated versions, procedures and acceptance records below are historical evidence, not installation or future-publication instructions. See [retirement status](docs/RETIREMENTS.md). Existing supported plugin behavior and Relay remote capabilities are preserved.

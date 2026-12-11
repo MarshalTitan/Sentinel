@@ -1,5 +1,15 @@
 # Test Matrix
 
+## Compact UI acceptance
+
+| Scope | Automated validation | Remaining in-game check |
+|---|---|---|
+| Shared header | Native ImGui slider input, drag isolation, collapse/restore, and viewport sizing at multiple UI scales | Change opacity, drag the title, minimize and restore, then reload to confirm each plugin retains its own value |
+| Visual presentation | Build validation and native card/collection fixtures for wrapped labels and enabled/disabled actions | Check crests, header controls, focus and tooltips in narrow and wide windows across both available themes |
+| Hub | Policy and native rendering fixtures for plugin actions, Profiles state, collection layout and window controls | Confirm a matched profile, induce drift, and open a long-named Fashion Accessory from its row |
+| HUD and Train | HUD native layout and configuration suites; Train Windows build and inherited tests | Confirm HUD settings opacity leaves gameplay HUD opacity independent. Check Train opacity with a Glasswork glass theme |
+| Distribution | Versioned ZIPs, immutable package pins, child catalog promotion and public asset verification | Update via the Sentinel repository and confirm the Leves crest in the installer and header |
+
 > NAVIGATION DELIVERY - 27 November 2026: shared Modern presentation and the focused SRank panel polish are published in Core 0.4.1.3, SRank 0.7.79.0, HUD 0.8.9.7, Hub 0.9.0.5, Profiles 0.2.1.17, Classy 0.8.6.3 and Relay stable 0.5.0.12. Gameplay/services remain unchanged; native automated UI validation is distinct from in-game acceptance. See [versions, scope and validation](docs/NAVIGATION_POLISH.md).
 
 > CURRENT SUPPORT OVERRIDE - 21 November 2026: PvPSentinel, SentinelHunts, SentinelRemote and MinionFrontline are retired and unsupported. Older dated versions, procedures and acceptance records below are historical evidence, not installation or future-publication instructions. See [retirement status](docs/RETIREMENTS.md). Existing supported plugin behavior and Relay remote capabilities are preserved.

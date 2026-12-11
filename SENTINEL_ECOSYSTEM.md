@@ -9,7 +9,7 @@
 | [Classy Sentinel](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.6.4) | 0.8.6.4 |
 | [Sentinel Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.1.18) | 0.2.1.18 |
 | [Sentinel Relay](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.13) | 0.5.0.13 |
-| [Sentinel HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.9.8) | 0.8.9.8 |
+| [Sentinel HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.9.9) | 0.8.9.9 |
 | [Sentinel Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.10.0.3) | 0.10.0.3 |
 | [Sentinel Train](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.4) | 0.1.0.4 |
 | [Sentinel Leves](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.0.1) | 0.1.0.1 |

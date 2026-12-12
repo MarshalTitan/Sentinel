@@ -219,5 +219,31 @@
     "DownloadCount": 0,
     "LastUpdate": 1797002703,
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelLeves/main/assets/leves-crest.png"
+  },
+  {
+    "Author": "MTitan",
+    "Name": "Sentinel Scheduler",
+    "InternalName": "SentinelScheduler",
+    "AssemblyVersion": "0.1.0.0",
+    "Punchline": "Plan fishing windows and activities between them.",
+    "Description": "Plan Big Fish windows, forecast Coral Manta voyages and monitor PvP downtime. This preview does not start or switch activities. Open with /sscheduler.",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "LoadPriority": 0,
+    "RepoUrl": "https://github.com/MarshalTitan/Sentinel",
+    "Tags": [
+      "sentinel",
+      "fishing",
+      "scheduling"
+    ],
+    "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
+    "TestingAssemblyVersion": "0.1.0.0",
+    "TestingDalamudApiLevel": 15,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.0.0/SentinelScheduler.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.0.0/SentinelScheduler.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.0.0/SentinelScheduler.zip",
+    "LastUpdate": 1797116696
   }
 ]

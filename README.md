@@ -18,8 +18,13 @@ reconciled.
 
 Each installable plugin repository owns its authoritative `repo.json`, release ZIP, icon, version,
 Dalamud API level, description, tags, and other plugin-specific metadata. The current catalog
-contains only SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD and
-SentinelHub. See [retired projects and installation safeguards](docs/RETIREMENTS.md).
+contains only SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD,
+SentinelHub, SentinelTrain, SentinelLeves and SentinelScheduler. See [retired projects and installation safeguards](docs/RETIREMENTS.md).
+
+Sentinel Scheduler publishes its binary, icon and authoritative manifest on the
+[`scheduler-releases` branch](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases).
+The source remains private. Install **Sentinel Scheduler** in Dalamud and use `/sscheduler`
+to plan fishing windows and monitor activity. Automatic switching is disabled in 0.1.0.0.
 
 This central repository owns:
 
@@ -145,4 +150,4 @@ configuration continuity is tied to its unchanged `InternalName`.
 
 ## Supported projects and retirements
 
-The supported installable plugins are SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD and SentinelHub. SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.
+The supported installable plugins are SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelTrain, SentinelLeves and SentinelScheduler. SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.

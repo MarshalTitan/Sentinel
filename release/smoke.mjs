@@ -16,10 +16,17 @@ for (const { name, repository, deferred } of targets) {
   if (deferred || repository === 'MarshalTitan/Sentinel') {
     // A PR cannot publish its catalog before merge. Validate its exact public child and assets instead.
     const record = registry.find(value => value.internalName === name);
-    const payload = await json('https://api.github.com/repos/' + repository + '/contents/repo.json?ref=' +
-      encodeURIComponent(record.branch));
-    const child = decodeContentsResponse(payload, name);
-    const expected = requireCandidateChild(child, entry(candidate, name));
+    const expected = entry(candidate, name);
+    if (repository === 'MarshalTitan/Sentinel') {
+      // Verify the public branch directly, just as the child repositories verify their main feeds.
+      const feed = 'https://raw.githubusercontent.com/' + repository + '/' + encodeURIComponent(record.branch) + '/repo.json';
+      await waitForCatalog({ read: () => json(feed + '?smoke=' + Date.now()), expected,
+        timeoutMs: 300000, intervalMs: 10000, log: console.log });
+    } else {
+      const payload = await json('https://api.github.com/repos/' + repository + '/contents/repo.json?ref=' +
+        encodeURIComponent(record.branch));
+      requireCandidateChild(decodeContentsResponse(payload, name), expected);
+    }
     validateEntry(expected, record);
     await verifyEntryAssets(expected);
     if (!deferred) {

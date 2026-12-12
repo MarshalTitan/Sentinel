@@ -24,7 +24,7 @@ SentinelHub, SentinelTrain, SentinelLeves and SentinelScheduler. See [retired pr
 Sentinel Scheduler publishes its binary, icon and authoritative manifest on the
 [`scheduler-releases` branch](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases).
 The source remains private. Install **Sentinel Scheduler** in Dalamud and use `/sscheduler`
-to plan fishing windows and monitor activity. Automatic switching is disabled in 0.1.0.0.
+to track fishing windows and supervise Frontline and WahTools requests. Each request requires confirmation.
 
 This central repository owns:
 

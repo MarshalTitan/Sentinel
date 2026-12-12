@@ -90,6 +90,9 @@ export async function waitForCatalog({ read, expected, timeoutMs, intervalMs = 6
 export function registeredOwners(registry) {
   return registry.map(record => {
     const repository = record.owner + '/' + record.repository;
+    // Scheduler's public manifest is read-only for the child publisher.
+    if (record.internalName === 'SentinelScheduler' && repository === 'MarshalTitan/Sentinel' &&
+        record.branch === 'scheduler-releases') return [record.internalName, repository];
     if (owners[record.internalName] !== repository) throw new Error('Unapproved registered ownership');
     return [record.internalName, repository];
   });

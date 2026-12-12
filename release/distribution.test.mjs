@@ -126,3 +126,11 @@ test('deferred candidate still requires exact authoritative child metadata', () 
   assert.throws(() => requireCandidateChild([], expected));
   assert.throws(() => requireCandidateChild([expected, expected], expected));
 });
+
+test('Scheduler reads its release branch without authorizing central manifest writes', () => {
+  const record = { owner: 'MarshalTitan', repository: 'Sentinel', branch: 'scheduler-releases', internalName: 'SentinelScheduler' };
+  assert.deepEqual(registeredOwners([record]), [['SentinelScheduler', 'MarshalTitan/Sentinel']]);
+  assert.throws(() => registeredOwners([{ ...record, branch: 'main' }]));
+  assert.throws(() => registeredOwners([{ ...record, repository: 'SentinelHub' }]));
+  assert.throws(() => contract('MarshalTitan/Sentinel', record.internalName, '0.1.0.0', 'v0.1.0.0'));
+});

@@ -46,5 +46,11 @@
     "repository": "SentinelLeves",
     "branch": "main",
     "internalName": "SentinelLeves"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "Sentinel",
+    "branch": "scheduler-releases",
+    "internalName": "SentinelScheduler"
   }
 ]

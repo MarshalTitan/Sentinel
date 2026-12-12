@@ -1,7 +1,17 @@
 # Sentinel Scheduler
 
-Install **Sentinel Scheduler** from the [Marshal Titan Dalamud catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json). Open it with `/sscheduler` and select Start to monitor your schedule.
+Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud and open `/sscheduler`. Version 0.1.1.0 includes SentinelCore. The chevron between opacity and close minimizes to a status strip. Restore it to see the same page.
 
-This preview plans Big Fish windows, forecasts Coral Manta registrations and shows PvP downtime. Activity switching is disabled. The two SentinelCore libraries are included.
+## Set up a supervised session
 
-This branch holds the public distribution files. The central catalog reads the Scheduler manifest from this branch.
+1. Under Fishing, leave the fish you need checked. The eight included forecasts run locally. Clear caught targets yourself. Mark Coral Manta caught separately. Keep the default 45-minute buffers or adjust either one.
+2. In Auto PvP Series Grind select Frontline and set your Series goal. In WahTools configure your fishing gear, bait and Indigo route. Configure both providers to avoid independent repeat jobs that could overlap.
+3. Start Scheduler. The Dashboard checks for clear duty and queue flags, an idle WahTools signal and a gap in the forecast. Confirm the provider is stopped and the chosen mode is correct before requesting Frontline.
+4. At the cutoff, if an automated match is running and finish is **off**, use Finish after this match once. If finish is already on, leave it alone. Handle a pending queue in game. Wait for the duty to end and verify the PvP plugin has stopped with no requeue.
+5. Confirm the target before sending a single catch request. For Coral Manta, verify the correct Indigo voyage in WahTools. A boat request becomes available only during the registration window. A provider can reject a request. Verify travel, boarding and catches in the game.
+6. When fishing is done, mark the fish caught or let the window close. The next Frontline prompt requires clear conditions and five seconds of idle observations.
+
+Start, Pause and Stop control Scheduler. They do not stop a task already running in another plugin. Every provider request needs your confirmation. No unattended switching is enabled. The command buttons target Auto PvP Series Grind 2.18.1.0 and WahTools 20.0.0.92.
+
+Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://github.com/icykoneko/ff14-fish-tracker-app/tree/f5a51e5d3eb0eccb9a5e25899397e0d9cb5a6f66) under the included MIT license. No network requests or account data are needed for forecasts.
+

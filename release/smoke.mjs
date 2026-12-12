@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { entry, verificationTargets, requireCandidateChild } from './distribution.mjs';
+import { entry, verificationTargets, requireCandidateChild, waitForCatalog } from './distribution.mjs';
 import { decodeContentsResponse, validateEntry, verifyEntryAssets } from '../generator/catalog.mjs';
 const registry = JSON.parse(readFileSync('generator/plugins.json', 'utf8'));
 const candidate = JSON.parse(readFileSync('repo.json', 'utf8'));
@@ -9,7 +9,8 @@ async function json(url) {
   if (!response.ok) throw new Error('Distribution endpoint unavailable: ' + response.status);
   return response.json();
 }
-const published = await json('https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json?smoke=' + Date.now());
+const readPublished = () => json('https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json?smoke=' + Date.now());
+const published = await readPublished();
 const targets = verificationTargets(registry, candidate, published, process.env.GITHUB_EVENT_NAME === 'pull_request');
 for (const { name, repository, deferred } of targets) {
   if (deferred || repository === 'MarshalTitan/Sentinel') {
@@ -22,7 +23,8 @@ for (const { name, repository, deferred } of targets) {
     validateEntry(expected, record);
     await verifyEntryAssets(expected);
     if (!deferred) {
-      requireCandidateChild(published, expected);
+      // The first response can still predate a newly merged release.
+      await waitForCatalog({ read: readPublished, expected, timeoutMs: 300000, intervalMs: 10000, log: console.log });
       console.log('Verified public release branch, assets and central catalog for ' + name);
       continue;
     }

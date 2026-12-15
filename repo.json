@@ -199,15 +199,15 @@
     "Punchline": "Run selected kill-enemies battleleves.",
     "Description": "Validation build for Rurubana battleleves in Northern Thanalan. Uses vnavmesh and supports an optional BossMod rotation.",
     "InternalName": "SentinelLeves",
-    "AssemblyVersion": "0.1.0.2",
-    "TestingAssemblyVersion": "0.1.0.2",
+    "AssemblyVersion": "0.1.0.3",
+    "TestingAssemblyVersion": "0.1.0.3",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/MarshalTitan/SentinelLeves",
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.2/SentinelLeves.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.2/SentinelLeves.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.2/SentinelLeves.zip",
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.3/SentinelLeves.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.3/SentinelLeves.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.1.0.3/SentinelLeves.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IsAvailableForTesting": true,
@@ -217,14 +217,14 @@
       "battleleves"
     ],
     "DownloadCount": 0,
-    "LastUpdate": 1797002703,
+    "LastUpdate": 1797311454,
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelLeves/main/assets/leves-crest.png"
   },
   {
     "Author": "MTitan",
     "Name": "Sentinel Scheduler",
     "InternalName": "SentinelScheduler",
-    "AssemblyVersion": "0.1.1.0",
+    "AssemblyVersion": "0.1.1.1",
     "Punchline": "Plan fishing windows and activities between them.",
     "Description": "Track eight Big Fish and Coral Manta. Get preparation alerts and supervise Frontline and WahTools handoffs. Open with /sscheduler. Unattended switching is disabled.",
     "ApplicableVersion": "any",
@@ -237,13 +237,13 @@
       "scheduling"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
-    "TestingAssemblyVersion": "0.1.1.0",
+    "TestingAssemblyVersion": "0.1.1.1",
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.0/SentinelScheduler.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.0/SentinelScheduler.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.0/SentinelScheduler.zip",
-    "LastUpdate": 1797118459
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
+    "LastUpdate": 1797311479
   }
 ]

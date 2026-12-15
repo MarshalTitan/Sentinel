@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          echo '87ffe8e74211809ff6b6b7602e80910ef7c0e9f3bf8549a416cd1672f0b88ca3  SentinelScheduler.zip' | sha256sum -c -
+          echo '17e89439bb38163449b265c505903509239da95283075bd9627963a852641a6a  SentinelScheduler.zip' | sha256sum -c -
           unzip -t SentinelScheduler.zip
-          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.0" and .DalamudApiLevel==15'
-          gh release create v0.1.1.0 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.0' --notes 'Install Sentinel Scheduler through the Marshal Titan Dalamud catalog. Open with /sscheduler. Adds minimize and restore, eight local Big Fish forecasts, 45-minute prep alerts, and supervised Frontline and WahTools requests. Automatic switching remains disabled.' --latest=false
-          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.0/SentinelScheduler.zip' -o /tmp/check.zip
+          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.1" and .DalamudApiLevel==15'
+          gh release create v0.1.1.1 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.1' --notes 'Ctrl+click the opacity slider to enter a whole percentage from 20 to 100, or drag as before. Settings backgrounds follow the slider while buttons, switches and menu options fade at half the rate.' --latest=false
+          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip' -o /tmp/check.zip
           cmp SentinelScheduler.zip /tmp/check.zip

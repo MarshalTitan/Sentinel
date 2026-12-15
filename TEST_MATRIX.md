@@ -6,11 +6,12 @@ For crest changes, construct the affected plugin or settings window from an asse
 
 | Scope | Automated validation | Remaining in-game check |
 |---|---|---|
-| Shared header | Native ImGui slider input, drag isolation, collapse/restore, native dropdown and custom control alpha, and configuration round-trips | Set the slider to 20%, open a dropdown, and check text legibility at 60% foreground opacity. Drag, minimize, restore, and reload in each available theme |
+| Shared header | Native ImGui drag and Ctrl+click entry at four scales and two widths, clamping to 20–100, one save per edit, and drag isolation | Enter 37%, press Enter and reload. Drag to a new value, minimize and restore in each available theme. Confirm other windows keep their own settings |
+| Main window opacity | Rendered settings panel, switch tracks in both states, action button, popup and custom control colors at the minimum. Classic and Modern scope cleanup | At 20% background, compare the on and off switches, buttons and open menu options at 60%. Repeat at 50% and 100%, expecting 75% and 100% |
 | Visual presentation | Build validation and native card/collection fixtures for wrapped labels and enabled/disabled actions | Check the green loaded badges, header crests, focus and tooltips across widths and themes |
 | Hub | Policy and native rendering fixtures for plugin actions, Profiles state, collection layout and window controls | Verify the Leves card aligns with the other cards. Confirm a matched profile, induce drift, and open a long-named Fashion Accessory |
 | HUD, Profiles and Train | HUD native layout and configuration suites, Profiles measured control sizing, and Train Windows builds | Check the narrower HUD Elements and Profiles panes at different scales. Test Train opacity with a Glasswork glass theme and confirm HUD gameplay overlays keep their opacity |
-| Distribution | Versioned ZIPs, immutable package pins, child catalog promotion and public asset verification | Update via the Sentinel repository and confirm the Leves crest in the installer and header |
+| Distribution | Versioned ZIPs, immutable package pins, the S Rank crest checksum, child catalog promotion and public asset verification | Update via the Sentinel repository and confirm the S Rank and Leves crests in the installer and header |
 
 > NAVIGATION DELIVERY - 27 November 2026: shared Modern presentation and the focused SRank panel polish are published in Core 0.4.1.3, SRank 0.7.79.0, HUD 0.8.9.7, Hub 0.9.0.5, Profiles 0.2.1.17, Classy 0.8.6.3 and Relay stable 0.5.0.12. Gameplay/services remain unchanged; native automated UI validation is distinct from in-game acceptance. See [versions, scope and validation](docs/NAVIGATION_POLISH.md).
 

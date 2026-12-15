@@ -4,17 +4,20 @@
 
 | Component | Version |
 |---|---|
-| [SentinelCore](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.4.1.7) | 0.4.1.7 |
-| [S Rank Sentinel](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.7.82.2) | 0.7.82.2 |
-| [Classy Sentinel](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.6.6) | 0.8.6.6 |
-| [Sentinel Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.1.20) | 0.2.1.20 |
-| [Sentinel Relay](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.15) | 0.5.0.15 |
-| [Sentinel HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.9.11) | 0.8.9.11 |
-| [Sentinel Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.10.0.4) | 0.10.0.4 |
-| [Sentinel Train](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.5) | 0.1.0.5 |
-| [Sentinel Leves](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.0.2) | 0.1.0.2 |
+| [SentinelCore](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.4.1.8) | 0.4.1.8 |
+| [S Rank Sentinel](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.7.82.3) | 0.7.82.3 |
+| [Classy Sentinel](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.6.7) | 0.8.6.7 |
+| [Sentinel Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.1.21) | 0.2.1.21 |
+| [Sentinel Relay](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.16) | 0.5.0.16 |
+| [Sentinel HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.9.12) | 0.8.9.12 |
+| [Sentinel Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.10.0.6) | 0.10.0.6 |
+| [Sentinel Train](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.6) | 0.1.0.6 |
+| [Sentinel Leves](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.0.3) | 0.1.0.3 |
+| [Sentinel Scheduler](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.1) | 0.1.1.1 |
 
-Loaded plugin cards use a rounded green badge. The main-window slider ranges from 20% to 100%. Controls and dropdowns fade at half the background rate, so a 20% canvas keeps them at 60%. Hub uses the same card layout for Leves as for the other plugins. Profiles and HUD have narrower secondary panes.
+Drag the main window’s opacity slider or Ctrl+click it, enter a whole percentage from 20 to 100, and press Enter. Each plugin saves its own value. The canvas and passive settings panels follow the slider. Buttons, switches, dropdowns, menu options and text lose half as much opacity. A 20% background keeps controls at 60% of their normal opacity. Gameplay overlays retain their own settings.
+
+S Rank Sentinel loads its bundled installer crest in the header. Loaded plugin cards use a rounded green badge. Hub uses the same card layout for Leves as for the other plugins. Profiles and HUD have narrower secondary panes.
 
 The [current catalog](repo.json) owns live versions. See the [test matrix](TEST_MATRIX.md) for the in-game checklist.
 

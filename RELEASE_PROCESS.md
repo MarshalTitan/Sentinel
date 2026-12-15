@@ -2,7 +2,7 @@
 
 ## Compact UI rollout
 
-Consumers pin Core 0.4.1.6 to the published package hashes. Relay uses its stable 0.5 branch for the public ZIP. Train’s public release repository builds its binary and corresponding source, verifies the downloads, and then advances its child manifest. Leves publishes a verified ZIP with its bundled icon before promoting its child manifest. Sentinel reconciles the registered children at the permanent catalog URL.
+Consumers pin Core 0.4.1.8 to the published package hashes. Relay uses its stable 0.5 branch for the public ZIP. Train’s public release repository builds its binary and corresponding source, verifies the downloads, and then advances its child manifest. Leves publishes a verified ZIP with its bundled icon before promoting its child manifest. Scheduler builds and checks its ZIP privately. The public `scheduler-releases` branch verifies that ZIP by hash and publishes it before its child manifest advances. Sentinel reconciles the registered children at the permanent catalog URL.
 
 > NAVIGATION DELIVERY - 27 November 2026: shared Modern presentation and the focused SRank panel polish are published in Core 0.4.1.3, SRank 0.7.79.0, HUD 0.8.9.7, Hub 0.9.0.5, Profiles 0.2.1.17, Classy 0.8.6.3 and Relay stable 0.5.0.12. Gameplay/services remain unchanged; native automated UI validation is distinct from in-game acceptance. See [versions, scope and validation](docs/NAVIGATION_POLISH.md).
 

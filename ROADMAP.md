@@ -2,7 +2,7 @@
 
 ## Hub Readiness follow-up
 
-[Hub 0.11.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.0) ships four optional actions. In-game checks remain open for material consumption, saddlebag returns, meal timing and synced stance recovery. Record results for the tested version and scenario in the [test matrix](TEST_MATRIX.md).
+[Hub 0.11.0.1](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.1) addresses the stall after one extraction and the open-world stance check. In-game verification remains open for several consecutive extractions, saddlebag returns, critical repairs during fishing, meal timing and all four tank jobs before and after sync. Record results in the [test matrix](TEST_MATRIX.md).
 
 ## Compact UI delivery
 

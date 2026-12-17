@@ -1,5 +1,9 @@
 # Release Process
 
+## Hub Readiness fixes, 17 December 2026
+
+[PR #43](https://github.com/MarshalTitan/SentinelHub/pull/43) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50080814596). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/8634c2d9bb4e85c47971c8dfd884261761366fc2) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50081202552) verified the [0.11.0.1 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.1) before promoting the child manifest. The catalog copies the Hub entry unchanged. GitHub reports SHA-256 `55d3a52ed86bfa84c25fef42ffffb8bb50bcaae1007de6bed3dbe8ae38c3bf3b` for the 611,962-byte asset. If an action misbehaves, disable its Auto switch. After an interrupted saddlebag transfer, check both locations.
+
 ## Hub Readiness release, 17 December 2026
 
 [PR #42](https://github.com/MarshalTitan/SentinelHub/pull/42) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005563511). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/337505c6c56d84c2a66d338ef363379821de3b39) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005724343) validates the downloaded [0.11.0.0 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.0) against the tested artifact before updating the child manifest. The central catalog consumes that entry unchanged. GitHub reports SHA-256 `e047b0e50ce556638e074744e9cb01434794636e71539e727e8734b76d57b129` for the 609,132-byte asset. For rollback, disable the individual actions. After an interrupted saddlebag transfer, check both inventory and storage.

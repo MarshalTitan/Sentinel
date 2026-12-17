@@ -1,10 +1,12 @@
 # Architecture
 
-## Readiness actions in Hub 0.11.0.0
+## Readiness actions in Hub 0.11.0.1
 
-The Readiness controller samples on the framework thread. Inventory changes mark a future check due. Equipped repairs, extraction and a selected meal share one inventory subscription. Stance alone needs none. The controller checks stock, unlocks and current conditions before acting. Food, repair and extraction wait for combat to end. Stance recovery requires both Auto Tank Stance and Main Tank.
+The framework thread samples Readiness. Repairs, extraction and a selected meal share one inventory subscription. Bag changes schedule a fresh check. Auto Tank Stance and Main Tank together allow stance recovery, including in combat. Hub checks the synced level and any required unlock, then verifies the current status and adjusted action before activation.
 
-Saddlebag access requires separate opt-in. Hub verifies the temporary inventory slot and gear before extraction, then checks that the original slot is empty before returning the piece. A zone change discards pending slot operations. No additional plugin or network service is required.
+Repairs, food and extraction wait for combat to end. While fishing, Hub may observe critical damage and recheck it when the rod is ready between casts. Extraction runs last. An idle check gates each request by activity, location and duty state. Hub sends the game the gear container and slot, then checks that piece for a spiritbond reset. If a regular slot times out, Hub defers it for one minute.
+
+Saddlebag access and automatic opening have separate switches. Hub verifies the withdrawn piece and the original empty slot before returning gear. A zone change discards pending slot operations. No additional plugin or network service is required.
 
 ## Compact configuration windows
 

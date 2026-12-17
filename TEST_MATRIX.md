@@ -1,18 +1,20 @@
 # Test Matrix
 
-## Hub Readiness 0.11.0.0
+## Hub Readiness 0.11.0.1
 
-[Automated validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005563511) passed 156 policy groups, the native UI suite, extraction selection and inventory subscription checks, and package validation. In-game acceptance remains pending.
+[Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50080814596) passed 160 policy groups, native UI tests, simulated inventory and fishing checks, and package validation. The following in-game checks remain open.
 
 | Scenario | Expected result |
 |---|---|
-| Warning and critical thresholds | A qualifying equipped item triggers self-repair of eligible equipped gear. Insufficient Grade 8 Dark Matter blocks it. Check durability and material counts. |
-| Fully bonded gear | Check equipment, each inventory bag and armoury gear. Only eligible gear yields materia and existing melds remain. |
-| Optional saddlebag transfers | Verify two free slots, one automatic check, user-opened storage and return to the original slot. Occupied destinations and unconfirmed moves must prevent a return. |
+| Warning and critical thresholds | Equipped self-repair requires suitable crafting levels and enough Grade 8 Dark Matter. Check condition and material counts. |
+| Fishing | Only critical damage may trigger repair between casts. Watch for a line out, bite, hook, reel and mooch. Combat blocks repairs everywhere. |
+| Fully bonded gear | After 10 idle seconds in a sanctuary, process six eligible pieces across equipment, inventory and armoury without the extraction list. Verify materia gained, spiritbond reset and intact melds. A stalled slot should let others continue. |
+| Idle checks | Movement resets the delay. Fishing, crafting, gathering, combat, PvP, duties and queues block extraction even with the sanctuary restriction off. |
+| Optional saddlebag transfers | Verify two free slots, manual opening, separate opt-in to open automatically and return to the original empty slot. Check both bags after interruption. |
 | Selected meal | Verify normal and HQ quantities, restocking, missing Well Fed and the change from 120 to 119 seconds. No use during combat. |
-| Stance | Check all four tanks at eligible and ineligible synced levels, off-tank mode, treasure duties and an already active stance. |
+| Stance | Check all four tanks in the open world before and during combat and after level sync. Verify low levels, off-tank mode, treasure duties and an already active stance. |
 
-[Full procedure](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.0/docs/READINESS_COLLECTIONS.md)
+[Full procedure](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.1/docs/READINESS_COLLECTIONS.md)
 
 ## Compact UI acceptance
 

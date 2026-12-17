@@ -1,8 +1,8 @@
 # Sentinel Ecosystem
 
-## Sentinel Hub 0.11.0.1
+## Sentinel Hub 0.11.0.2
 
-Open `/shub` and expand **Readiness → Character checks**. Each automatic action starts off and works independently of its reminder. Choose equipped Repair All, materia extraction, an inventory meal or Main Tank stance recovery. Extraction defaults to 10 idle seconds in a sanctuary and leaves the extraction list closed. Opening saddlebag storage requires a separate choice. [Settings and operating limits](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.1/docs/READINESS_COLLECTIONS.md) cover material costs, fishing and interrupted transfers.
+Open `/shub` and expand **Readiness → Character checks**. Each automatic action starts off and works independently of its reminder. Choose equipped Repair All, materia extraction, an inventory meal or Main Tank stance recovery. Extraction defaults to 10 idle seconds in a sanctuary and leaves the extraction list closed. The panel shows the slot and reason for a failed extraction. Opening saddlebag storage requires a separate choice. [Settings and operating limits](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.2/docs/READINESS_COLLECTIONS.md) cover material costs, fishing and interrupted transfers.
 
 ## Compact UI releases
 

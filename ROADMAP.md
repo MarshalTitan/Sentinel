@@ -2,7 +2,7 @@
 
 ## Hub Readiness follow-up
 
-[Hub 0.11.0.1](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.1) addresses the stall after one extraction and the open-world stance check. In-game verification remains open for several consecutive extractions, saddlebag returns, critical repairs during fishing, meal timing and all four tank jobs before and after sync. Record results in the [test matrix](TEST_MATRIX.md).
+Live testing confirmed that main-tank stance, meals and repairs worked on Hub 0.11.0.1. Extraction reached the slot selection step and timed out. [Hub 0.11.0.2](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.2) adds the missing action. Next, confirm consecutive spiritbond resets, materia gains, intact melds and optional saddlebag returns in game. See the [test matrix](TEST_MATRIX.md).
 
 ## Compact UI delivery
 

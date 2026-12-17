@@ -1,5 +1,9 @@
 # Release Process
 
+## Hub materia extraction, 17 December 2026
+
+[PR #44](https://github.com/MarshalTitan/SentinelHub/pull/44) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50089300041). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/90159ea023da4578700fc436b5e5efd58c0d3a77) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50089638072) verified the [0.11.0.2 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.2) before promoting the child manifest. The central catalog copies the exact Hub entry. GitHub reports SHA-256 `c1b0395c4a7816519ba48e2b0ebdc7e04c105598a71391b72e1e1bcc15d22338` for the 613,407-byte asset. If extraction fails in game, disable Auto Extract Materia and check both bags after any storage transfer. The other three actions remain independent.
+
 ## Hub Readiness fixes, 17 December 2026
 
 [PR #43](https://github.com/MarshalTitan/SentinelHub/pull/43) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50080814596). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/8634c2d9bb4e85c47971c8dfd884261761366fc2) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50081202552) verified the [0.11.0.1 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.1) before promoting the child manifest. The catalog copies the Hub entry unchanged. GitHub reports SHA-256 `55d3a52ed86bfa84c25fef42ffffb8bb50bcaae1007de6bed3dbe8ae38c3bf3b` for the 611,962-byte asset. If an action misbehaves, disable its Auto switch. After an interrupted saddlebag transfer, check both locations.

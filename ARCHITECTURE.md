@@ -1,5 +1,11 @@
 # Architecture
 
+## Readiness actions in Hub 0.11.0.0
+
+The Readiness controller samples on the framework thread. Inventory changes mark a future check due. Equipped repairs, extraction and a selected meal share one inventory subscription. Stance alone needs none. The controller checks stock, unlocks and current conditions before acting. Food, repair and extraction wait for combat to end. Stance recovery requires both Auto Tank Stance and Main Tank.
+
+Saddlebag access requires separate opt-in. Hub verifies the temporary inventory slot and gear before extraction, then checks that the original slot is empty before returning the piece. A zone change discards pending slot operations. No additional plugin or network service is required.
+
 ## Compact configuration windows
 
 Core 0.4.1.6 provides the compact application layout, responsive header and status cards, background opacity control, and bundled crest renderer. Each plugin owns its opacity preference. Classic places the control at the top of the client area below the native title bar. Train retains its Glasswork shell and uses Core for the opacity control and status cards. Hub uses Profiles’ match and drift signals for saved-profile tinting. The main-window setting is independent of HUD modules and floating windows.

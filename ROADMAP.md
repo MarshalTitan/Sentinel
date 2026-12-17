@@ -1,5 +1,9 @@
 # Roadmap
 
+## Hub Readiness follow-up
+
+[Hub 0.11.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.0) ships four optional actions. In-game checks remain open for material consumption, saddlebag returns, meal timing and synced stance recovery. Record results for the tested version and scenario in the [test matrix](TEST_MATRIX.md).
+
 ## Compact UI delivery
 
 The supported plugins use compact headers and navigation, independent background opacity, and their bundled crests. Hub also has compact status and collection rows. The remaining acceptance step is the in-game visual and restart pass in the [test matrix](TEST_MATRIX.md).

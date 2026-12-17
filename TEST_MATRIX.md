@@ -1,5 +1,19 @@
 # Test Matrix
 
+## Hub Readiness 0.11.0.0
+
+[Automated validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005563511) passed 156 policy groups, the native UI suite, extraction selection and inventory subscription checks, and package validation. In-game acceptance remains pending.
+
+| Scenario | Expected result |
+|---|---|
+| Warning and critical thresholds | A qualifying equipped item triggers self-repair of eligible equipped gear. Insufficient Grade 8 Dark Matter blocks it. Check durability and material counts. |
+| Fully bonded gear | Check equipment, each inventory bag and armoury gear. Only eligible gear yields materia and existing melds remain. |
+| Optional saddlebag transfers | Verify two free slots, one automatic check, user-opened storage and return to the original slot. Occupied destinations and unconfirmed moves must prevent a return. |
+| Selected meal | Verify normal and HQ quantities, restocking, missing Well Fed and the change from 120 to 119 seconds. No use during combat. |
+| Stance | Check all four tanks at eligible and ineligible synced levels, off-tank mode, treasure duties and an already active stance. |
+
+[Full procedure](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.0/docs/READINESS_COLLECTIONS.md)
+
 ## Compact UI acceptance
 
 For crest changes, construct the affected plugin or settings window from an assembly loaded from memory. Use the DLL location reported by Dalamud to find the bundled icon and verify that an unavailable path uses the fallback. Validate startup separately in the live client.

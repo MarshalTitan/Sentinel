@@ -1,5 +1,9 @@
 # Release Process
 
+## Hub Readiness release, 17 December 2026
+
+[PR #42](https://github.com/MarshalTitan/SentinelHub/pull/42) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005563511). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/337505c6c56d84c2a66d338ef363379821de3b39) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50005724343) validates the downloaded [0.11.0.0 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.0) against the tested artifact before updating the child manifest. The central catalog consumes that entry unchanged. GitHub reports SHA-256 `e047b0e50ce556638e074744e9cb01434794636e71539e727e8734b76d57b129` for the 609,132-byte asset. For rollback, disable the individual actions. After an interrupted saddlebag transfer, check both inventory and storage.
+
 ## Compact UI rollout
 
 Consumers pin Core 0.4.1.8 to the published package hashes. Relay uses its stable 0.5 branch for the public ZIP. Train’s public release repository builds its binary and corresponding source, verifies the downloads, and then advances its child manifest. Leves publishes a verified ZIP with its bundled icon before promoting its child manifest. Scheduler builds and checks its ZIP privately. The public `scheduler-releases` branch verifies that ZIP by hash and publishes it before its child manifest advances. Sentinel reconciles the registered children at the permanent catalog URL.

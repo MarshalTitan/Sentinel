@@ -1,5 +1,9 @@
 # Sentinel Ecosystem
 
+## Sentinel Hub 0.11.0.0
+
+Open `/shub` and expand **Readiness → Character checks**. Each automatic action starts off and works independently of its reminder. Choose equipped Repair All, materia extraction, a meal from inventory or Main Tank stance recovery. [Settings and operating limits](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.0/docs/READINESS_COLLECTIONS.md) cover material costs, the separate saddlebag option and what to check after an interruption.
+
 ## Compact UI releases
 
 | Component | Version |

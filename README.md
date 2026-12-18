@@ -1,6 +1,6 @@
 # Sentinel Scheduler
 
-Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud and open `/sscheduler`. Version 0.1.1.0 includes SentinelCore. The chevron between opacity and close minimizes to a status strip. Restore it to see the same page.
+Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud and open `/sscheduler`. Version 0.1.1.2 adds Modern 3 / Obsidian with an adjustable text size and sidebar. Open **Settings** to choose Modern 2 or Obsidian. Minimize to see the next activity and restore to return to the same page.
 
 ## Set up a supervised session
 

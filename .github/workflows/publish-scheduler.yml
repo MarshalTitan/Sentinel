@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          echo '17e89439bb38163449b265c505903509239da95283075bd9627963a852641a6a  SentinelScheduler.zip' | sha256sum -c -
+          echo '2086a1beaf5c837043c9320f789246715943fa2923f057738e35fe9792ff9cb6  SentinelScheduler.zip' | sha256sum -c -
           unzip -t SentinelScheduler.zip
-          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.1" and .DalamudApiLevel==15'
-          gh release create v0.1.1.1 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.1' --notes 'Ctrl+click the opacity slider to enter a whole percentage from 20 to 100, or drag as before. Settings backgrounds follow the slider while buttons, switches and menu options fade at half the rate.' --latest=false
-          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip' -o /tmp/check.zip
+          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.2" and .DalamudApiLevel==15'
+          gh release create v0.1.1.2 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.2' --notes 'Modern 3 / Obsidian adds a graphite sidebar, adjustable text size and a compact live activity header. Choose Modern 2 or Obsidian in Settings. Provider confirmation, forecasts and activity controls are unchanged.' --latest=false
+          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip' -o /tmp/check.zip
           cmp SentinelScheduler.zip /tmp/check.zip

@@ -3,7 +3,7 @@
     "Author": "MTitan",
     "Name": "Sentinel Scheduler",
     "InternalName": "SentinelScheduler",
-    "AssemblyVersion": "0.1.1.1",
+    "AssemblyVersion": "0.1.1.2",
     "Punchline": "Plan fishing windows and activities between them.",
     "Description": "Track eight Big Fish and Coral Manta. Get preparation alerts and supervise Frontline and WahTools handoffs. Open with /sscheduler. Unattended switching is disabled.",
     "ApplicableVersion": "any",
@@ -16,13 +16,13 @@
       "scheduling"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
-    "TestingAssemblyVersion": "0.1.1.1",
+    "TestingAssemblyVersion": "0.1.1.2",
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "LastUpdate": 1797311479
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "LastUpdate": 1797635871
   }
 ]

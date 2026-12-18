@@ -2,7 +2,7 @@
 
 ## Obsidian follow-up
 
-Confirm readability, in-game texture availability and movement performance on both installations. Expand the [hunt inventory](https://github.com/MarshalTitan/SRankSentinel/blob/v0.8.0.0/docs/Hunt-Artwork-Checklist.csv) beyond one dedicated banner and three portraits. Check the regional crops against the [territory inventory](https://github.com/MarshalTitan/SentinelCore/blob/v0.5.0.1/docs/Territory-art.csv). Big Fish stays unavailable in Hub pending a read-only forecast provider. No additional plugin migration is included in this release.
+The nine plugins now support Obsidian. Check the 350 Hub scenes across 1,126 mapped territories, including shared scenes. Test the 47 S and three SS illustrations against live names and portraits, especially across rapid changes. Prioritize feedback on glyphs, slider contrast, high DPI, overlays and movement frame pacing. Big Fish in Hub still needs a read-only forecast provider.
 
 ## Hub Readiness follow-up
 

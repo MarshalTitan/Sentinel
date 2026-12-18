@@ -2,9 +2,9 @@
 
 ## Obsidian acceptance
 
-Automation covered Core input at 1×, 1.5× and 2×, Hub policies and native windows, S Rank migration, queue, history, tag, SS and recovery cases. Both releases use the same verified Core DLLs. Native ImGui renders used sample states and a software renderer.
+Core passed nine general and twenty UI test groups. Native ImGui checks exercise the nine plugin windows at 1080p, 1440p and 4K with 100%, 125%, 150% and 200% UI scales, narrow and standard widths and both themes. Hub editor checks also cover 85%, 100% and 135% text. Simulated missing and delayed artwork requests kept the cache bounded. The release ZIPs matched all 700 zone textures, 100 hunt textures and 1,126 territory mappings.
 
-In-game checks remain open. One tester should preserve existing settings on upgrade, switch to Obsidian, customize Hub in Ul’dah, change zone and job, then reload. The second should verify a live hunt, source status, queue order, filtering, distance profiles, tagging, history and recovery. Compare artwork on and off, narrow layouts, Ctrl+click opacity, minimize and restore, and movement with each window closed and open.
+In-game acceptance remains open. One tester should update with existing settings, switch themes, save Hub pins, reload and verify the map queue, Party Readiness and Death Recaps. The second should test a new configuration, confirm a live hunt and SS, change filters, tag, inspect history and check recovery. Split the remaining plugins between testers. Check Ctrl+click opacity, minimize and restore, keyboard focus, non-English labels, live texture changes and movement with windows open and closed.
 
 ## Hub Readiness 0.11.0.2
 

@@ -1,5 +1,11 @@
 # Sentinel Ecosystem
 
+## Obsidian across all nine plugins
+
+Each plugin includes [Core 0.5.1.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.5.1.1) and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
+
+In Hub, open **Dashboard → Customize → Add a card** to pin destinations including More pages. Rearrange or remove cards, choose up to four Quick Launch links, then select **Preview** and **Save layout**. **Cancel** discards the draft. **Reset layout** restores the original four widgets and shortcuts when saved. Zone and hunt artwork ships in the owning plugin's normal update and can be switched off. See [release and rollback versions](RELEASE_PROCESS.md).
+
 ## Modern 3 Obsidian, 18 December 2026
 
 [Hub 0.12.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.12.0.0) and [S Rank 0.8.0.0](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.0.0) ship the first Obsidian dashboards. Both plugins remain independent. Select Modern 3 / Obsidian under Appearance in Hub or Theme in S Rank. Existing theme choices stay in place. New installations default to Obsidian. More in Hub and Hunt controls in S Rank retain access to the rest of each plugin.

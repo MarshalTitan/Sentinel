@@ -2,7 +2,9 @@
 
 ## Modern 3 presentation
 
-[Core.UI 0.5.0.1](https://github.com/MarshalTitan/SentinelCore/blob/v0.5.0.1/docs/MODERN_3.md) supplies the shell, responsive cards, typography, graphs and bounded artwork requests. The provider owns texture lifetimes. The two consumers bundle their own verified libraries and retain separate local preferences. Hub samples dashboard readings while visible. S Rank projects controller and history state into its display. Rendering never chooses a destination or submits a tag. Classic and Modern 2 remain available.
+[Core.UI 0.5.1.1](https://github.com/MarshalTitan/SentinelCore/tree/v0.5.1.1/src/SentinelCore.UI) scopes its palette and font handles to the drawing window. The isolated font atlas builds on demand. Canvas labels use the same raster for measurement and a single pixel-aligned draw. Modern 2 keeps its existing tokens. Each plugin stores its own theme and Obsidian text size.
+
+Hub migrates widget order and visibility to stable card identifiers. Editing uses a separate draft and previews are read-only. Local zone and hunt manifests are read once on demand. The provider owns texture lifetimes. Each artwork resolver keeps up to eight shared image requests and reads only the current frame's wrap. Hub uses territory ID. S Rank uses DataId or an already confirmed SS profile, never an inferred target from a zone. Rendering does not start travel, combat or tagging.
 
 ## Readiness actions in Hub 0.11.0.2
 

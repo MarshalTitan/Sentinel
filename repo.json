@@ -146,8 +146,8 @@
     "Author": "MTitan",
     "Name": "Sentinel Hub",
     "InternalName": "SentinelHub",
-    "AssemblyVersion": "0.12.0.0",
-    "TestingAssemblyVersion": "0.12.0.0",
+    "AssemblyVersion": "0.13.0.0",
+    "TestingAssemblyVersion": "0.13.0.0",
     "Description": "Sentinel ecosystem control center with health/dependency checks, sanitized diagnostics, compatibility protection, passive player inspection and collections and recent activity. Other Sentinel plugins remain independent.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/MarshalTitan/SentinelHub",
@@ -162,10 +162,10 @@
     "LoadSync": true,
     "Punchline": "Optional Sentinel ecosystem control center.",
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelHub/main/assets/icon.png",
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.12.0.0/SentinelHub.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.12.0.0/SentinelHub.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.12.0.0/SentinelHub.zip",
-    "LastUpdate": 1797624310
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.13.0.0/SentinelHub.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.13.0.0/SentinelHub.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelHub/releases/download/v0.13.0.0/SentinelHub.zip",
+    "LastUpdate": 1797635900
   },
   {
     "Author": "MTitan",
@@ -182,16 +182,16 @@
       "Sentinel"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelTrain-Releases/main/assets/icon.png",
-    "AssemblyVersion": "0.1.0.16",
-    "TestingAssemblyVersion": "0.1.0.16",
+    "AssemblyVersion": "0.1.0.17",
+    "TestingAssemblyVersion": "0.1.0.17",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.16/SentinelTrain.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.16/SentinelTrain.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.16/SentinelTrain.zip",
-    "LastUpdate": 1797610821
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.17/SentinelTrain.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.17/SentinelTrain.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelTrain-Releases/releases/download/v0.1.0.17/SentinelTrain.zip",
+    "LastUpdate": 1797635898
   },
   {
     "Author": "MarshalTitan",
@@ -224,7 +224,7 @@
     "Author": "MTitan",
     "Name": "Sentinel Scheduler",
     "InternalName": "SentinelScheduler",
-    "AssemblyVersion": "0.1.1.1",
+    "AssemblyVersion": "0.1.1.2",
     "Punchline": "Plan fishing windows and activities between them.",
     "Description": "Track eight Big Fish and Coral Manta. Get preparation alerts and supervise Frontline and WahTools handoffs. Open with /sscheduler. Unattended switching is disabled.",
     "ApplicableVersion": "any",
@@ -237,13 +237,13 @@
       "scheduling"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
-    "TestingAssemblyVersion": "0.1.1.1",
+    "TestingAssemblyVersion": "0.1.1.2",
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.1/SentinelScheduler.zip",
-    "LastUpdate": 1797311479
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.2/SentinelScheduler.zip",
+    "LastUpdate": 1797635871
   }
 ]

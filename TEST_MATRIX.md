@@ -1,5 +1,11 @@
 # Test Matrix
 
+## Obsidian acceptance
+
+Automation covered Core input at 1×, 1.5× and 2×, Hub policies and native windows, S Rank migration, queue, history, tag, SS and recovery cases. Both releases use the same verified Core DLLs. Native ImGui renders used sample states and a software renderer.
+
+In-game checks remain open. One tester should preserve existing settings on upgrade, switch to Obsidian, customize Hub in Ul’dah, change zone and job, then reload. The second should verify a live hunt, source status, queue order, filtering, distance profiles, tagging, history and recovery. Compare artwork on and off, narrow layouts, Ctrl+click opacity, minimize and restore, and movement with each window closed and open.
+
 ## Hub Readiness 0.11.0.2
 
 [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50089300041) passed 160 policy groups, native UI tests, simulated inventory and fishing checks, and package validation. The new tests exercise six selections and self-targeted actions, rejected requests, delayed updates and retry timing. In-game testing on 0.11.0.1 confirmed basic stance, food and repair operation and reproduced the extraction timeout. Verify extraction on 0.11.0.2 and keep the other scenarios for regression testing.

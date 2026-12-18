@@ -1,5 +1,9 @@
 # Architecture
 
+## Modern 3 presentation
+
+[Core.UI 0.5.0.1](https://github.com/MarshalTitan/SentinelCore/blob/v0.5.0.1/docs/MODERN_3.md) supplies the shell, responsive cards, typography, graphs and bounded artwork requests. The provider owns texture lifetimes. The two consumers bundle their own verified libraries and retain separate local preferences. Hub samples dashboard readings while visible. S Rank projects controller and history state into its display. Rendering never chooses a destination or submits a tag. Classic and Modern 2 remain available.
+
 ## Readiness actions in Hub 0.11.0.2
 
 The framework thread samples Readiness. Repairs, extraction and a selected meal share one inventory subscription. Bag changes schedule a fresh check. Auto Tank Stance and Main Tank together allow stance recovery, including in combat. Hub checks the synced level and any required unlock, then verifies the current status and adjusted action before activation.

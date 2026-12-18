@@ -1,5 +1,9 @@
 # Sentinel Ecosystem
 
+## Modern 3 Obsidian, 18 December 2026
+
+[Hub 0.12.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.12.0.0) and [S Rank 0.8.0.0](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.0.0) ship the first Obsidian dashboards. Both plugins remain independent. Select Modern 3 / Obsidian under Appearance in Hub or Theme in S Rank. Existing theme choices stay in place. New installations default to Obsidian. More in Hub and Hunt controls in S Rank retain access to the rest of each plugin.
+
 ## Sentinel Hub 0.11.0.2
 
 Open `/shub` and expand **Readiness → Character checks**. Each automatic action starts off and works independently of its reminder. Choose equipped Repair All, materia extraction, an inventory meal or Main Tank stance recovery. Extraction defaults to 10 idle seconds in a sanctuary and leaves the extraction list closed. The panel shows the slot and reason for a failed extraction. Opening saddlebag storage requires a separate choice. [Settings and operating limits](https://github.com/MarshalTitan/SentinelHub/blob/v0.11.0.2/docs/READINESS_COLLECTIONS.md) cover material costs, fishing and interrupted transfers.

@@ -1,5 +1,15 @@
 # Release Process
 
+## Modern 3 rollout, 18 December 2026
+
+[Core v0.5.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.5.0.1) published three [verified packages](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.5.0.1/package-hashes.json). Hub and S Rank pin the same Core and UI package hashes. Both ZIPs carry the exact published DLLs, with file version 0.5.0.1 and binding version 0.4.1.0.
+
+[Hub 0.12.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.12.0.0) passed [PR #45](https://github.com/MarshalTitan/SentinelHub/pull/45) checks. The [release source](https://github.com/MarshalTitan/SentinelHub/commit/0bed2e8ed11b5ebb279dc58218fd27a93553768d) matches the tested tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50377518063) promoted the verified child entry. Public ZIP size is 1,679,392 bytes with SHA-256 `8f2d26085d74006b1fcec27b2ee55c916eed0035f0b96f394898f55f47a5cb01`.
+
+[S Rank 0.8.0.0](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.0.0) passed [PR #53](https://github.com/MarshalTitan/SRankSentinel/pull/53) checks. The [release source](https://github.com/MarshalTitan/SRankSentinel/commit/8cc048254fbdfe8040b9dd461870e47407a061eb) matches the tested tree. The [publisher](https://github.com/MarshalTitan/SRankSentinel/actions/runs/50377547545) promoted the verified child entry. Public ZIP size is 1,772,036 bytes with SHA-256 `953820ff3fd04ea4193133771cac8c517c9fc0dabe6a551010d6a831b4d1bd0b`.
+
+For a UI rollback select Modern 2 independently. For a binary regression, revert the affected change against Hub 0.11.0.2 or S Rank 0.7.83.0 and release a new higher version through validation. Preserve published assets and catalog version ordering.
+
 ## Hub materia extraction, 17 December 2026
 
 [PR #44](https://github.com/MarshalTitan/SentinelHub/pull/44) passed [Windows validation](https://github.com/MarshalTitan/SentinelHub/actions/runs/50089300041). The [release commit](https://github.com/MarshalTitan/SentinelHub/commit/90159ea023da4578700fc436b5e5efd58c0d3a77) has the same tree. The [publisher](https://github.com/MarshalTitan/SentinelHub/actions/runs/50089638072) verified the [0.11.0.2 ZIP](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.2) before promoting the child manifest. The central catalog copies the exact Hub entry. GitHub reports SHA-256 `c1b0395c4a7816519ba48e2b0ebdc7e04c105598a71391b72e1e1bcc15d22338` for the 613,407-byte asset. If extraction fails in game, disable Auto Extract Materia and check both bags after any storage transfer. The other three actions remain independent.

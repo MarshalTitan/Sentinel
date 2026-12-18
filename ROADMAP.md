@@ -1,5 +1,9 @@
 # Roadmap
 
+## Obsidian follow-up
+
+Confirm readability, in-game texture availability and movement performance on both installations. Expand the [hunt inventory](https://github.com/MarshalTitan/SRankSentinel/blob/v0.8.0.0/docs/Hunt-Artwork-Checklist.csv) beyond one dedicated banner and three portraits. Check the regional crops against the [territory inventory](https://github.com/MarshalTitan/SentinelCore/blob/v0.5.0.1/docs/Territory-art.csv). Big Fish stays unavailable in Hub pending a read-only forecast provider. No additional plugin migration is included in this release.
+
 ## Hub Readiness follow-up
 
 Live testing confirmed that main-tank stance, meals and repairs worked on Hub 0.11.0.1. Extraction reached the slot selection step and timed out. [Hub 0.11.0.2](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.11.0.2) adds the missing action. Next, confirm consecutive spiritbond resets, materia gains, intact melds and optional saddlebag returns in game. See the [test matrix](TEST_MATRIX.md).

@@ -1,6 +1,26 @@
 # Sentinel Ecosystem
 
-## Seven independent companions
+## One control center, independent plugins
+
+Open **Sentinel Hub** with `/shub`. In Modern 3 Obsidian choose **Dashboard → Customize** to add any registered card, remove it or drag its title to reorder. Up and Down work as alternatives. Choose Standard, Wide, Tall or Large. Preview cannot start a plugin action. Select **Save layout** to persist the changes. Cancel discards the draft.
+
+Start from Home, Crafting, Hunting, Fishing or Daily Tasks. Give a copy a name for a custom layout. Each layout has its own cards, sizes and up to twelve Quick Launch shortcuts. Missing plugins keep their places. Use **Plugins** for installation, integration states and settings. Profiles controls plugin load preferences. Gameplay automation and sharing stay under each plugin's own controls.
+
+Hub registration, a meaningful status card, Quick Launch, dependency monitoring, direct settings access, Profiles compatibility, useful optional integrations and independent operation are mandatory for every existing and future plugin. See the [shared interface](ARCHITECTURE.md) and [release checks](RELEASE_PROCESS.md).
+
+### Production, collections and multiple clients
+
+| Open | Start here | Limits |
+| --- | --- | --- |
+| [Roster](https://github.com/MarshalTitan/SentinelRoster) `/sroster` | Review local characters, wealth, jobs, stock, resets and ventures. Use privacy mode for shared screens. | Clients share observations under one Windows user account. Local snapshots are plaintext. Offline readings show their age. Gil deltas include transfers. |
+| [Workshop](https://github.com/MarshalTitan/SentinelWorkshop) `/sworkshop` | Preview an order and material reservations. Configure limits, select acquisition routes and supervise the first order. Stop with `/sworkshop stop`. | Automatic synthesis requires a supported inn. The bundled Raphael worker supports ordinary recipes. Select retainers, split oversized stacks and reach farming areas manually. |
+| [Exchange](https://github.com/MarshalTitan/SentinelExchange) `/sexchange` | Check balances, unlocks, costs and caps. Open the vendor or appraiser and review the proposed transaction. | Workshop requests require individual review. Mixed costs, uncertain stock and unsupported menus require manual handling. |
+| [Glamour](https://github.com/MarshalTitan/SentinelGlamour) `/sglamour` | Inspect outfit ownership, plan missing pieces and try on supported items. | Revisit the relevant storage to refresh it. Optional FFXIV Collect enrichment requires network access and noncommercial use. |
+| [Atlas](https://github.com/MarshalTitan/SentinelAtlas) `/satlas` | Browse territories, toggle map layers, pin objectives and compare shared gaps. | Unknown and reference entries stay separate from verified completion. Both friends must enable sharing for the matching collection and Atlas. |
+
+No hosted service is required for these five plugins to run independently. Duo's live comparison is optional. A shared computer account can read local Roster snapshots even when the display uses aliases.
+
+## Seven tracking and sharing companions
 
 Use `/xlplugins` to install or update through the [Sentinel catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json). Every plugin has its own release, preferences and command. You can use these seven without Hub. None sends telemetry or requires a hosted account. Local configuration, exported files and clipboard history still need protection.
 
@@ -10,7 +30,7 @@ Use `/xlplugins` to install or update through the [Sentinel catalog](https://raw
 - [Farms](https://github.com/MarshalTitan/SentinelFarms) tracks the armed duty. Keep unknown times out of clear averages. Review item observations and exchange requirements. Optional companion readings never change Goals, Duo or Inventory.
 - [Reset](https://github.com/MarshalTitan/SentinelReset) combines game readings, optional duty counters and manual checklists per character. Check the source and cycle before claiming a reward. Toggle the floating tracker with `/sreset overlay`.
 
-In `/shub` open **Dashboard → Customize** to pin any of these cards or assign one of four Quick Launch slots. Existing layouts are retained.
+In `/shub` open **Dashboard → Customize** to pin any of these cards or assign one of twelve Quick Launch slots. Existing layouts are retained.
 
 ### Investigate a problem with Rewind
 
@@ -63,7 +83,7 @@ Under `/sinventory supplies`, set a positive minimum for a category or specific 
 
 In `/shub`, open **Plugins** to see installation and load state. The **Up next** card shows whole minutes to Scheduler’s next Big Fish window, **Open**, **Busy** or **Unavailable**. In Obsidian, add a companion card to the dashboard to open the plugin or review its summary. Rewind shows issue counts and a capture action. Duo exposes availability and a suggested activity only if you enable its local sharing option. Goals displays up to two pinned counters without custom labels. Inventory reports free slots, cleanup candidates and low supply counts. Turning off detailed supply warnings leaves the aggregate Inventory card available.
 
-## Obsidian across all 16 plugins
+## Earlier Obsidian rollout across 16 plugins
 
 On dependency pages, emerald means loaded, red identifies an unmet requirement for the active configuration and neutral means optional or unknown. Read the text for operational readiness. One usable announcement provider satisfies S Rank. Full Combat Assist adds BossMod and the chosen rotation provider only when enabled. In Profiles, the live status stays distinct from the requested state.
 
@@ -71,7 +91,7 @@ Use the header slider in Hub's floating windows, including Treasure Maps, and th
 
 Each plugin bundles its compatible SentinelCore libraries and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
 
-In Hub, open **Dashboard → Customize → Add a card** to pin destinations including More pages. Rearrange or remove cards, choose up to four Quick Launch links, then select **Preview** and **Save layout**. **Cancel** discards the draft. **Reset layout** restores the original four widgets and shortcuts when saved. Zone and hunt artwork ships in the owning plugin's normal update and can be switched off. See [release and rollback versions](RELEASE_PROCESS.md).
+In Hub, open **Dashboard → Customize → Add a card** to pin destinations including More pages. Rearrange or remove cards, choose up to twelve Quick Launch links, then select **Preview** and **Save layout**. **Cancel** discards the draft. **Reset layout** restores the original four widgets and shortcuts when saved. Zone and hunt artwork ships in the owning plugin's normal update and can be switched off. See [release and rollback versions](RELEASE_PROCESS.md).
 
 ## Earlier releases and acceptance records
 

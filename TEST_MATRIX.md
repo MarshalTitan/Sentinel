@@ -1,12 +1,30 @@
 # Test Matrix
 
+## Required Hub acceptance for every release
+
+Record the plugin, Core and Hub versions, exact commit and evidence for each check. Separate Windows or native test-host results from supervised game checks. Keep test characters and identifiers out of published evidence.
+
+- [ ] Confirm the Core identity, settings route and declared capabilities. Verify every plugin can be pinned and launched. Test its real summary, two-line limits and freshness with both a responding and unavailable provider.
+- [ ] Compare absent, disabled, restricted, loading and loaded states. Unload after drawing a button and before clicking it. Verify missing optional integrations do not block unrelated pages. Check dependencies with automation both off and on.
+- [ ] Test a new configuration and a saved pre-layout configuration. Create each activity preset, copy one, reorder by drag and buttons, resize, remove, add, reset, save and restart. Check twelve shortcuts, scrolling, Preview, Cancel and restoration after a plugin returns.
+- [ ] Load with Hub absent. Open settings from the native command, Hub card, Plugins and Quick Launch. Verify Profiles discovery and load preferences. Test a live character change, IPC failure and reload. Confirm no queued action, sharing permission or command runs from preview or discovery.
+- [ ] Compare Modern 2 and Obsidian at 1080p, 1440p and 4K. Check narrow windows, UI and text scaling, minimization, opacity, restoration, focus and idle performance while moving.
+
+### Phase 3 supervised game checks
+
+1. Start four clients under one OS account. Check concurrent Roster edits, privacy, offline reset rollover and observations before and after visiting the retainer bell.
+2. Preview 100 weapons with shared ingredients. Start with one inexpensive recipe. Try an outside-inn refusal, gear change, custom rotation, material shortage, protected stock and an interrupt. Confirm low gear pauses, Hub honors its repair setting and the Workshop reserve, and production resumes only after repair.
+3. With small quantities verify stored stack transfers, stale sources, gathering cancellation, monster drop counts and companion Greens. Check character changes, provider loss, conflicting activities and stop during movement.
+4. At an open appraiser and vendor, verify a near-cap refusal, a single inexpensive exchange, a permanent unlock and an approved quantity of consumables. Compare receipts and inventory. Interrupt, reload and confirm nothing repeats. Verify return to the inn.
+5. Compare a partially owned outfit against live bags, dresser and armoire. Test try-on and tracking. In Atlas change territories, check map coordinates and unknown flags, then turn per-friend sharing on and off on both clients and verify stale gaps disappear.
+
 ## Companion acceptance with two players
 
 These are **pending in-game checks**. Native ImGui renders use test fixtures. A fixture can validate layout and clicks but cannot establish a real unlock, server credit, live transfer or movement performance.
 
 ### Spoils, Farms, Reset and installer art
 
-- [ ] Compare an existing installation with a clean one at 100%, 125% and 200% UI scale. Check all 16 installer icons in enabled, disabled and hover states. Reopen the installer and check again after restart. Confirm the same territory banner and hunt portraits as before.
+- [ ] Compare an existing installation with a clean one at 100%, 125% and 200% UI scale. Check all registered installer icons in enabled, disabled and hover states. Reopen the installer and check again after restart. Confirm the same territory banner and hunt portraits as before.
 - [ ] **Spoils**. Compare two owners, a failed portal and a guaranteed portal. Record a floor, a roulette stage and a final clear. Confirm pending observations once, undo an error and compare gil, drops, split remainder and anonymous recap. Verify Hub queue order and count before and after a read.
 - [ ] **Farms**. Arm one trial, wipe and retry. Compare durations against a stopwatch. Try a late join, a different raid, an unclaimed item, a mount won by a party member, a personal gain and a token exchange. Check dry streak and lifetime totals after reconnecting.
 - [ ] **Reset**. Check live values against Duty Finder, allowances and the journal. Override a task and cross daily, weekly and regional reset boundaries. Verify reminder timing and overlay state, then switch characters and back.
@@ -48,7 +66,7 @@ These are **pending in-game checks**. Native ImGui renders use test fixtures. A 
 - [ ] **Displays.** Toggle `/sgoals overlay`. Test movement and click-through locking separately. Enable HUD sharing under Goals **Tracking** and the HUD **General** readout. Verify up to two pins and no personal labels. Disable either switch and confirm the readout clears.
 - [ ] **Inventory.** Search known HQ and NQ stacks. Manually open both available saddlebags and a retainer. Close, refresh and compare observed timestamps. Reopen after moving a stack. Check gearsets, equipped, protected and favorited items. Inventory must never initiate a move, sale, discard or hand-in.
 - [ ] **Warnings.** Add a Maps, Train or Scheduler shortcut to Quick Launch. Set a watched supply's minimum one above the carried quantity. With warning sharing enabled, check Hub Readiness, Treasure Maps and the Maps, Train or Scheduler shortcut. Lower the threshold to the carried quantity. Switch off warning sharing and verify details disappear while aggregate counts still work.
-- [ ] **Hub.** B enables Hub. Both players add and reorder all seven companion cards and cycle through the four shortcut slots, try Preview and Cancel, then save and reload. Test the Duo summary with its local sharing switch off and on. Unload a provider and ensure its stale status cannot dispatch a command. Reset the layout only on the test profile.
+- [ ] **Hub.** B enables Hub. Both players add and reorder all seven companion cards and cycle through the twelve shortcut slots, try Preview and Cancel, then save and reload. Test the Duo summary with its local sharing switch off and on. Unload a provider and ensure its stale status cannot dispatch a command. Reset the layout only on the test profile.
 - [ ] **Capture.** Run `/srewind capture 5` and use Hub's **Capture Issue** separately. Neither action should write a ZIP. Check the frozen timestamps, local warnings, dependency changes and actual actions. Export once without an image, then approve a timeline screenshot on a fresh capture and export again. Review `report.txt`, `events.json` and `diagnostics.json`. Only the approved capture should contain `timeline.png`. Check for names, chat, keys and coordinates before sharing anything.
 - [ ] **Duo cleanup.** Both players clear clipboard history. Check that logout removes the session key. After logging back in, use **Disconnect → Forget partner** on each device and verify the partner snapshot and permissions are cleared.
 - [ ] **Independent operation.** Unload the seven companions and repeat a normal Hub, hunt, train, leve or scheduled workflow. Check existing settings, movement, queue order, pause and recovery against the previous behavior.

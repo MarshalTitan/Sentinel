@@ -1,5 +1,11 @@
 # Roadmap
 
+## Release policy and validation priorities
+
+Every plugin goes through the [Hub compatibility gate](RELEASE_PROCESS.md). New releases must preserve independent installation, Profiles discovery and explicit automation permissions. Keep the registration and test evidence current when a capability changes.
+
+The next validation priorities are [supervised game checks](TEST_MATRIX.md) for concurrent character sessions, verified inventory moves, inn and repair transitions, vendor and appraiser receipts, provider conflicts and completion data. Broader NPC navigation, automatic stack splitting, expert recipes and additional verified acquisition locations remain separate development work.
+
 ## Companion follow-up
 
 The seven companions are individually installable. Run the [two-player checks](TEST_MATRIX.md) using the [current versions](RELEASE_PROCESS.md) and record the exact plugin versions with each finding. Keep the first in-game pass focused on these boundaries.

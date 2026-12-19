@@ -1,27 +1,45 @@
 # Release Process
 
+## Permanent Hub compatibility checklist
+
+Every existing or new plugin must pass this checklist before release is complete. A GitHub tag alone is insufficient. Keep evidence with the exact source and Windows validation run. Document supervised checks separately from automated results.
+
+- [ ] Register the identity, display labels, icon, safe settings command, live summary and supported integrations in [SentinelCore](https://github.com/MarshalTitan/SentinelCore/blob/main/src/SentinelCore/Ipc/HubCatalog.json). Follow the [interface contract](ARCHITECTURE.md). Add a new host through `SentinelHost`. Publish and verify the shared packages first. Pin them in Hub and the consumer.
+- [ ] Update the [reviewed directory](generator/hub-registrations.json) from that release. Test the exact identity, advertised capabilities, settings-only route and Profiles support. Every integration ID must resolve to a monitored peer or dependency. Publish Hub support before calling the ecosystem release complete.
+- [ ] Exercise the actual Hub card and Quick Launch shortcut, direct settings, plugin states and permission controls. Verify meaningful fresh data and an unavailable state when disconnected. Test all layouts, drag, resize, Preview, Cancel, Save, update migration and restart. Check the [test matrix](TEST_MATRIX.md).
+- [ ] Verify independent installation, no Hub or optional providers, unload and re-enable, missing or malformed IPC, mismatched versions, restricted installation, opt-out and character change. Do not start automation or modify a setting on discovery. Require explicit consent for shared data or spending. Check that no personal data appears in public artifacts.
+- [ ] Run the owning repository's Windows build and tests. Compare the downloaded release against the approved installer, icon, manifest, API version and bundled Core. Register public ownership in `release/distribution.mjs`, the source in `generator/plugins.json` and the icon in `generator/obsidian-icons.json`.
+- [ ] Run `npm test`, `node generator/generate-catalog.mjs --verify-assets --output candidate.json` and the public distribution smoke tests on Windows and Linux. Require exact child and catalog agreement, zero fallback warnings and matching install, update and testing links. Confirm the live feed after propagation. Keep published assets immutable.
+
+The gate checks the Core directory inside the Hub ZIP, new host and command markers, declared Profiles compatibility and catalog membership. A new identity cannot claim an original compatibility adapter. Static checks complement the native dispatch and settings tests. A failed check keeps the release incomplete.
+
 ## Live versions on 19 December 2026
 
-[Core 0.6.1.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.1.1) adds dependency cards, full-row colors and scaled floating title controls. Verify the three packages against the [published hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.6.1.1/package-hashes.json). Check the consumer lock file and embedded Core DLLs. The previous column shows the baseline at the start of this coordinated rollout. HUD 0.8.10.4 supersedes 0.8.10.3 with a description that renders correctly in the shared font.
+[Core 0.7.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.7.0.1) supplies the Hub directory, companion endpoints and production coordination. Verify its [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.7.0.1/package-hashes.json) before pinning. The previous column shows the Phase 3 starting version. Retained plugins use their verified Core releases and the Hub compatibility path.
 
 | Internal name | Release | Previous | Scope |
 | --- | --- | --- | --- |
-| SRankSentinel | [0.8.2.2](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.2.2) | 0.8.2.1 | Conditional announcement and combat provider states |
-| ClassySentinel | [0.8.7.1](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.7.1) | 0.8.7.1 | Previous release retained |
-| SentinelProfiles | [0.2.2.2](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.2.2) | 0.2.2.1 | Live load state separate from requested state |
-| SentinelRelay | [0.5.0.18](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.18) | 0.5.0.18 | Previous release retained |
-| SentinelHUD | [0.8.10.4](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.10.4) | 0.8.10.2 | Live companion rows and font-safe descriptions |
-| SentinelHub | [0.16.0.0](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.16.0.0) | 0.15.0.0 | Floating window title controls and plugin states |
-| SentinelTrain | [0.1.0.21](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.21) | 0.1.0.20 | Requirement-aware travel and announcement cards |
-| SentinelLeves | [0.1.1.7](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.7) | 0.1.1.7 | Previous release retained |
-| SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.4 | Provider requirements and readiness |
-| SentinelRewind | [0.1.0.1](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.1.0.1) | 0.1.0.0 | Ecosystem availability rows |
-| SentinelDuo | [0.2.0.0](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.0) | 0.1.0.1 | Persistent friends, opt-in live sharing and manual fallback |
-| SentinelGoals | [0.2.0.0](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.0) | 0.1.0.0 | Native achievement browser, counters, graphs and tracker controls |
-| SentinelInventory | [0.1.0.0](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.0) | 0.1.0.0 | Previous release retained |
-| SentinelSpoils | [0.1.0.0](https://github.com/MarshalTitan/SentinelSpoils/releases/tag/v0.1.0.0) | 0.1.0.0 | Previous release retained |
-| SentinelFarms | [0.1.0.1](https://github.com/MarshalTitan/SentinelFarms/releases/tag/v0.1.0.1) | 0.1.0.0 | Optional companion states and data availability |
-| SentinelReset | [0.2.0.0](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.0) | 0.1.0.0 | Cycle history, native readings and floating overlay |
+| SRankSentinel | [0.8.2.2](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.2.2) | 0.8.2.2 | Existing release supported |
+| ClassySentinel | [0.8.7.2](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.7.2) | 0.8.7.1 | Live job and gearset count |
+| SentinelProfiles | [0.2.2.2](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.2.2) | 0.2.2.2 | Existing release supported |
+| SentinelRelay | [0.5.0.19](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.19) | 0.5.0.18 | Privacy-safe connection status |
+| SentinelHUD | [0.8.10.5](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.10.5) | 0.8.10.4 | Live HUD panel and currency status |
+| SentinelHub | [0.17.0.1](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.17.0.1) | 0.16.0.0 | Dashboard layouts, live registration and dependency monitoring |
+| SentinelTrain | [0.1.0.21](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.21) | 0.1.0.21 | Existing release supported |
+| SentinelLeves | [0.1.1.7](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.7) | 0.1.1.7 | Existing release supported |
+| SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.5 | Existing release supported |
+| SentinelRewind | [0.1.0.1](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
+| SentinelDuo | [0.2.0.2](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.2) | 0.2.0.1 | Mutually approved Atlas comparison |
+| SentinelGoals | [0.2.0.1](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.1) | 0.2.0.0 | Optional local goal progress and item drafts |
+| SentinelInventory | [0.1.0.1](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared stock observations and item lookup |
+| SentinelSpoils | [0.1.0.0](https://github.com/MarshalTitan/SentinelSpoils/releases/tag/v0.1.0.0) | 0.1.0.0 | Existing release supported |
+| SentinelFarms | [0.1.0.1](https://github.com/MarshalTitan/SentinelFarms/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
+| SentinelReset | [0.2.0.0](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.0) | 0.2.0.0 | Existing release supported |
+| SentinelRoster | [0.1.0.0](https://github.com/MarshalTitan/SentinelRoster/releases/tag/v0.1.0.0) | First release | Local multi-client roster and progression |
+| SentinelGlamour | [0.1.0.1](https://github.com/MarshalTitan/SentinelGlamour/releases/tag/v0.1.0.1) | First release | Outfit collection, plans and ownership |
+| SentinelAtlas | [0.1.0.0](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.0) | First release | Territories, completion evidence and map layers |
+| SentinelExchange | [0.1.0.0](https://github.com/MarshalTitan/SentinelExchange/releases/tag/v0.1.0.0) | First release | Currency, shopping and supervised appraisals |
+| SentinelWorkshop | [0.1.0.0](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.0) | First release | Production orders, local solver and Exchange handoffs |
 
 The [Duo relay deployment](https://github.com/MarshalTitan/SentinelDuo/tree/relay-live/relay) follows the dedicated relay-live branch. The plugin follows main. Keep the protocol compatible while clients update. Verify the health endpoint and run the two-peer test before changing the default endpoint. The [two-player acceptance checks](TEST_MATRIX.md) cover the remaining game-client behavior.
 
@@ -30,7 +48,7 @@ Apply the [Obsidian installer standard](docs/OBSIDIAN_ICONS.md) to every release
 ### Publication and recovery checks
 
 1. Verify the Core packages against the published manifest, restore locked dependencies, then build and test the plugin. Compare bundled Core DLLs to the packages pinned for that release. Retained plugins can use an earlier Core.
-2. For the seven companion repositories, the main-branch commit marker `[publish-live]` allows publication after validation. Check the production archive for API 15, the exact internal name and version, required assemblies, icon and approved assets. Keep demo data and test harnesses out. Compare the public ZIP with the tested artifact before advertising the release.
+2. For the twelve companion repositories, the main-branch commit marker `[publish-live]` allows publication after validation. Check the production archive for API 15, the exact internal name and version, required assemblies, icon and approved assets. Keep demo data and test harnesses out. Compare the public ZIP with the tested artifact before advertising the release.
 3. For a first release, publish the child manifest and validate its links before adding the child to [the registry](generator/plugins.json). The [publisher allowlist](https://github.com/MarshalTitan/Sentinel/commit/2da663c76e0b78058d3897c9f9a2dbee737d77b5) authorizes the seven utilities separately. It does not add them to Dalamud.
 4. Reconcile the full catalog. Verify one entry per supported plugin, exact child versions and install/update links, and unchanged metadata for retained releases. Verify Train against `SentinelTrain-Releases` and Scheduler against `MarshalTitan/Sentinel` on `scheduler-releases`.
 5. For a broken optional integration, disable the affected card, shared reading or overlay while isolating the issue. For a binary defect, publish a corrected higher version from the last sound behavior. Preserve existing tags, archives, configuration and downgrade protection.

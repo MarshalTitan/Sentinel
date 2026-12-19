@@ -14,12 +14,21 @@ Then open `/xlplugins`, search for the plugin, and choose **Install**. The URL, 
 `InternalName` values, and existing plugin configurations do not change when the catalog is
 reconciled.
 
+## Sentinel Hub
+
+Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for any registered plugin, drag to reorder, choose sizes, and save layouts for different activities. Set up to twelve shortcuts per layout. Plugins keep their own settings and can operate without Hub. New releases must pass the [Hub compatibility checklist](RELEASE_PROCESS.md).
+
 ## Choose a companion
 
-The catalog has 16 installable plugins. These seven utilities run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
+The catalog has 21 installable plugins. The twelve companions below run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
 
 | Plugin | Open | First step |
 | --- | --- | --- |
+| [Sentinel Roster](https://github.com/MarshalTitan/SentinelRoster) | `/sroster` | Check active characters, wealth and offline observations. |
+| [Sentinel Workshop](https://github.com/MarshalTitan/SentinelWorkshop) | `/sworkshop` | Preview an order and check material reserves before starting. |
+| [Sentinel Exchange](https://github.com/MarshalTitan/SentinelExchange) | `/sexchange` | Check balances and rewards, then review a purchase at an open shop. |
+| [Sentinel Glamour](https://github.com/MarshalTitan/SentinelGlamour) | `/sglamour` | Review outfit progress and pin missing pieces. |
+| [Sentinel Atlas](https://github.com/MarshalTitan/SentinelAtlas) | `/satlas` | Explore a zone and pin a verified objective. |
 | [Sentinel Spoils](https://github.com/MarshalTitan/SentinelSpoils) | `/sspoils` | Start a session. Record the map owner, confirm loot and check the split before copying a recap. |
 | [Sentinel Farms](https://github.com/MarshalTitan/SentinelFarms) | `/sfarms` | Select the duty and arm the tracker. Review the run log and confirm loot. |
 | [Sentinel Reset](https://github.com/MarshalTitan/SentinelReset) | `/sreset` | Check **History** for the activities counted this cycle. Pin tasks and open `/sreset overlay` for the floating tracker. |

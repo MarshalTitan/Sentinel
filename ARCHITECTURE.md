@@ -1,6 +1,27 @@
 # Architecture
 
-## Local integrations and Core 0.6.1.1
+## Permanent Hub contract
+
+Sentinel Hub is the central control center. A plugin owns its own settings, activity and permission decisions and must also work with Hub absent. Do not introduce a hard dependency between plugin assemblies. Each one packages its own verified SentinelCore libraries.
+
+1. Register a stable internal name, display name, short title, icon, purpose, settings command and integration IDs in the [Core directory](https://github.com/MarshalTitan/SentinelCore/blob/main/src/SentinelCore/Ipc/HubCatalog.json). The same ID is used by discovery, dashboard layouts, Quick Launch, Profiles and the public catalog. Release Core first. Pin that package in Hub and the new plugin. The directory embedded in the released Hub package must agree with [the reviewed catalog copy](generator/hub-registrations.json).
+2. Create a [SentinelHost](https://github.com/MarshalTitan/SentinelCore/blob/main/src/SentinelCore.UI/SentinelHost.cs) with the reviewed command and a bounded, meaningful live summary. The host registers versioned local endpoints and removes them on disposal. New entries use the Summary adapter. The original eight peers retain compatibility adapters for existing production versions. The Hub row opens Appearance locally.
+3. Provide optional direct integrations only where useful. Keep user control in the owning plugin. Never read a peer's private configuration, execute text returned by IPC, enable automation on discovery, or infer permission from a loaded state. Existing automation toggles, sharing choices, reserves and manual review always take precedence.
+4. Verify the [Hub release checklist](RELEASE_PROCESS.md) before declaring a plugin complete. The catalog validates the packaged Core directory, host and command markers, Profiles declarations and installer assets. Native tests must still exercise the actual UI, state transitions and denied actions.
+
+| Endpoint under `Sentinel.<InternalName>.` | Contract |
+| --- | --- |
+| `Registration.v1` | Read-only schema 1 JSON. Describes identity, dashboard, Quick Launch, Profiles, supported actions, settings route and optional integrations. Descriptive data grants no permissions. |
+| `Summary.v1` | Read-only string. Return at most two plain lines and 160 characters of current information. Avoid names, chat, IDs, tokens and expensive work. Empty, failed or malformed responses must be treated as unavailable. |
+| `OpenSettings.v1` | Explicit user action returning a Boolean. Reveal the owning window. Older releases use the approved local settings command, which may toggle an already-open window. |
+| `Health.v1` | Optional integer readiness observation. Missing or unknown responses cannot certify readiness. |
+| `Capture.v1` | Rewind's additional user-initiated local preview. Export still requires review inside Rewind. |
+
+Dashboard layouts store IDs, sizes, shortcut order and the active layout. Older card and shortcut preferences migrate into Home. Missing plugins retain their slots. Visible cards request a refresh on the next framework tick. Hub caches a summary for two seconds in memory and resets it on character changes. A button press rechecks installation, restrictions and load state before it dispatches. Customization preview never dispatches.
+
+[Production](https://github.com/MarshalTitan/SentinelCore/blob/main/src/SentinelCore/Ipc/Production.cs) defines shared activity and query contracts. A process-local activity lease coordinates participating automation within one client. Older providers need explicit busy and capability checks. Workshop and Exchange require a confirmed receipt before crediting an action. Optional queries never turn a remembered storage location into permission to move an item.
+
+## Earlier local integrations and Core 0.6.1.1
 
 Each plugin owns its configuration and bundles a compatible Core. [Core 0.6.1.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.1.1) adds full-row availability states, selected table colors and scalable floating controls. Existing consumers can continue using earlier packages. Installation, load state and operational readiness are separate observations.
 

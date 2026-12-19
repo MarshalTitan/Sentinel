@@ -106,5 +106,17 @@
     "repository": "SentinelGlamour",
     "branch": "main",
     "internalName": "SentinelGlamour"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelAtlas",
+    "branch": "main",
+    "internalName": "SentinelAtlas"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelExchange",
+    "branch": "main",
+    "internalName": "SentinelExchange"
   }
 ]

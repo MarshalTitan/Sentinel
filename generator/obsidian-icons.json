@@ -106,5 +106,17 @@
     "archivePath": "assets/icon.png",
     "sha256": "1400e488e0ebf40da2ecd85f620aa4e63e632a494941169387de554e22eabc51",
     "svgSha256": "f2e684b90ad64bafa67df4d793db4343ee3bd967a090ebc6e8fbb1c7072d2862"
+  },
+  "SentinelAtlas": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelAtlas/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "b02f46e86e08ebf6caaf385e558b0c2779b9498a0ac5b6bd57e7a5e2f2004baf",
+    "svgSha256": "7fbd862b3b3a69cab641203a0f1c181ddb2b3aa85ede6e4b7ab26f273921089c"
+  },
+  "SentinelExchange": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelExchange/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "2b476b135f0b1577c3db2409e10ab91712c833417a498db9a75d1138d183366a",
+    "svgSha256": "27e4aa957a232bdbf1175bd107309485f93e0c07e792c536a4e563cd07583c87"
   }
 }

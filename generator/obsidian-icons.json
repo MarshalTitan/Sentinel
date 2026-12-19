@@ -1,0 +1,98 @@
+{
+  "SentinelHub": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelHub/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "5e97b4462bbc6c928c279cfc4a1b72eb43a9101218135e062c20ef8c6b6c56af",
+    "svgSha256": "889c1a382ae5242198d352c0cdaea4126cbbf17209bc292e45904dc142d67fcb"
+  },
+  "SentinelHUD": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelHUD/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "f0c8625b50bd0cf2cfd3d733e8b8a80c55ce906f0165d253360a13e36e0865f5",
+    "svgSha256": "6561122f445ba13da8404ae06f4875ebb1a8edc63ca1e2aa54182c651e1a9569"
+  },
+  "SRankSentinel": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SRankSentinel/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "b528205154da1b7462a6c02177c202f2872337fe45077a98818ae97fbf9d1d01",
+    "svgSha256": "3d8d5094e15895d689879d29048c06cedd99cedeaf6f2d42ed84e8012af68233"
+  },
+  "SentinelTrain": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelTrain-Releases/main/assets/icon.png",
+    "archivePath": "Images/Icon.png",
+    "sha256": "4680abd503a56094c4f8c1f2cf57d9ce26f7c59cb20811d9217018b96985124d",
+    "svgSha256": "2cd0fcf381f52698aebe536992f419e7df08b682ece50c94e2be19f273073a44"
+  },
+  "ClassySentinel": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/ClassySentinel/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "4a2ed489db8efdb581d1ced5b27f7d419040a0a123e12b3b497b5cb9320601a5",
+    "svgSha256": "5f5d675aa680989702abfe8e3b9c9de0ad46fb1227bfc1e6d51b51ed1ba99009"
+  },
+  "SentinelLeves": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelLeves/main/assets/leves-crest.png",
+    "archivePath": "assets/leves-crest.png",
+    "sha256": "200c66b02c7b5869cdf934abb58e99204c7171b016ca9f364858989cb86ee074",
+    "svgSha256": "44931e5dfb9706bc2179533d7157be5f5893c9fa6f0c55f3e9a1b32d860b09df"
+  },
+  "SentinelProfiles": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelProfiles/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "85bc3a1a8634ce8bea23b58a1dce6aef0e853b884712a6a268b845c0ea264aea",
+    "svgSha256": "d463f61bc965ba85ab1134acbf334b76a4298fe8f7f0233dda564de84fcbc54a"
+  },
+  "SentinelRelay": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelRelay/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "b6e85dd0c7827b12908b288ac24436b24a2207fa48bca290edc380b4a67f8fa0",
+    "svgSha256": "cd9c44929847f6c8475f5377b751e08f2e55c49fb07eb9d22b65cc907325aba7"
+  },
+  "SentinelScheduler": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "8543f456fbec354a139edcfcee2934e0fa167b7779d8cdddf352032103bdcf76",
+    "svgSha256": "d3ae3313aa3611a3a8012373f03fac13c05657597e0d22d55e28daf18049d186"
+  },
+  "SentinelRewind": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelRewind/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "77dd05bced55e2ce26670d739c0c8451f78ccdf632f62a1ca14a47de866a4278",
+    "svgSha256": "805f3c86837522a51d57622d4b73a96f77d3669e4c7c58b8960ee5c70a046fb2"
+  },
+  "SentinelDuo": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelDuo/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "6592e35714a4e657769b33b19d021fac74fdabf0acc0143d83141ac45f1f9735",
+    "svgSha256": "f67601be5b36a21aba70cd289b74b4a7dd7f86ee7035c21c1a3da99f7cd6563d"
+  },
+  "SentinelGoals": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelGoals/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "e90086a6ad953795aae42018e9b9bed916a1f5ef44ea3faf960931578f402357",
+    "svgSha256": "3412fd43d58acf0cfc8253329dd8f1b1cbe89cd694d82a8f7e44add13326cb95"
+  },
+  "SentinelInventory": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelInventory/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "89af569a99354ca99c79c7c38cad36b3d474f4f985b2ec2ecec4ae131bc609e5",
+    "svgSha256": "b60924b7f21c6bd64c6989541d01b91f0ccedc2badff56b84973c8816d720e85"
+  },
+  "SentinelSpoils": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelSpoils/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "ea7bd636d43f25ba9b4f542e92f82443d42e877f7a7625e67565f73271b64445",
+    "svgSha256": "bbdd8a519f5b5f44e890218e0bab13b8fedd6749657b43cea421f5063d0ebd43"
+  },
+  "SentinelFarms": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelFarms/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "225fe2493aaf75f5fff5912c06f1f3560196f2b5847fd93b365ea133c9a57982",
+    "svgSha256": "9d6dc86170c84f78f192ecd62fc01e225fb984721e9c001584c53b17f1aa4217"
+  },
+  "SentinelReset": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelReset/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "e651cde57cf275462d5fe3e4cfe94e2bd48a5843b619ae377709f7406728e9a8",
+    "svgSha256": "50c48729ee796a24fc07cc144246d1ad5d53d1b0e7cc2863b480f2a212b4b72b"
+  }
+}

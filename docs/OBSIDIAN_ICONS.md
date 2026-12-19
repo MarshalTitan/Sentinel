@@ -1,0 +1,8 @@
+# Obsidian installer artwork
+
+Use the [Duo SVG](https://github.com/MarshalTitan/SentinelDuo/blob/1ed826855a5420119d53644438632d9a58770da0/assets/icon.svg) as the template for new plugins. Keep the shield, diamond, outline, background, colors and dimensions. Change only the center symbol. Leave hover, enabled and disabled indicators to Dalamud. Keep installer artwork separate from gameplay glyphs, portraits and territory banners.
+
+1. Review the symbol at 32, 48 and 64 pixels, including dimmed and hovered states. Export a 512 × 512, 8-bit RGBA PNG. Keep the approved PNG byte-for-byte after review. Commit both source SVG and PNG.
+2. Set the manifest and child catalog `IconUrl` to the same case-sensitive public PNG URL. Include that PNG in the release ZIP. Preserve existing paths, including Train and Leves. Keep private implementation files out of public asset repositories.
+3. Add the internal name, URL, ZIP path and approved PNG and SVG SHA-256 values to [the icon registry](../generator/obsidian-icons.json) alongside [plugin registration](../generator/plugins.json). Independently compare the public SVG to its approved hash. Run `npm test` and the release smoke check. The catalog checks the approved public and packaged PNGs during asset verification.
+4. After publication verify normal and compressed public downloads, the original release asset and the live catalog. Reopen the installer on an upgraded client and compare with a fresh install. Dalamud can retain images by plugin identity in memory. If an old icon remains after propagation, restart the game or use **Plugins → Clear cached images/icons** in the developer menu when available. Keep user configuration and plugin identities intact.

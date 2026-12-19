@@ -2,7 +2,7 @@
 
 This repository is the permanent public catalog for independently versioned Sentinel plugins.
 
-[Release versions](RELEASE_PROCESS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
+[Release versions](RELEASE_PROCESS.md) · [Installer artwork](docs/OBSIDIAN_ICONS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
 
 Add this URL under **Dalamud Settings → Experimental → Custom Plugin Repositories**:
 
@@ -16,10 +16,13 @@ reconciled.
 
 ## Choose a companion
 
-The catalog has 13 installable plugins. These four utilities run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
+The catalog has 16 installable plugins. These seven utilities run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
 
 | Plugin | Open | First step |
 | --- | --- | --- |
+| [Sentinel Spoils](https://github.com/MarshalTitan/SentinelSpoils) | `/sspoils` | Start a session. Record the map owner, confirm loot and check the split before copying a recap. |
+| [Sentinel Farms](https://github.com/MarshalTitan/SentinelFarms) | `/sfarms` | Select the duty and arm the tracker. Review the run log and confirm loot. |
+| [Sentinel Reset](https://github.com/MarshalTitan/SentinelReset) | `/sreset` | Choose tasks, set reminders and pin the ones you want on the optional tracker. |
 | [Sentinel Rewind](https://github.com/MarshalTitan/SentinelRewind) | `/srewind` | After an incident, use `/srewind capture 5`. Review the last five minutes before exporting a ZIP. |
 | [Sentinel Duo](https://github.com/MarshalTitan/SentinelDuo) | `/sduo` | Agree on what to share with one partner. Exchange encrypted snapshots manually under **Sharing**. |
 | [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Create and pin a goal. Check whether its progress comes from the game, local events or manual entries. |

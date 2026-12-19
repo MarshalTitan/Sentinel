@@ -2,10 +2,13 @@
 
 ## Companion follow-up
 
-The four companions are individually installable. Run the [two-player checks](TEST_MATRIX.md) using the [current versions](RELEASE_PROCESS.md) and record the exact plugin versions with each finding. Keep the first in-game pass focused on these boundaries.
+The seven companions are individually installable. Run the [two-player checks](TEST_MATRIX.md) using the [current versions](RELEASE_PROCESS.md) and record the exact plugin versions with each finding. Keep the first in-game pass focused on these boundaries.
 
 | Area | What to validate | Current limit |
 | --- | --- | --- |
+| Spoils | Compare queue hints, observed gil and loot against a full party session. | Confirm attribution, dungeon stages and prices manually. |
+| Farms | Verify wipe and clear boundaries, timing, tokens and dry streaks. | A drop is distinct from a personal acquisition. Confirm uncertain winners. |
+| Reset | Cross a reset and switch characters. Compare counters with the game. | Checklist rollover alone provides no evidence of a reward. |
 | Rewind | Reproduce a known issue and compare the chronological export with what both testers observed. Check privacy and frame pacing. | Short transitions can escape sampling. Plugins provide selected events. Screenshot approval applies to a timeline image only. |
 | Duo | Verify field withdrawal, replay rejection, stale readiness and disconnect with two real character profiles. | Sharing uses manual snapshots. Live pairing would need mutual approval, authenticated sessions, revocation and a separate privacy review. |
 | Goals | Compare personal credits, duty counts and fishing unlocks to game records. Test suggestions near a Scheduler reservation. | Missing past events cannot be reconstructed. Single achievements expose completion only. PvP series progress is manual. |

@@ -4,9 +4,17 @@
 
 These are **pending in-game checks**. Native ImGui renders use test fixtures. A fixture can validate layout and clicks but cannot establish a real unlock, server credit, live transfer or movement performance.
 
+### Spoils, Farms, Reset and installer art
+
+- [ ] Compare an existing installation with a clean one at 100%, 125% and 200% UI scale. Check all 16 installer icons in enabled, disabled and hover states. Reopen the installer and check again after restart. Confirm the same territory banner and hunt portraits as before.
+- [ ] **Spoils**. Compare two owners, a failed portal and a guaranteed portal. Record a floor, a roulette stage and a final clear. Confirm pending observations once, undo an error and compare gil, drops, split remainder and anonymous recap. Verify Hub queue order and count before and after a read.
+- [ ] **Farms**. Arm one trial, wipe and retry. Compare durations against a stopwatch. Try a late join, a different raid, an unclaimed item, a mount won by a party member, a personal gain and a token exchange. Check dry streak and lifetime totals after reconnecting.
+- [ ] **Reset**. Check live values against Duty Finder, allowances and the journal. Override a task and cross daily, weekly and regional reset boundaries. Verify reminder timing and overlay state, then switch characters and back.
+- [ ] Disable each optional peer while the relevant view is open. Confirm the plugin still works, keeps manual corrections and recovers after reload. Check movement with the windows hidden and visible.
+
 ### Set up separately
 
-1. Tester A updates the existing installation through `/xlplugins`. Preserve the current theme, shortcuts and gameplay settings. Tester B uses a fresh installation of the four companions with Hub disabled. Compare the [release versions](RELEASE_PROCESS.md).
+1. Tester A updates the existing installation through `/xlplugins`. Preserve the current theme, shortcuts and gameplay settings. Tester B uses a fresh installation of the seven companions with Hub disabled. Compare the [release versions](RELEASE_PROCESS.md).
 2. Open `/srewind`, `/sduo`, `/sgoals` and `/sinventory`. B should see Modern 3 Obsidian. Switch one plugin to Modern 2 and back to Obsidian. Change text size and opacity, move, resize, minimize, restore and reload it. Other plugins should keep their own settings.
 3. A enables Rewind's game, Sentinel, dependency and timing observations. Record a short route with the windows closed, then open. Repeat after changing territory. Watch for delayed movement, repeated actions or frame stalls. Note the time and conditions of any incident.
 
@@ -31,10 +39,10 @@ These are **pending in-game checks**. Native ImGui renders use test fixtures. A 
 - [ ] **Displays.** Toggle `/sgoals overlay`. Test movement and click-through locking separately. Enable HUD sharing under Goals **Tracking** and the HUD **General** readout. Verify up to two pins and no personal labels. Disable either switch and confirm the readout clears.
 - [ ] **Inventory.** Search known HQ and NQ stacks. Manually open both available saddlebags and a retainer. Close, refresh and compare observed timestamps. Reopen after moving a stack. Check gearsets, equipped, protected and favorited items. Inventory must never initiate a move, sale, discard or hand-in.
 - [ ] **Warnings.** Add a Maps, Train or Scheduler shortcut to Quick Launch. Set a watched supply's minimum one above the carried quantity. With warning sharing enabled, check Hub Readiness, Treasure Maps and the Maps, Train or Scheduler shortcut. Lower the threshold to the carried quantity. Switch off warning sharing and verify details disappear while aggregate counts still work.
-- [ ] **Hub.** B enables Hub. Both players add and reorder all four cards and shortcuts, try Preview and Cancel, then save and reload. Test the Duo summary with its local sharing switch off and on. Unload a provider and ensure its stale status cannot dispatch a command. Reset the layout only on the test profile.
+- [ ] **Hub.** B enables Hub. Both players add and reorder all seven companion cards and cycle through the four shortcut slots, try Preview and Cancel, then save and reload. Test the Duo summary with its local sharing switch off and on. Unload a provider and ensure its stale status cannot dispatch a command. Reset the layout only on the test profile.
 - [ ] **Capture.** Run `/srewind capture 5` and use Hub's **Capture Issue** separately. Neither action should write a ZIP. Check the frozen timestamps, local warnings, dependency changes and actual actions. Export once without an image, then approve a timeline screenshot on a fresh capture and export again. Review `report.txt`, `events.json` and `diagnostics.json`. Only the approved capture should contain `timeline.png`. Check for names, chat, keys and coordinates before sharing anything.
 - [ ] **Duo cleanup.** Both players clear clipboard history. Check that logout removes the session key. After logging back in, use **Disconnect → Forget partner** on each device and verify the partner snapshot and permissions are cleared.
-- [ ] **Independent operation.** Unload the four companions and repeat a normal Hub, hunt, train, leve or scheduled workflow. Check existing settings, movement, queue order, pause and recovery against the previous behavior.
+- [ ] **Independent operation.** Unload the seven companions and repeat a normal Hub, hunt, train, leve or scheduled workflow. Check existing settings, movement, queue order, pause and recovery against the previous behavior.
 
 Keep exact timestamps, reproduction steps and pass/fail observations. If a source was unavailable, record the case as untested.
 

@@ -76,5 +76,23 @@
     "repository": "SentinelInventory",
     "branch": "main",
     "internalName": "SentinelInventory"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelSpoils",
+    "branch": "main",
+    "internalName": "SentinelSpoils"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelFarms",
+    "branch": "main",
+    "internalName": "SentinelFarms"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelReset",
+    "branch": "main",
+    "internalName": "SentinelReset"
   }
 ]

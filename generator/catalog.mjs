@@ -1,4 +1,19 @@
 import { inflateRawSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+const shields = JSON.parse(readFileSync(new URL("./obsidian-icons.json", import.meta.url), "utf8"));
+
+export function verifyShield(entry, png, rule = shields[entry.InternalName]) {
+  if (!rule || entry.IconUrl !== rule.url)
+    throw new Error(`${entry.InternalName} does not use its registered Obsidian icon URL.`);
+  if (png.length < 33 || png.toString("hex", 0, 8) !== "89504e470d0a1a0a" ||
+      png.toString("ascii", 12, 16) !== "IHDR" ||
+      png.readUInt32BE(16) !== 512 || png.readUInt32BE(20) !== 512 || png[24] !== 8 || png[25] !== 6)
+    throw new Error(`${entry.InternalName} needs a 512 by 512 RGBA PNG.`);
+  if (createHash("sha256").update(png).digest("hex") !== rule.sha256)
+    throw new Error(`${entry.InternalName} artwork differs from its approved Obsidian shield.`);
+}
 
 const retiredIdentities = new Set(["pvpsentinel","sentinelhunts","sentinelremote","minionfrontline"]);
 function rejectRetired(name) {
@@ -235,15 +250,7 @@ export function decodeContentsResponse(payload, sourceName) {
 
 export async function verifyEntryAssets(entry, fetchImpl = globalThis.fetch) {
   const icon = await downloadBytes(entry.IconUrl, fetchImpl, `${entry.InternalName} icon`);
-  if (
-    icon.length < 24
-    || icon[0] !== 0x89
-    || icon[1] !== 0x50
-    || icon[2] !== 0x4e
-    || icon[3] !== 0x47
-  ) {
-    throw new Error(`${entry.InternalName} IconUrl is not a valid PNG.`);
-  }
+  verifyShield(entry, icon);
 
   const packages = [
     {
@@ -271,11 +278,11 @@ export async function verifyEntryAssets(entry, fetchImpl = globalThis.fetch) {
       fetchImpl,
       `${entry.InternalName} ${packageInfo.label} release ZIP`,
     );
-    inspectPluginZip(zip, entry, packageInfo);
+    inspectPluginZip(zip, entry, packageInfo, icon);
   }
 }
 
-export function inspectPluginZip(bytes, entry, packageInfo) {
+export function inspectPluginZip(bytes, entry, packageInfo, icon) {
   if (!Buffer.isBuffer(bytes))
     bytes = Buffer.from(bytes);
   if (bytes.length === 0)
@@ -304,6 +311,13 @@ export function inspectPluginZip(bytes, entry, packageInfo) {
     throw new Error(`${entry.InternalName} package manifest is malformed JSON.`, { cause: error });
   }
 
+  if (icon) {
+    const rule = shields[entry.InternalName];
+    const matches = [...files].filter(([name]) => name.replaceAll("\\", "/") === rule.archivePath);
+    if (manifest.IconUrl !== entry.IconUrl || matches.length !== 1 ||
+        !extractZipEntry(bytes, matches[0][1]).equals(icon))
+      throw new Error(`${entry.InternalName} installer icon or IconUrl differs from the public manifest.`);
+  }
   for (const field of ["InternalName", "Name", "Author"]) {
     if (manifest[field] !== entry[field])
       throw new Error(`${entry.InternalName} package manifest '${field}' does not match the catalog.`);
@@ -392,6 +406,7 @@ function readZipDirectory(bytes) {
     const commentLength = bytes.readUInt16LE(offset + 32);
     const localHeaderOffset = bytes.readUInt32LE(offset + 42);
     const name = bytes.subarray(offset + 46, offset + 46 + nameLength).toString("utf8");
+    if (files.has(name)) throw new Error("Release archive has duplicate paths.");
     files.set(name, { compression, compressedSize, uncompressedSize, localHeaderOffset });
     offset += 46 + nameLength + extraLength + commentLength;
   }

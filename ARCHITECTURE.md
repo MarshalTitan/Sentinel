@@ -2,7 +2,7 @@
 
 ## Local integrations in SentinelCore 0.6.0.1
 
-Each plugin carries its own compatible libraries and owns its settings and subscriptions. The four companions use [Core.UI 0.6.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.0.1) and its `SentinelHost` for commands, drawing and optional summary endpoints. Unloading one plugin removes its own registrations. The host has no global service dependency. Existing callers of older Core versions keep their bundled libraries.
+Each plugin carries its own compatible libraries and owns its settings and subscriptions. The seven companions use [Core.UI 0.6.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.0.1) and its `SentinelHost` for commands, drawing and optional summary endpoints. Unloading one plugin removes its own registrations. The host has no global service dependency. Existing callers of older Core versions keep their bundled libraries.
 
 ### Process-local contracts
 
@@ -10,12 +10,15 @@ Each plugin carries its own compatible libraries and owns its settings and subsc
 | --- | --- |
 | `Sentinel.SentinelCore.Signal.v1` | Broadcast of three integers for source, event kind and a value from 0 through 100,000. Receivers validate the codes and handle calls from sender threads. |
 | `Sentinel.<InternalName>.Summary.v1` | Each companion returns up to two lines of cached text. Hub requests visible summaries on framework updates, at most once per channel every two seconds. |
+| `Sentinel.SentinelHub.Treasure.v1` | On request, Spoils reads an anonymous queue count and map rank hint. The call cannot change the queue. |
 | `Sentinel.SentinelRewind.Capture.v1` | Explicit Boolean request result. A successful request opens Rewind for review. Export is a separate action. |
 | `Sentinel.SentinelInventory.Readiness.v1` | Optional short list of low supplies. Empty also covers disabled sharing or unavailable inventory. |
 | `Sentinel.SentinelScheduler.Window.v1` | Minutes to the next pending Big Fish window, rounded up. Zero means open, −1 unavailable and −2 occupied. A sample older than three seconds is unavailable. |
 | `Sentinel.SentinelGoals.Hud.v1` | Optional pinned counter summary without custom labels. HUD visibility and sharing in Goals are separate settings. |
 
 IPC is available to other plugins in the same process. Treat observations as advisory. An installed plugin, loaded DLL or responding channel alone cannot establish gameplay readiness or authenticate a sender. No channel above carries a Duo key, partner snapshot, raw game log or exported archive.
+
+Farms reads optional Goals, Duo and Inventory summaries for its Companions view. Goals observes duty completions independently. Farms never adds a second credit.
 
 ### Producers and observations
 
@@ -27,7 +30,7 @@ IPC is available to other plugins in the same process. Treat observations as adv
 
 ### Data boundaries
 
-Rewind records known codes and limited numbers in memory. An explicit export can include an approved image of its timeline panel. Duo keeps its session key in memory and stores accepted partner data in the local configuration in plaintext. Anyone with the shared key can read or author snapshots. Local character keys separate journals and storage observations but offer no file encryption. Protect configuration backups and clear clipboard history after exchanging a Duo key. No remote service is required by these four companions.
+Rewind records known codes and limited numbers in memory. An explicit export can include an approved image of its timeline panel. Duo keeps its session key in memory and stores accepted partner data in the local configuration in plaintext. Anyone with the shared key can read or author snapshots. Local character keys separate journals and storage observations but offer no file encryption. Protect configuration backups and clear clipboard history after exchanging a Duo key. No remote service is required by these seven companions.
 
 ## Modern 3 presentation
 

@@ -1,8 +1,16 @@
 # Sentinel Ecosystem
 
-## Four independent companions
+## Seven independent companions
 
-Use `/xlplugins` to install or update through the [Sentinel catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json). Every plugin has its own release, preferences and command. You can use these four without Hub. None sends telemetry or requires a hosted account. Local configuration, exported files and clipboard history still need protection.
+Use `/xlplugins` to install or update through the [Sentinel catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json). Every plugin has its own release, preferences and command. You can use these seven without Hub. None sends telemetry or requires a hosted account. Local configuration, exported files and clipboard history still need protection.
+
+### Track rewards and reset cycles
+
+- [Spoils](https://github.com/MarshalTitan/SentinelSpoils) can read a hint from the Hub map queue. Review observations in `/sspoils review`. Confirm owners, portal outcomes, progress, recipients and prices before splitting the pool. Copying the anonymous recap leaves posting up to you.
+- [Farms](https://github.com/MarshalTitan/SentinelFarms) tracks the armed duty. Keep unknown times out of clear averages. Review item observations and exchange requirements. Optional companion readings never change Goals, Duo or Inventory.
+- [Reset](https://github.com/MarshalTitan/SentinelReset) combines game readings, optional duty counters and manual checklists per character. Check the source and cycle before claiming a reward. Toggle the floating tracker with `/sreset overlay`.
+
+In `/shub` open **Dashboard → Customize** to pin any of these cards or assign one of four Quick Launch slots. Existing layouts are retained.
 
 ### Investigate a problem with Rewind
 
@@ -44,7 +52,7 @@ Under `/sinventory supplies`, set a positive minimum for a category or specific 
 
 In `/shub`, open **Plugins** to see installation and load state. The **Up next** card shows whole minutes to Scheduler’s next Big Fish window, **Open**, **Busy** or **Unavailable**. In Obsidian, add a companion card to the dashboard to open the plugin or review its summary. Rewind shows issue counts and a capture action. Duo exposes availability and a suggested activity only if you enable its local sharing option. Goals displays up to two pinned counters without custom labels. Inventory reports free slots, cleanup candidates and low supply counts. Turning off detailed supply warnings leaves the aggregate Inventory card available.
 
-## Obsidian across all 13 plugins
+## Obsidian across all 16 plugins
 
 Each plugin bundles its compatible SentinelCore libraries and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
 

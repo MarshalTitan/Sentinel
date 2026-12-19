@@ -2,7 +2,7 @@
 
 This repository is the permanent public catalog for independently versioned Sentinel plugins.
 
-[Navigation polish: current versions, shared design and validation](docs/NAVIGATION_POLISH.md).
+[Release versions](RELEASE_PROCESS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
 
 Add this URL under **Dalamud Settings → Experimental → Custom Plugin Repositories**:
 
@@ -14,12 +14,23 @@ Then open `/xlplugins`, search for the plugin, and choose **Install**. The URL, 
 `InternalName` values, and existing plugin configurations do not change when the catalog is
 reconciled.
 
+## Choose a companion
+
+The catalog has 13 installable plugins. These four utilities run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
+
+| Plugin | Open | First step |
+| --- | --- | --- |
+| [Sentinel Rewind](https://github.com/MarshalTitan/SentinelRewind) | `/srewind` | After an incident, use `/srewind capture 5`. Review the last five minutes before exporting a ZIP. |
+| [Sentinel Duo](https://github.com/MarshalTitan/SentinelDuo) | `/sduo` | Agree on what to share with one partner. Exchange encrypted snapshots manually under **Sharing**. |
+| [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Create and pin a goal. Check whether its progress comes from the game, local events or manual entries. |
+| [Sentinel Inventory](https://github.com/MarshalTitan/SentinelInventory) | `/sinventory` | Search for an item and check the location and observation time. Use **Supplies** to set minimum quantities. |
+
+In `/shub`, choose **Dashboard → Customize** to add the new cards and Quick Launch shortcuts. Rewind captures stay local, Duo sharing starts off and Inventory offers read-only suggestions. Review [data and sharing limits](SENTINEL_ECOSYSTEM.md), [current versions](RELEASE_PROCESS.md) and the [two-player checklist](TEST_MATRIX.md).
+
 ## Source-of-truth architecture
 
 Each installable plugin repository owns its authoritative `repo.json`, release ZIP, icon, version,
-Dalamud API level, description, tags, and other plugin-specific metadata. The current catalog
-contains only SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD,
-SentinelHub, SentinelTrain, SentinelLeves and SentinelScheduler. See [retired projects and installation safeguards](docs/RETIREMENTS.md).
+Dalamud API level, description, tags, and other plugin-specific metadata. The [registry](generator/plugins.json) identifies the authoritative repository and branch for each plugin. See [retired projects and installation safeguards](docs/RETIREMENTS.md).
 
 Sentinel Scheduler publishes its binary, icon and authoritative manifest on the
 [`scheduler-releases` branch](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases).
@@ -150,4 +161,4 @@ configuration continuity is tied to its unchanged `InternalName`.
 
 ## Supported projects and retirements
 
-The supported installable plugins are SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelTrain, SentinelLeves and SentinelScheduler. SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.
+The supported installable plugins are SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelTrain, SentinelLeves, SentinelScheduler, SentinelRewind, SentinelDuo, SentinelGoals and SentinelInventory. SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.

@@ -1,6 +1,44 @@
 # Test Matrix
 
-## Obsidian acceptance
+## Companion acceptance with two players
+
+These are **pending in-game checks**. Native ImGui renders use test fixtures. A fixture can validate layout and clicks but cannot establish a real unlock, server credit, live transfer or movement performance.
+
+### Set up separately
+
+1. Tester A updates the existing installation through `/xlplugins`. Preserve the current theme, shortcuts and gameplay settings. Tester B uses a fresh installation of the four companions with Hub disabled. Compare the [release versions](RELEASE_PROCESS.md).
+2. Open `/srewind`, `/sduo`, `/sgoals` and `/sinventory`. B should see Modern 3 Obsidian. Switch one plugin to Modern 2 and back to Obsidian. Change text size and opacity, move, resize, minimize, restore and reload it. Other plugins should keep their own settings.
+3. A enables Rewind's game, Sentinel, dependency and timing observations. Record a short route with the windows closed, then open. Repeat after changing territory. Watch for delayed movement, repeated actions or frame stalls. Note the time and conditions of any incident.
+
+### Exchange a Duo snapshot
+
+| Step | Tester A | Tester B | Expected result |
+| --- | --- | --- | --- |
+| Consent | Under `/sduo share`, choose only job and mounts. Leave wishlist and availability off. | Select your own outgoing permissions. | Each preview contains only the sender's approved fields. |
+| Key | Use **New key → Copy key**. Exchange it privately, separately from snapshots. | Use **Paste key** and compare fingerprints with A. | Fingerprints agree. Neither player includes the key in a screenshot or issue. |
+| First import | Wait for the collection scan, choose **Preview export** and then **Copy snapshot**. | Choose **Preview import**, inspect the scope and select **Accept and save**. Reverse roles. | Shared values match the character at export. Withheld readings stay unknown. |
+| Rejection | Keep the previous snapshot for this check. | Try the same snapshot again and test a wrong key. | Invalid or repeated data cannot replace an accepted snapshot. Restore the agreed key before continuing. |
+| Replacement | Send a newer export with mounts withheld. | Inspect and accept it. | Previous mount data disappears. A missing field never means a missing collectible. |
+| Availability | Choose a shared activity, enable interests and availability, set Ready and send a new snapshot. | Repeat in reverse. Compare suggestions and any selected wishlist targets. | Readiness reflects the last exchange and expires after 15 minutes. A stale snapshot cannot qualify as ready now. |
+| Local history | Log and undo a run. Mark a relic manually. | Verify the partner view only changes after an exchange. | Private favorites and run history stay local. Check relics only when explicitly shared. |
+| Local sharing | Enable Duo’s local summary. Exchange fresh availability and inspect the Hub card. | Share availability with A but keep the local summary disabled. | A sees the shared presence and suggestion when available. B can check the private state later in Hub. |
+
+### Check progression, supplies and diagnostics
+
+- [ ] **Goals.** Both players create one manual and one game-backed goal. Open Achievements in game and refresh. Compare a specific unlock, a rod-fishing entry and a job level. Change a manual value, inspect daily gains, archive and restore the goal. Switch characters and verify journals stay separate.
+- [ ] **Event counters.** Create local goals before the activity. Verify one confirmed personal S credit, one A credit and one completed battleleve when available. Reports without credit and SS marks must leave the S counter unchanged. Add a new map in Hub, complete it and undo. Only the initial addition increments Maps queued. Verify a duty completion independently of hunt or map counters.
+- [ ] **Scheduling.** Give two open goals the same activity. Compare recommendations and Hub’s **Up next** card with a known upcoming Big Fish window, a reserved activity and Scheduler disabled. Check that Hub shows **Open** during an open window, **Busy** when occupied and **Unavailable** without a forecast. Busy or reserved time should suppress overlapping suggestions. An unavailable forecast cannot guarantee free time. No suggestion should launch an activity.
+- [ ] **Displays.** Toggle `/sgoals overlay`. Test movement and click-through locking separately. Enable HUD sharing under Goals **Tracking** and the HUD **General** readout. Verify up to two pins and no personal labels. Disable either switch and confirm the readout clears.
+- [ ] **Inventory.** Search known HQ and NQ stacks. Manually open both available saddlebags and a retainer. Close, refresh and compare observed timestamps. Reopen after moving a stack. Check gearsets, equipped, protected and favorited items. Inventory must never initiate a move, sale, discard or hand-in.
+- [ ] **Warnings.** Add a Maps, Train or Scheduler shortcut to Quick Launch. Set a watched supply's minimum one above the carried quantity. With warning sharing enabled, check Hub Readiness, Treasure Maps and the Maps, Train or Scheduler shortcut. Lower the threshold to the carried quantity. Switch off warning sharing and verify details disappear while aggregate counts still work.
+- [ ] **Hub.** B enables Hub. Both players add and reorder all four cards and shortcuts, try Preview and Cancel, then save and reload. Test the Duo summary with its local sharing switch off and on. Unload a provider and ensure its stale status cannot dispatch a command. Reset the layout only on the test profile.
+- [ ] **Capture.** Run `/srewind capture 5` and use Hub's **Capture Issue** separately. Neither action should write a ZIP. Check the frozen timestamps, local warnings, dependency changes and actual actions. Export once without an image, then approve a timeline screenshot on a fresh capture and export again. Review `report.txt`, `events.json` and `diagnostics.json`. Only the approved capture should contain `timeline.png`. Check for names, chat, keys and coordinates before sharing anything.
+- [ ] **Duo cleanup.** Both players clear clipboard history. Check that logout removes the session key. After logging back in, use **Disconnect → Forget partner** on each device and verify the partner snapshot and permissions are cleared.
+- [ ] **Independent operation.** Unload the four companions and repeat a normal Hub, hunt, train, leve or scheduled workflow. Check existing settings, movement, queue order, pause and recovery against the previous behavior.
+
+Keep exact timestamps, reproduction steps and pass/fail observations. If a source was unavailable, record the case as untested.
+
+## Earlier nine-plugin Obsidian acceptance
 
 Core passed nine general and twenty UI test groups. Native ImGui checks exercise the nine plugin windows at 1080p, 1440p and 4K with 100%, 125%, 150% and 200% UI scales, narrow and standard widths and both themes. Hub editor checks also cover 85%, 100% and 135% text. Simulated missing and delayed artwork requests kept the cache bounded. The release ZIPs matched all 700 zone textures, 100 hunt textures and 1,126 territory mappings.
 

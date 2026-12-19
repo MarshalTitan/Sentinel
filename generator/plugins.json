@@ -52,5 +52,29 @@
     "repository": "Sentinel",
     "branch": "scheduler-releases",
     "internalName": "SentinelScheduler"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelRewind",
+    "branch": "main",
+    "internalName": "SentinelRewind"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelDuo",
+    "branch": "main",
+    "internalName": "SentinelDuo"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelGoals",
+    "branch": "main",
+    "internalName": "SentinelGoals"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelInventory",
+    "branch": "main",
+    "internalName": "SentinelInventory"
   }
 ]

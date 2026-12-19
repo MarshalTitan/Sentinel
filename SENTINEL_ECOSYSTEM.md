@@ -1,10 +1,58 @@
 # Sentinel Ecosystem
 
-## Obsidian across all nine plugins
+## Four independent companions
 
-Each plugin includes [Core 0.5.1.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.5.1.1) and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
+Use `/xlplugins` to install or update through the [Sentinel catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json). Every plugin has its own release, preferences and command. You can use these four without Hub. None sends telemetry or requires a hosted account. Local configuration, exported files and clipboard history still need protection.
+
+### Investigate a problem with Rewind
+
+Open `/srewind` and choose the sources and retention in **Recording**. After a problem, select **Capture Issue** or use `/srewind capture 5`. The available ranges are 1, 5, 10, 15 and 30 minutes, limited by what remains in memory. Review the frozen timeline before selecting **Export ZIP**. The saved report covers every recorded category in the selected interval, even if the timeline is filtered.
+
+The ZIP contains a chronological report, structured events, recording settings, timing summaries, plugin versions and dependency observations. The optional image shows the sanitized Rewind timeline panel. Preview and approve it for each capture. The recorder excludes chat, raw logs, coordinates and character names. Timestamps, territory numbers and plugin lists can still identify play patterns. Share a reviewed report yourself. **Clear memory** and logout leave previously exported files on disk.
+
+### Compare progress with Duo
+
+Use `/sduo together` to set availability and select interests under **Activities**. Use `/sduo share` to choose permissions. The players control their outgoing fields separately. Wishlist entries may disclose item IDs even when a collection is hidden. Follow the [private exchange instructions](https://github.com/MarshalTitan/SentinelDuo#first-private-exchange) and [two-player checks](TEST_MATRIX.md). Each accepted snapshot replaces the previous one. Withheld or unavailable fields show as unknown.
+
+Partner readings reflect the last exchange. Presence expires after 15 minutes. Refresh by exchanging another snapshot. Approved fields can include job, level, world, territory, activity, gear condition, food time, main bag space, weekly capped tomestones and readiness. Compare mounts, minions, achievements, fashion accessories, Blue Mage spells, rod fishing, Big Fish and sightseeing. Relics and run history use manual entries. Ready notifications depend on accepting a fresh partner update. Enable wishlist alerts on your device to follow newly observed unlocks. Selected Extreme mounts and eight fish have specific farming suggestions. Access, bait, prerequisites and party composition still need checking.
+
+**Sharing is off by default.** Duo encrypts clipboard snapshots. Accepted partner data is saved in plaintext in the local configuration. Keep the key private, verify fingerprints together and clear clipboard history. **Forget key** clears the session secret. **Disconnect → Forget partner** removes the local partner snapshot and resets sharing. Each player must clear their own copies. Live synchronization is deferred.
+
+### Track progress with Goals
+
+Open `/sgoals` and select **New goal**. Set a target, priority and optional deadline. Pin favorites, inspect gains and archive completed goals. Use `/sgoals overlay` for the compact tracker. To display up to two pins in HUD, enable **Tracking → Share pins with Sentinel HUD** in Goals and enable pinned goals in HUD's **General** settings.
+
+| Source | What a gain means |
+| --- | --- |
+| Game | Changes in known unlocks, job levels, rod fishing logs or achievements. Open Achievements in game to load its data. A single achievement records completion only. |
+| Local | New personal S or A rank credits, completed battleleves, completed duties including PvP losses, or entries added to the Hub treasure map queue. The queue counter measures additions even if the map is never completed. |
+| Manual | A baseline and adjustments you enter yourself. Use this for unsupported counters such as PvP series experience. |
+
+Local counters start at zero and require an active goal and a loaded event source. Past or missed events cannot be recovered. Game-derived goals keep the last saved reading while waiting for fresh data.
+
+Daily, weekly and monthly gains follow UTC, with weeks starting Monday. Lifetime gain starts from the goal's baseline. Estimated dates depend on recent progress. Assign two unfinished goals to the same activity to see a possible overlap. Scheduler can supply the next Big Fish window and reservation state. Without a usable forecast, check your plans before starting. Suggestions never queue or start activities.
+
+### Check bags and supplies with Inventory
+
+Open `/sinventory search` to compare quantities by location and quality. Observe main bags, equipped gear, Armoury Chest, supported currency and crystal containers, saddlebags and retainer storage. Manually open each saddlebag and retainer. Recheck cached observations whenever you move a stack. Clear remembered storage if a retainer is replaced, because remembered retainers use numbered roster slots.
+
+Use **Review** to inspect the reason for a possible sale, desynthesis, expert delivery or market listing. Categories can overlap. Market eligibility provides no sale price. Protect favorites and any progression or glamour items you value. Automatic protection depends on available data and cannot recognize every future relic ingredient. Inventory never sells, discards, transfers, desynthesizes or submits items. A protection affects Inventory's suggestions only.
+
+Under `/sinventory supplies`, set a positive minimum for a category or specific item. Minima and protection rules apply across characters. Observed storage is separated by character. Enable **Share warnings with Hub Readiness** for low supplies on Hub's Readiness, Treasure Maps and Plugins pages and warnings on selected launch shortcuts. Carried supply counts exclude remembered storage.
+
+### Optional Hub cards
+
+In `/shub`, open **Plugins** to see installation and load state. The **Up next** card shows whole minutes to Scheduler’s next Big Fish window, **Open**, **Busy** or **Unavailable**. In Obsidian, add a companion card to the dashboard to open the plugin or review its summary. Rewind shows issue counts and a capture action. Duo exposes availability and a suggested activity only if you enable its local sharing option. Goals displays up to two pinned counters without custom labels. Inventory reports free slots, cleanup candidates and low supply counts. Turning off detailed supply warnings leaves the aggregate Inventory card available.
+
+## Obsidian across all 13 plugins
+
+Each plugin bundles its compatible SentinelCore libraries and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
 
 In Hub, open **Dashboard → Customize → Add a card** to pin destinations including More pages. Rearrange or remove cards, choose up to four Quick Launch links, then select **Preview** and **Save layout**. **Cancel** discards the draft. **Reset layout** restores the original four widgets and shortcuts when saved. Zone and hunt artwork ships in the owning plugin's normal update and can be switched off. See [release and rollback versions](RELEASE_PROCESS.md).
+
+## Earlier releases and acceptance records
+
+The entries below describe the scope at the time of each release. Use the [current release table](RELEASE_PROCESS.md) for installation and upgrade decisions.
 
 ## Modern 3 Obsidian, 18 December 2026
 

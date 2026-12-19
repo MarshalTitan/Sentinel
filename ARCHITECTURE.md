@@ -1,8 +1,37 @@
 # Architecture
 
+## Local integrations in SentinelCore 0.6.0.1
+
+Each plugin carries its own compatible libraries and owns its settings and subscriptions. The four companions use [Core.UI 0.6.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.0.1) and its `SentinelHost` for commands, drawing and optional summary endpoints. Unloading one plugin removes its own registrations. The host has no global service dependency. Existing callers of older Core versions keep their bundled libraries.
+
+### Process-local contracts
+
+| Channel | Payload and use |
+| --- | --- |
+| `Sentinel.SentinelCore.Signal.v1` | Broadcast of three integers for source, event kind and a value from 0 through 100,000. Receivers validate the codes and handle calls from sender threads. |
+| `Sentinel.<InternalName>.Summary.v1` | Each companion returns up to two lines of cached text. Hub requests visible summaries on framework updates, at most once per channel every two seconds. |
+| `Sentinel.SentinelRewind.Capture.v1` | Explicit Boolean request result. A successful request opens Rewind for review. Export is a separate action. |
+| `Sentinel.SentinelInventory.Readiness.v1` | Optional short list of low supplies. Empty also covers disabled sharing or unavailable inventory. |
+| `Sentinel.SentinelScheduler.Window.v1` | Minutes to the next pending Big Fish window, rounded up. Zero means open, −1 unavailable and −2 occupied. A sample older than three seconds is unavailable. |
+| `Sentinel.SentinelGoals.Hud.v1` | Optional pinned counter summary without custom labels. HUD visibility and sharing in Goals are separate settings. |
+
+IPC is available to other plugins in the same process. Treat observations as advisory. An installed plugin, loaded DLL or responding channel alone cannot establish gameplay readiness or authenticate a sender. No channel above carries a Duo key, partner snapshot, raw game log or exported archive.
+
+### Producers and observations
+
+- **Rewind** keeps a local queue of up to 8,192 entries, subject to retention. It samples movement, target and travel casts four times per second, observes condition and territory transitions, batches frame intervals and checks known plugin availability. Short events can escape sampling. A slow frame can coincide with loading or another plugin's work. The report cannot assign a cause from timing alone.
+- **S Rank, Train, Leves, Scheduler and Hub** report selected transitions through Core. Decisions, requests and confirmed outcomes are distinct. Goals counts confirmed personal S and A rank credits, completed battleleves and new Hub map entries. An SS credit does not advance an S goal. Hub defers dispatch until after processing its own state changes. Map reordering, undo, queue clear and character binding do not award a new map entry. Readiness submissions can be followed by rejection. The game still controls the outcome.
+- **Goals** separates game-derived values from local counters and manual adjustments. It uses Dalamud duty completions, game sheets and unlock state, available workflow busy signals and Scheduler's read-only timing. Group suggestions use estimated activity durations and the configured fishing reserve. No automatic queue or travel request is generated.
+- **Inventory** groups item observations by location and quality, retaining timestamps for remembered storage. Incomplete main bags suspend analysis. Shortage alerts use carried supplies. Equipped gear, gearset, item metadata and protection rules affect review eligibility. The plugin cannot mutate inventory.
+- **Duo** reads its own character while visible and processes collection scans in bounded batches. Users explicitly exchange encrypted snapshots. A random sender identifier and timestamps bind successive accepted snapshots to the saved partner. Imports reject malformed or outdated messages. Presence expires independently of the retained collection snapshot.
+
+### Data boundaries
+
+Rewind records known codes and limited numbers in memory. An explicit export can include an approved image of its timeline panel. Duo keeps its session key in memory and stores accepted partner data in the local configuration in plaintext. Anyone with the shared key can read or author snapshots. Local character keys separate journals and storage observations but offer no file encryption. Protect configuration backups and clear clipboard history after exchanging a Duo key. No remote service is required by these four companions.
+
 ## Modern 3 presentation
 
-[Core.UI 0.5.1.1](https://github.com/MarshalTitan/SentinelCore/tree/v0.5.1.1/src/SentinelCore.UI) scopes its palette and font handles to the drawing window. The isolated font atlas builds on demand. Canvas labels use the same raster for measurement and a single pixel-aligned draw. Modern 2 keeps its existing tokens. Each plugin stores its own theme and Obsidian text size.
+[Core.UI 0.6.0.1](https://github.com/MarshalTitan/SentinelCore/tree/v0.6.0.1/src/SentinelCore.UI) scopes its palette and font handles to the drawing window. The isolated font atlas builds on demand. Canvas labels use the same raster for measurement and a single pixel-aligned draw. Modern 2 keeps its existing tokens. Each plugin stores its own theme and Obsidian text size.
 
 Hub migrates widget order and visibility to stable card identifiers. Editing uses a separate draft and previews are read-only. Local zone and hunt manifests are read once on demand. The provider owns texture lifetimes. Each artwork resolver keeps up to eight shared image requests and reads only the current frame's wrap. Hub uses territory ID. S Rank uses DataId or an already confirmed SS profile, never an inferred target from a zone. Rendering does not start travel, combat or tagging.
 

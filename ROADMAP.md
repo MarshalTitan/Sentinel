@@ -1,8 +1,22 @@
 # Roadmap
 
+## Companion follow-up
+
+The four companions are individually installable. Run the [two-player checks](TEST_MATRIX.md) using the [current versions](RELEASE_PROCESS.md) and record the exact plugin versions with each finding. Keep the first in-game pass focused on these boundaries.
+
+| Area | What to validate | Current limit |
+| --- | --- | --- |
+| Rewind | Reproduce a known issue and compare the chronological export with what both testers observed. Check privacy and frame pacing. | Short transitions can escape sampling. Plugins provide selected events. Screenshot approval applies to a timeline image only. |
+| Duo | Verify field withdrawal, replay rejection, stale readiness and disconnect with two real character profiles. | Sharing uses manual snapshots. Live pairing would need mutual approval, authenticated sessions, revocation and a separate privacy review. |
+| Goals | Compare personal credits, duty counts and fishing unlocks to game records. Test suggestions near a Scheduler reservation. | Missing past events cannot be reconstructed. Single achievements expose completion only. PvP series progress is manual. |
+| Inventory | Revisit each observed store, move an item manually and compare totals and timestamps. Check protections on valuable gear. | Cached storage can be stale. Recommendations depend on available metadata. Selling, discarding, moving, desynthesizing and hand-ins stay outside Inventory. |
+| Hub and HUD | Verify card layout persistence, advisory supply warnings and both HUD sharing switches. Repeat with each provider unloaded. | Both interfaces depend on optional, local provider data. Keep custom goal labels and Duo keys private. |
+
+Sentinel Adventures remains postponed.
+
 ## Obsidian follow-up
 
-The nine plugins now support Obsidian. Check the 350 Hub scenes across 1,126 mapped territories, including shared scenes. Test the 47 S and three SS illustrations against live names and portraits, especially across rapid changes. Prioritize feedback on glyphs, slider contrast, high DPI, overlays and movement frame pacing. Big Fish in Hub still needs a read-only forecast provider.
+All 13 plugins support Obsidian. Check the 350 Hub scenes across 1,126 mapped territories, including shared scenes. Test the 47 S and three SS illustrations against live names and portraits, especially across rapid changes. Prioritize feedback on glyphs, slider contrast, high DPI, overlays and movement frame pacing. Scheduler supplies the read-only fishing window to Goals and Hub’s **Up next** Big Fish row. Compare the displayed minutes, open and busy states in game and check the fallback with Scheduler disabled.
 
 ## Hub Readiness follow-up
 

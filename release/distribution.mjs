@@ -12,6 +12,11 @@ export const owners = Object.freeze({
   SentinelSpoils: 'MarshalTitan/SentinelSpoils',
   SentinelFarms: 'MarshalTitan/SentinelFarms',
   SentinelReset: 'MarshalTitan/SentinelReset',
+  SentinelRoster: 'MarshalTitan/SentinelRoster',
+  SentinelWorkshop: 'MarshalTitan/SentinelWorkshop',
+  SentinelExchange: 'MarshalTitan/SentinelExchange',
+  SentinelGlamour: 'MarshalTitan/SentinelGlamour',
+  SentinelAtlas: 'MarshalTitan/SentinelAtlas',
   SentinelLeves: 'MarshalTitan/SentinelLeves',
 });
 export function versionParts(version) {

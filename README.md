@@ -22,10 +22,10 @@ The catalog has 16 installable plugins. These seven utilities run independently.
 | --- | --- | --- |
 | [Sentinel Spoils](https://github.com/MarshalTitan/SentinelSpoils) | `/sspoils` | Start a session. Record the map owner, confirm loot and check the split before copying a recap. |
 | [Sentinel Farms](https://github.com/MarshalTitan/SentinelFarms) | `/sfarms` | Select the duty and arm the tracker. Review the run log and confirm loot. |
-| [Sentinel Reset](https://github.com/MarshalTitan/SentinelReset) | `/sreset` | Choose tasks, set reminders and pin the ones you want on the optional tracker. |
+| [Sentinel Reset](https://github.com/MarshalTitan/SentinelReset) | `/sreset` | Check **History** for the activities counted this cycle. Pin tasks and open `/sreset overlay` for the floating tracker. |
 | [Sentinel Rewind](https://github.com/MarshalTitan/SentinelRewind) | `/srewind` | After an incident, use `/srewind capture 5`. Review the last five minutes before exporting a ZIP. |
-| [Sentinel Duo](https://github.com/MarshalTitan/SentinelDuo) | `/sduo` | Agree on what to share with one partner. Exchange encrypted snapshots manually under **Sharing**. |
-| [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Create and pin a goal. Check whether its progress comes from the game, local events or manual entries. |
+| [Sentinel Duo](https://github.com/MarshalTitan/SentinelDuo) | `/sduo` | Use `/sduo add` to exchange a private invite. Choose which information each friend can see. You can also use manual snapshots. |
+| [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Open `/sgoals achievements` to browse achievements. Select **Add to Goals** and check the first reading. |
 | [Sentinel Inventory](https://github.com/MarshalTitan/SentinelInventory) | `/sinventory` | Search for an item and check the location and observation time. Use **Supplies** to set minimum quantities. |
 
 In `/shub`, choose **Dashboard → Customize** to add the new cards and Quick Launch shortcuts. Rewind captures stay local, Duo sharing starts off and Inventory offers read-only suggestions. Review [data and sharing limits](SENTINEL_ECOSYSTEM.md), [current versions](RELEASE_PROCESS.md) and the [two-player checklist](TEST_MATRIX.md).

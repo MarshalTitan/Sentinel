@@ -18,21 +18,32 @@ Open `/srewind` and choose the sources and retention in **Recording**. After a p
 
 The ZIP contains a chronological report, structured events, recording settings, timing summaries, plugin versions and dependency observations. The optional image shows the sanitized Rewind timeline panel. Preview and approve it for each capture. The recorder excludes chat, raw logs, coordinates and character names. Timestamps, territory numbers and plugin lists can still identify play patterns. Share a reviewed report yourself. **Clear memory** and logout leave previously exported files on disk.
 
-### Compare progress with Duo
+### Connect with friends in Duo
 
-Use `/sduo together` to set availability and select interests under **Activities**. Use `/sduo share` to choose permissions. The players control their outgoing fields separately. Wishlist entries may disclose item IDs even when a collection is hidden. Follow the [private exchange instructions](https://github.com/MarshalTitan/SentinelDuo#first-private-exchange) and [two-player checks](TEST_MATRIX.md). Each accepted snapshot replaces the previous one. Withheld or unavailable fields show as unknown.
+1. Both players open `/sduo add` on the characters they want to use. Leave the prefilled [Sentinel relay](https://github.com/MarshalTitan/SentinelDuo/tree/main/relay) in place. Choose a local nickname.
+2. One player creates an invite and sends the code privately. The other enters it, checks the relay address and accepts within ten minutes. Keep both clients online until paired.
+3. Select each friend in **Friends**. Availability is visible after pairing. Gameplay fields start off. Choose the fields that person should receive. To share aggregate Goals or Reset counts, also enable their local sharing switches in **Tracking** or **Customize**.
+4. Use **Together** to compare progress. Busy keeps sharing. Unavailable withdraws information when delivered. Offline closes the link and leaves last-known data visible. Disconnect deletes the local credential and requires a new invite. An offline partner may still need to remove their copy.
 
-Partner readings reflect the last exchange. Presence expires after 15 minutes. Refresh by exchanging another snapshot. Approved fields can include job, level, world, territory, activity, gear condition, food time, main bag space, weekly capped tomestones and readiness. Compare mounts, minions, achievements, fashion accessories, Blue Mage spells, rod fishing, Big Fish and sightseeing. Relics and run history use manual entries. Ready notifications depend on accepting a fresh partner update. Enable wishlist alerts on your device to follow newly observed unlocks. Selected Extreme mounts and eight fish have specific farming suggestions. Access, bait, prerequisites and party composition still need checking.
+The hosted relay can take time to wake. Both players must be connected to exchange changes. Up to 16 friendships per character reconnect automatically. Live credentials and received live data use Windows user protection. Protect local configurations and clipboard history. No account or game identifier is needed to find a partner.
 
-**Sharing is off by default.** Duo encrypts clipboard snapshots. Accepted partner data is saved in plaintext in the local configuration. Keep the key private, verify fingerprints together and clear clipboard history. **Forget key** clears the session secret. **Disconnect → Forget partner** removes the local partner snapshot and resets sharing. Each player must clear their own copies. Live synchronization is deferred.
+The separate **Snapshots** page (`/sduo share`) still supports manual encrypted clipboard exchanges. Accepted manual data can remain in local configuration in plaintext. Clear any unwanted snapshot on both computers. See [Duo's setup and privacy guide](https://github.com/MarshalTitan/SentinelDuo#add-a-friend).
+
+### See what Reset counted
+
+Select **Confirmed** or **History** to distinguish active completions from archived ones. A unique activity contributes at most once in its current cycle. Grand Company and Cactpot tasks have their own boundaries. An unchanged weekly objective survives a daily rollover. Use `/sreset refresh` to request fresh available readings. An explicit correction takes precedence for that cycle until automatic readings are resumed.
+
+The [Reset guide](https://github.com/MarshalTitan/SentinelReset#how-confirmation-works) explains which readings require opening an in-game window, observing a result or confirming a reward yourself.
 
 ### Track progress with Goals
+
+Open `/sgoals achievements`, search by name, reward or requirement and choose **Add to Goals**. A numerical reading establishes a baseline. Gains start with the next increase. A confirmed unlock can lack a numerical counter. If a count is unavailable, select the achievement in the game, close its window and choose **Read** while idle. History groups observed changes by UTC day, including changes first seen after an absence. See the [watchlist guide](https://github.com/MarshalTitan/SentinelGoals#achievement-watchlist).
 
 Open `/sgoals` and select **New goal**. Set a target, priority and optional deadline. Pin favorites, inspect gains and archive completed goals. Use `/sgoals overlay` for the compact tracker. To display up to two pins in HUD, enable **Tracking → Share pins with Sentinel HUD** in Goals and enable pinned goals in HUD's **General** settings.
 
 | Source | What a gain means |
 | --- | --- |
-| Game | Changes in known unlocks, job levels, rod fishing logs or achievements. Open Achievements in game to load its data. A single achievement records completion only. |
+| Game | Changes in known unlocks, job levels, rod fishing logs or achievements. Open Achievements in game to load its data. Achievements show numerical progress when the game supplies a matching counter. |
 | Local | New personal S or A rank credits, completed battleleves, completed duties including PvP losses, or entries added to the Hub treasure map queue. The queue counter measures additions even if the map is never completed. |
 | Manual | A baseline and adjustments you enter yourself. Use this for unsupported counters such as PvP series experience. |
 
@@ -53,6 +64,10 @@ Under `/sinventory supplies`, set a positive minimum for a category or specific 
 In `/shub`, open **Plugins** to see installation and load state. The **Up next** card shows whole minutes to Scheduler’s next Big Fish window, **Open**, **Busy** or **Unavailable**. In Obsidian, add a companion card to the dashboard to open the plugin or review its summary. Rewind shows issue counts and a capture action. Duo exposes availability and a suggested activity only if you enable its local sharing option. Goals displays up to two pinned counters without custom labels. Inventory reports free slots, cleanup candidates and low supply counts. Turning off detailed supply warnings leaves the aggregate Inventory card available.
 
 ## Obsidian across all 16 plugins
+
+On dependency pages, emerald means loaded, red identifies an unmet requirement for the active configuration and neutral means optional or unknown. Read the text for operational readiness. One usable announcement provider satisfies S Rank. Full Combat Assist adds BossMod and the chosen rotation provider only when enabled. In Profiles, the live status stays distinct from the requested state.
+
+Use the header slider in Hub's floating windows, including Treasure Maps, and the Goals and Reset trackers. Minimize retains the tracker contents. The Hub queue background and individual card opacity remain separate.
 
 Each plugin bundles its compatible SentinelCore libraries and runs independently. New installs start in Modern 3 / Obsidian. Existing theme choices persist. Choose Modern 2 or adjust Obsidian text size in each plugin's appearance settings. Train retains its other Glasswork themes.
 

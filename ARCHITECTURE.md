@@ -1,8 +1,8 @@
 # Architecture
 
-## Local integrations in SentinelCore 0.6.0.1
+## Local integrations and Core 0.6.1.1
 
-Each plugin carries its own compatible libraries and owns its settings and subscriptions. The seven companions use [Core.UI 0.6.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.0.1) and its `SentinelHost` for commands, drawing and optional summary endpoints. Unloading one plugin removes its own registrations. The host has no global service dependency. Existing callers of older Core versions keep their bundled libraries.
+Each plugin owns its configuration and bundles a compatible Core. [Core 0.6.1.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.6.1.1) adds full-row availability states, selected table colors and scalable floating controls. Existing consumers can continue using earlier packages. Installation, load state and operational readiness are separate observations.
 
 ### Process-local contracts
 
@@ -14,6 +14,8 @@ Each plugin carries its own compatible libraries and owns its settings and subsc
 | `Sentinel.SentinelRewind.Capture.v1` | Explicit Boolean request result. A successful request opens Rewind for review. Export is a separate action. |
 | `Sentinel.SentinelInventory.Readiness.v1` | Optional short list of low supplies. Empty also covers disabled sharing or unavailable inventory. |
 | `Sentinel.SentinelScheduler.Window.v1` | Minutes to the next pending Big Fish window, rounded up. Zero means open, −1 unavailable and −2 occupied. A sample older than three seconds is unavailable. |
+| `Sentinel.SentinelGoals.Duo.v1` | Opt-in counts of tracked, completed and pinned goals. |
+| `Sentinel.SentinelReset.Duo.v1` | Opt-in daily and weekly done and total counts. |
 | `Sentinel.SentinelGoals.Hud.v1` | Optional pinned counter summary without custom labels. HUD visibility and sharing in Goals are separate settings. |
 
 IPC is available to other plugins in the same process. Treat observations as advisory. An installed plugin, loaded DLL or responding channel alone cannot establish gameplay readiness or authenticate a sender. No channel above carries a Duo key, partner snapshot, raw game log or exported archive.
@@ -26,11 +28,17 @@ Farms reads optional Goals, Duo and Inventory summaries for its Companions view.
 - **S Rank, Train, Leves, Scheduler and Hub** report selected transitions through Core. Decisions, requests and confirmed outcomes are distinct. Goals counts confirmed personal S and A rank credits, completed battleleves and new Hub map entries. An SS credit does not advance an S goal. Hub defers dispatch until after processing its own state changes. Map reordering, undo, queue clear and character binding do not award a new map entry. Readiness submissions can be followed by rejection. The game still controls the outcome.
 - **Goals** separates game-derived values from local counters and manual adjustments. It uses Dalamud duty completions, game sheets and unlock state, available workflow busy signals and Scheduler's read-only timing. Group suggestions use estimated activity durations and the configured fishing reserve. No automatic queue or travel request is generated.
 - **Inventory** groups item observations by location and quality, retaining timestamps for remembered storage. Incomplete main bags suspend analysis. Shortage alerts use carried supplies. Equipped gear, gearset, item metadata and protection rules affect review eligibility. The plugin cannot mutate inventory.
-- **Duo** reads its own character while visible and processes collection scans in bounded batches. Users explicitly exchange encrypted snapshots. A random sender identifier and timestamps bind successive accepted snapshots to the saved partner. Imports reject malformed or outdated messages. Presence expires independently of the retained collection snapshot.
+- **Duo** collects bounded readings during active sharing. Per-friend lists of allowed fields apply before transmission. Aggregate Goals and Reset totals also require permission in their respective plugins. The relay carries no IPC identifiers or custom task names.
 
 ### Data boundaries
 
-Rewind records known codes and limited numbers in memory. An explicit export can include an approved image of its timeline panel. Duo keeps its session key in memory and stores accepted partner data in the local configuration in plaintext. Anyone with the shared key can read or author snapshots. Local character keys separate journals and storage observations but offer no file encryption. Protect configuration backups and clear clipboard history after exchanging a Duo key. No remote service is required by these seven companions.
+Rewind records known codes and limited numbers in memory. An explicit export can include an approved image of its timeline panel. Duo keeps its session key in memory and stores accepted partner data in the local configuration in plaintext. Anyone with the shared key can read or author snapshots. Local character keys separate journals and storage observations but offer no file encryption. Protect configuration backups and clear clipboard history after exchanging a Duo key. The standalone tools and manual snapshots work offline. Only Duo live sharing requires a relay.
+
+### Live friends
+
+The [Duo relay](https://github.com/MarshalTitan/SentinelDuo/tree/relay-live/relay) is a single, stateless service. It pairs outbound secure WebSockets on an opaque room value. Friends authenticate a second TLS connection end to end. The host key is pinned by a private, single-use invite. New pair credentials are protected locally. Reconnection uses the saved credential. The relay cannot deliver updates to an offline device. It can observe IP addresses, connection times and traffic sizes.
+
+There is no directory or database. Deploy one replica with WebSocket upgrades enabled and check `/health`. The hosted endpoint is `wss://sentinel-duo.onrender.com/v1`. A restart drops sockets and clients reconnect. Manual snapshots use the existing independent workflow.
 
 ## Modern 3 presentation
 

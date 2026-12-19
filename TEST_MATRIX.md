@@ -18,6 +18,15 @@ These are **pending in-game checks**. Native ImGui renders use test fixtures. A 
 2. Open `/srewind`, `/sduo`, `/sgoals` and `/sinventory`. B should see Modern 3 Obsidian. Switch one plugin to Modern 2 and back to Obsidian. Change text size and opacity, move, resize, minimize, restore and reload it. Other plugins should keep their own settings.
 3. A enables Rewind's game, Sentinel, dependency and timing observations. Record a short route with the windows closed, then open. Repeat after changing territory. Watch for delayed movement, repeated actions or frame stalls. Note the time and conditions of any incident.
 
+### Verify live friendships, activity cycles and provider state
+
+- [ ] Pair with `/sduo add`. Confirm both gameplay permission sets start empty. Share different categories in each direction. Reuse the same code and verify rejection. If a third test client is available, grant a different friend only collections and verify isolation.
+- [ ] Disable one field and then the source plugin. Confirm withdrawal after delivery, reconnect after logout or a lost connection, check stale labels, and test Busy, Unavailable, Offline and Disconnect. Confirm the manual snapshot still works.
+- [ ] Add an achievement with an existing numerical count. Verify no initial daily gain. Repeat a read after reloading, then earn progress. Check the daily, weekly and monthly totals and confirm unavailable counters remain unknown.
+- [ ] With only Frontline contributing, test 0 → 1 → 0 → 1 → 1 across the daily boundary and a repeat. In History verify one older archived record. Repeat while logged out across the boundary. A confirmed weekly item should still count.
+- [ ] Resize, adjust opacity, minimize and restore the pinned trackers and Hub queues. Verify settings after reload at multiple scales. Keep foreground and card opacity separate where offered.
+- [ ] Compare S Rank with neither announcement provider and with just one. Switch combat assistance and rotation choice. Verify the remaining optional rows are neutral and a loaded provider can report unavailable IPC.
+
 ### Exchange a Duo snapshot
 
 | Step | Tester A | Tester B | Expected result |

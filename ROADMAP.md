@@ -8,10 +8,10 @@ The seven companions are individually installable. Run the [two-player checks](T
 | --- | --- | --- |
 | Spoils | Compare queue hints, observed gil and loot against a full party session. | Confirm attribution, dungeon stages and prices manually. |
 | Farms | Verify wipe and clear boundaries, timing, tokens and dry streaks. | A drop is distinct from a personal acquisition. Confirm uncertain winners. |
-| Reset | Cross a reset and switch characters. Compare counters with the game. | Checklist rollover alone provides no evidence of a reward. |
+| Reset | Check daily and weekly boundaries, offline rollover and per-character history. | Raid and hunt rewards need manual confirmation. Some flags require opening the corresponding game window. |
 | Rewind | Reproduce a known issue and compare the chronological export with what both testers observed. Check privacy and frame pacing. | Short transitions can escape sampling. Plugins provide selected events. Screenshot approval applies to a timeline image only. |
-| Duo | Verify field withdrawal, replay rejection, stale readiness and disconnect with two real character profiles. | Sharing uses manual snapshots. Live pairing would need mutual approval, authenticated sessions, revocation and a separate privacy review. |
-| Goals | Compare personal credits, duty counts and fishing unlocks to game records. Test suggestions near a Scheduler reservation. | Missing past events cannot be reconstructed. Single achievements expose completion only. PvP series progress is manual. |
+| Duo | Reconnect two friends across a restart, revoke one grant and verify isolation. Test the manual fallback. | Simultaneous connections are required. A disconnected peer can retain last-known data. |
+| Goals | Compare the first counter, gains, completion and daily history with the native log. | Not every achievement supplies a numerical counter. Missing activity dates cannot be reconstructed. |
 | Inventory | Revisit each observed store, move an item manually and compare totals and timestamps. Check protections on valuable gear. | Cached storage can be stale. Recommendations depend on available metadata. Selling, discarding, moving, desynthesizing and hand-ins stay outside Inventory. |
 | Hub and HUD | Verify card layout persistence, advisory supply warnings and both HUD sharing switches. Repeat with each provider unloaded. | Both interfaces depend on optional, local provider data. Keep custom goal labels and Duo keys private. |
 

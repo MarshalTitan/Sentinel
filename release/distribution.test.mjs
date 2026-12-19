@@ -134,3 +134,13 @@ test('Scheduler reads its release branch without authorizing central manifest wr
   assert.throws(() => registeredOwners([{ ...record, repository: 'SentinelHub' }]));
   assert.throws(() => contract('MarshalTitan/Sentinel', record.internalName, '0.1.0.0', 'v0.1.0.0'));
 });
+
+test('Standalone utilities publish only their own versioned release assets', () => {
+  for (const name of ['SentinelRewind', 'SentinelDuo', 'SentinelGoals', 'SentinelInventory']) {
+    const owner = 'MarshalTitan/' + name;
+    const actual = contract(owner, name, '0.1.0.0', 'v0.1.0.0');
+    assert.equal(actual.asset, 'https://github.com/' + owner + '/releases/download/v0.1.0.0/' + name + '.zip');
+    assert.throws(() => contract('MarshalTitan/SentinelHub', name, '0.1.0.0', 'v0.1.0.0'));
+    assert.throws(() => contract(owner, 'SentinelHub', '0.1.0.0', 'v0.1.0.0'));
+  }
+});

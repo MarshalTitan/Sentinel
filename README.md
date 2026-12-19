@@ -2,6 +2,8 @@
 
 Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud and open `/sscheduler`.
 
+Sentinel Scheduler 0.1.1.4 updates the installer and bundled icon to the shared Obsidian shield. Existing preferences and gameplay behavior are unchanged.
+
 Sentinel Scheduler 0.1.1.3 shares read-only Big Fish timing, preparation and activity status with Sentinel Goals. Sentinel Rewind can receive plan changes, provider readiness and request outcomes. No target names, character information or chat are sent. Provider confirmation remains mandatory.
 
 Version 0.1.1.2 adds Modern 3 / Obsidian with an adjustable text size and sidebar. Open **Settings** to choose Modern 2 or Obsidian. Minimize to see the next activity and restore to return to the same page.

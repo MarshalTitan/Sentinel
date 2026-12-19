@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          echo '1a8af5b4533597971fa25e6d8277c3efebaf3885b15842afb0233fb56783c090  SentinelScheduler.zip' | sha256sum -c -
+          echo '276131eed5a3a6e25e6585eb1d93fc1a0a95b280982e12c155e25a45d4fea2f6  SentinelScheduler.zip' | sha256sum -c -
           unzip -t SentinelScheduler.zip
-          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.3" and .DalamudApiLevel==15'
-          gh release create v0.1.1.3 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.3' --notes 'Sentinel Scheduler 0.1.1.3 shares read-only Big Fish timing, preparation and activity status with Sentinel Goals. Sentinel Rewind can receive plan changes, provider readiness and request outcomes. No target names, character information or chat are sent. Provider confirmation remains mandatory.' --latest=false
-          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.3/SentinelScheduler.zip' -o /tmp/check.zip
+          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.4" and .DalamudApiLevel==15'
+          gh release create v0.1.1.4 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.4' --notes 'Sentinel Scheduler 0.1.1.4 updates the installer and bundled icon to the shared Obsidian shield. Existing preferences and gameplay behavior are unchanged.' --latest=false
+          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.4/SentinelScheduler.zip' -o /tmp/check.zip
           cmp SentinelScheduler.zip /tmp/check.zip

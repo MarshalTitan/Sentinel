@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { validateHub } from "./hub.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
@@ -10,6 +11,7 @@ import {
 
 const options = parseArguments(process.argv.slice(2));
 const registry = await readJson(options.registry);
+validateHub(registry);
 const currentCatalog = await readJson(options.catalog);
 const manifestCache = new Map();
 

@@ -118,5 +118,11 @@
     "archivePath": "assets/icon.png",
     "sha256": "2b476b135f0b1577c3db2409e10ab91712c833417a498db9a75d1138d183366a",
     "svgSha256": "27e4aa957a232bdbf1175bd107309485f93e0c07e792c536a4e563cd07583c87"
+  },
+  "SentinelWorkshop": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelWorkshop/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "cd6ac7f3d496ede50b4d516a9da1e22df22e0400f0760ef45ec1b372efb190da",
+    "svgSha256": "a98fe3ff8e99db3a025e02f449041a270116b5eab6dc991f3c9f402f85f08c0a"
   }
 }

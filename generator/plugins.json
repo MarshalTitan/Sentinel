@@ -118,5 +118,11 @@
     "repository": "SentinelExchange",
     "branch": "main",
     "internalName": "SentinelExchange"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelWorkshop",
+    "branch": "main",
+    "internalName": "SentinelWorkshop"
   }
 ]

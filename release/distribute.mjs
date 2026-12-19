@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { contract, desiredEntry, entry, publishChild, notifyOptional, waitForCatalog, verify } from './distribution.mjs';
+import { contract, desiredEntry, entry, publishChild, notifyOptional, waitForCatalog } from './distribution.mjs';
 const env = process.env;
 const repository = env.SENTINEL_REPOSITORY || env.GITHUB_REPOSITORY;
 const name = env.SENTINEL_INTERNAL_NAME;
@@ -41,9 +41,9 @@ if (publish) {
     },
   });
 } else {
-  const child = await json(raw(repository));
-  expected = entry(child, name);
-  if (!verify([expected], desiredEntry(child, c))) throw new Error('Public child does not advertise requested release');
+  // Compare the complete candidate to the public child. Reuse the bounded
+  // propagation wait below for older CDN snapshots as well as transient errors.
+  expected = desiredEntry(source, c);
 }
 await waitForCatalog({ read: () => json(raw(repository)), expected, timeoutMs: Math.min(timeoutMs, 300000), intervalMs: 10000 });
 await notifyOptional(env.SENTINEL_NOTIFICATION_TOKEN, token =>

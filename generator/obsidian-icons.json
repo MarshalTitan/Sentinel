@@ -94,5 +94,17 @@
     "archivePath": "assets/icon.png",
     "sha256": "e651cde57cf275462d5fe3e4cfe94e2bd48a5843b619ae377709f7406728e9a8",
     "svgSha256": "50c48729ee796a24fc07cc144246d1ad5d53d1b0e7cc2863b480f2a212b4b72b"
+  },
+  "SentinelRoster": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelRoster/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "008b133bd806674defd707e5baac0da6d2e6e578e9b62d631d7a86f3ff3f8935",
+    "svgSha256": "58b4a7b6589850086d1b4abcd5abb919d3e2a0335037f6142e009404a097bbb2"
+  },
+  "SentinelGlamour": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelGlamour/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "1400e488e0ebf40da2ecd85f620aa4e63e632a494941169387de554e22eabc51",
+    "svgSha256": "f2e684b90ad64bafa67df4d793db4343ee3bd967a090ebc6e8fbb1c7072d2862"
   }
 }

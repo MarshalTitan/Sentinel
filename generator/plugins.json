@@ -94,5 +94,17 @@
     "repository": "SentinelReset",
     "branch": "main",
     "internalName": "SentinelReset"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelRoster",
+    "branch": "main",
+    "internalName": "SentinelRoster"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelGlamour",
+    "branch": "main",
+    "internalName": "SentinelGlamour"
   }
 ]

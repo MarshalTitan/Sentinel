@@ -1,10 +1,10 @@
 # Test Matrix
 
-## Sentinel Azure 0.1.0.3 · 20 December 2026
+## Sentinel Azure 0.1.0.4 · 20 December 2026
 
-[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50671946504) · [source](https://github.com/MarshalTitan/SentinelAzure/blob/caf4838e4f8151b98af099b0203a5410bd97c542/README.md)
+[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50676506022) · [source](https://github.com/MarshalTitan/SentinelAzure/blob/cf9229b498d237b3accf9a7a0b86c9e33e28922a/README.md)
 
-Check the attendant, stage selection, spell set, combat and results screen across all 32 stages. Test Stage 11 into 12 with the combat flag still set on the result. Verify skipped requirements and retry after learning. Simulations cover the stage queue and 60 acts. Live clear times and movement remain unverified. Also test solo leveling, quest handoffs, field lessons, original spell slot recovery, voluntary teleport spending and local progress sharing with Hub, Goals and Reset. Weekly and achievement challenges require player input.
+Check the Stage 11 exit, Stage 12 counter and approach from the entrance, stun during Act 2, then the next eligible stage. Test an obstructed field pull and original spell slot recovery. For supported solo dungeon lessons, check the exact invitation, one AutoDuty route, movement handoff and Azure combat. Verify the enemy action resolves before the finisher. Test failed learning, the per-source cap, a delayed spellbook unlock, exit and restoration of Duty Finder options. Unsupported paths stay guided. Live combat and server transitions still need supervised testing.
 
 ## Sentinel Rewind 0.2.0.0 · 20 December 2026
 

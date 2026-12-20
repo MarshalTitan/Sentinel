@@ -1,10 +1,10 @@
 # Test Matrix
 
-## Sentinel Azure 0.1.0.2 · 20 December 2026
+## Sentinel Azure 0.1.0.3 · 20 December 2026
 
-[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50668593952) · [source and testing matrix](https://github.com/MarshalTitan/SentinelAzure/blob/7f18131f2aea80b9029d73ff4a79c86a87551744/TEST_MATRIX.md) · Core 0.7.0.2 · Hub 0.17.0.2 · Goals 0.2.0.2 · Reset 0.2.0.1.
+[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50671946504) · [source](https://github.com/MarshalTitan/SentinelAzure/blob/caf4838e4f8151b98af099b0203a5410bd97c542/README.md)
 
-The package, 124 spells, 488 source records, planner, 32 stage sets, recovery and native UI were checked offline. Supervised game tests are pending. Check that paid teleports and local sharing start disabled. Enable each separately for the test character. Verify a low-level field hunt, retry handling, original slot restoration, Hub launch and readiness, Blue Mage filters and optional weekly rows across a character switch. For a first clear of Masked Carnivale Stage 11, verify the attendant route, matching invitation, both bomb waves, entry by hand and a confirmed exit. The controller was tested offline with and without Hydro Pull. Other stages, weekly and achievement fights are guided.
+Check the attendant, stage selection, spell set, combat and results screen across all 32 stages. Test Stage 11 into 12 with the combat flag still set on the result. Verify skipped requirements and retry after learning. Simulations cover the stage queue and 60 acts. Live clear times and movement remain unverified. Also test solo leveling, quest handoffs, field lessons, original spell slot recovery, voluntary teleport spending and local progress sharing with Hub, Goals and Reset. Weekly and achievement challenges require player input.
 
 ## Required Hub acceptance for every release
 

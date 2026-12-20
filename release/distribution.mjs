@@ -14,6 +14,7 @@ export const owners = Object.freeze({
   SentinelReset: 'MarshalTitan/SentinelReset',
   SentinelRoster: 'MarshalTitan/SentinelRoster',
   SentinelWorkshop: 'MarshalTitan/SentinelWorkshop',
+  SentinelAzure: 'MarshalTitan/SentinelAzure',
   SentinelExchange: 'MarshalTitan/SentinelExchange',
   SentinelGlamour: 'MarshalTitan/SentinelGlamour',
   SentinelAtlas: 'MarshalTitan/SentinelAtlas',

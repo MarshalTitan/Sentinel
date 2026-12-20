@@ -13,9 +13,9 @@ Every existing or new plugin must pass this checklist before release is complete
 
 The gate checks the Core directory inside the Hub ZIP, new host and command markers, declared Profiles compatibility and catalog membership. A new identity cannot claim an original compatibility adapter. Static checks complement the native dispatch and settings tests. A failed check keeps the release incomplete.
 
-## Live versions on 19 December 2026
+## Live versions on 20 December 2026
 
-[Core 0.7.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.7.0.1) supplies the Hub directory, companion endpoints and production coordination. Verify its [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.7.0.1/package-hashes.json) before pinning. The previous column shows the Phase 3 starting version. Retained plugins use their verified Core releases and the Hub compatibility path.
+[Core 0.7.0.2](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.7.0.2) supplies the Hub directory, companion endpoints and production coordination. Verify its [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.7.0.2/package-hashes.json) before pinning. The previous column shows the Phase 3 starting version. Retained plugins use their verified Core releases and the Hub compatibility path.
 
 | Internal name | Release | Previous | Scope |
 | --- | --- | --- | --- |
@@ -40,6 +40,7 @@ The gate checks the Core directory inside the Hub ZIP, new host and command mark
 | SentinelAtlas | [0.1.0.0](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.0) | First release | Territories, completion evidence and map layers |
 | SentinelExchange | [0.1.0.1](https://github.com/MarshalTitan/SentinelExchange/releases/tag/v0.1.0.1) | First release | [Workshop appraisals](https://github.com/MarshalTitan/SentinelExchange/blob/1c7583bbba9a6779f8bb2e471594fa1ee8a85b92/README.md#automatic-deliveries-with-workshop) and approved scrip purchases at Revenant’s Toll |
 | SentinelWorkshop | [0.1.0.7](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.7) | First release | [Built-in gathering](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/README.md#gather-items-without-crafting), [HQ ingredients and subcrafts](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/Crafting/README.md#hq-ingredients-and-quality-targets), [Trained Eye, progress and crafting log reuse](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/Crafting/README.md#continuing-a-subcraft-order) and [collectable delivery](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/README.md#collectable-delivery-and-spending) |
+| SentinelAzure | [0.1.0.0](https://github.com/MarshalTitan/SentinelAzure/releases/tag/v0.1.0.0) | First release | [Blue Mage spell routes, field hunts, sets and guided preparation](https://github.com/MarshalTitan/SentinelAzure/blob/652a998524b4cbd6f8492b862054047c0808d3d7/README.md) |
 
 The [Duo relay deployment](https://github.com/MarshalTitan/SentinelDuo/tree/relay-live/relay) follows the dedicated relay-live branch. The plugin follows main. Keep the protocol compatible while clients update. Verify the health endpoint and run the two-peer test before changing the default endpoint. The [two-player acceptance checks](TEST_MATRIX.md) cover the remaining game-client behavior.
 

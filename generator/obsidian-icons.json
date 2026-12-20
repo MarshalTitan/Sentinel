@@ -124,5 +124,11 @@
     "archivePath": "assets/icon.png",
     "sha256": "cd6ac7f3d496ede50b4d516a9da1e22df22e0400f0760ef45ec1b372efb190da",
     "svgSha256": "a98fe3ff8e99db3a025e02f449041a270116b5eab6dc991f3c9f402f85f08c0a"
+  },
+  "SentinelAzure": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelAzure/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "4252dbd549a48203452cec4f9eea633a69b86a4e30a857b29a3d420468de2e7f",
+    "svgSha256": "6201343fca8e0fd31791d419330afea5939d9b89e3def8c7d22df48287c1e03c"
   }
 }

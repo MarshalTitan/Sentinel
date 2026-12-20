@@ -1,5 +1,11 @@
 # Test Matrix
 
+## Sentinel Azure 0.1.0.0 · 20 December 2026
+
+[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50660517229) · [source and testing matrix](https://github.com/MarshalTitan/SentinelAzure/blob/652a998524b4cbd6f8492b862054047c0808d3d7/TEST_MATRIX.md) · Core 0.7.0.2 · Hub 0.17.0.2 · Goals 0.2.0.2 · Reset 0.2.0.1.
+
+The package, 124 spells, 488 source records, planner, 32 stage sets, recovery and native UI were checked offline. Supervised game tests are pending. Verify a low-level field hunt, retry handling, original slot restoration, Hub launch and readiness, Blue Mage filters and optional weekly rows across a character switch. Duty execution is manual.
+
 ## Required Hub acceptance for every release
 
 Record the plugin, Core and Hub versions, exact commit and evidence for each check. Separate Windows or native test-host results from supervised game checks. Keep test characters and identifiers out of published evidence.

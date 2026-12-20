@@ -30,11 +30,11 @@ The gate checks the Core directory inside the Hub ZIP, new host and command mark
 | SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.5 | Existing release supported |
 | SentinelRewind | [0.1.0.1](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
 | SentinelDuo | [0.2.0.2](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.2) | 0.2.0.1 | Mutually approved Atlas comparison |
-| SentinelGoals | [0.2.0.1](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.1) | 0.2.0.0 | Optional local goal progress and item drafts |
+| SentinelGoals | [0.2.0.2](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.2) | 0.2.0.1 | Native achievement tracking with an optional Blue Mage filter from Azure |
 | SentinelInventory | [0.1.0.1](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared stock observations and item lookup |
 | SentinelSpoils | [0.1.0.0](https://github.com/MarshalTitan/SentinelSpoils/releases/tag/v0.1.0.0) | 0.1.0.0 | Existing release supported |
 | SentinelFarms | [0.1.0.1](https://github.com/MarshalTitan/SentinelFarms/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
-| SentinelReset | [0.2.0.0](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.0) | 0.2.0.0 | Existing release supported |
+| SentinelReset | [0.2.0.1](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.1) | 0.2.0.0 | Opt-in Masked Carnivale challenges from current Azure observations |
 | SentinelRoster | [0.1.0.0](https://github.com/MarshalTitan/SentinelRoster/releases/tag/v0.1.0.0) | First release | Local multi-client roster and progression |
 | SentinelGlamour | [0.1.0.1](https://github.com/MarshalTitan/SentinelGlamour/releases/tag/v0.1.0.1) | First release | Outfit collection, plans and ownership |
 | SentinelAtlas | [0.1.0.0](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.0) | First release | Territories, completion evidence and map layers |

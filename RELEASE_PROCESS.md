@@ -24,7 +24,7 @@ The gate checks the Core directory inside the Hub ZIP, new host and command mark
 | SentinelProfiles | [0.2.2.2](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.2.2) | 0.2.2.2 | Existing release supported |
 | SentinelRelay | [0.5.0.19](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.19) | 0.5.0.18 | Privacy-safe connection status |
 | SentinelHUD | [0.8.10.5](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.10.5) | 0.8.10.4 | Live HUD panel and currency status |
-| SentinelHub | [0.17.0.1](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.17.0.1) | 0.16.0.0 | Dashboard layouts, live registration and dependency monitoring |
+| SentinelHub | [0.17.0.2](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.17.0.2) | 0.16.0.0 | Azure dashboard registration, Quick Launch and dependency monitoring |
 | SentinelTrain | [0.1.0.21](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.21) | 0.1.0.21 | Existing release supported |
 | SentinelLeves | [0.1.1.7](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.7) | 0.1.1.7 | Existing release supported |
 | SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.5 | Existing release supported |

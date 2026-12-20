@@ -19,6 +19,7 @@ Use a small order first. Record the item count, job, free slots and wallet befor
 3. Test an unrelated copy of the same item, a low rating, a locked destination, a missing dependency and an interrupted receipt. Verify no unapproved hand-in or repeated action. Check the Hub summary and confirm Quick Launch opens settings without starting a run.
 4. Approach the cap without shopping. Verify that Workshop waits before overflow and resumes only after enough currency has been spent and the shop is closed. Retest with one approved stackable reward, a small quantity, a wallet reserve and a spending limit. Confirm only that entry can be purchased. Check paused, restarted and expired profiles.
 5. Test a gathered collectable with a supported provider. Confirm that delivery resumes gathering without entering an inn. Try ordinary materials separately and verify no appraisal or scrip purchase occurs. For the 200-plier test, reconcile every batch and stop at 200 confirmed outputs.
+6. Queue Rarefied Molybdenum Pliers with two Molybdenum Ingots left to craft. In a verified inn, check that normal synthesis advances from step one, records each ingot once and moves on to the pliers. Verify that **Normal quality only** protects HQ stock. Choose **Normal first, then HQ** and confirm that Workshop can use HQ intermediates. Pause mid-craft, finish it manually, close the log and verify the revised plan after resuming.
 
 ### Phase 3 supervised game checks
 

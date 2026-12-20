@@ -6,6 +6,12 @@
 
 Check the attendant, stage selection, spell set, combat and results screen across all 32 stages. Test Stage 11 into 12 with the combat flag still set on the result. Verify skipped requirements and retry after learning. Simulations cover the stage queue and 60 acts. Live clear times and movement remain unverified. Also test solo leveling, quest handoffs, field lessons, original spell slot recovery, voluntary teleport spending and local progress sharing with Hub, Goals and Reset. Weekly and achievement challenges require player input.
 
+## Sentinel Rewind 0.2.0.0 · 20 December 2026
+
+[Windows build and release](https://github.com/MarshalTitan/SentinelRewind/actions/runs/50672355530) · [source](https://github.com/MarshalTitan/SentinelRewind/blob/b1cec8be40e1e83194894cb9c351b95aed4fef9e/README.md)
+
+Record a supervised route, target change, instant skill, cast, incoming hit, mounted travel and duty transition. Check the action feed state and compare the timeline with the text and JSON exports. Verify that stopping capture stops collection, a character change resets aliases and no player names, chat or raw entity IDs appear in the gameplay trace. Live matches remain unverified.
+
 ## Required Hub acceptance for every release
 
 Record the plugin, Core and Hub versions, exact commit and evidence for each check. Separate Windows or native test-host results from supervised game checks. Keep test characters and identifiers out of published evidence.

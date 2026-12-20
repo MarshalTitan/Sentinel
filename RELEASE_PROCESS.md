@@ -28,7 +28,7 @@ The gate checks the Core directory inside the Hub ZIP, new host and command mark
 | SentinelTrain | [0.1.0.21](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.21) | 0.1.0.21 | Existing release supported |
 | SentinelLeves | [0.1.1.7](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.7) | 0.1.1.7 | Existing release supported |
 | SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.5 | Existing release supported |
-| SentinelRewind | [0.1.0.1](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
+| SentinelRewind | [0.2.0.0](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.2.0.0) | 0.1.0.1 | [Local action requests and effects, movement trails, status and duty events, and gameplay exports](https://github.com/MarshalTitan/SentinelRewind/blob/b1cec8be40e1e83194894cb9c351b95aed4fef9e/README.md) |
 | SentinelDuo | [0.2.0.2](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.2) | 0.2.0.1 | Mutually approved Atlas comparison |
 | SentinelGoals | [0.2.0.2](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.2) | 0.2.0.1 | Native achievement tracking with an optional Blue Mage filter from Azure |
 | SentinelInventory | [0.1.0.1](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared stock observations and item lookup |

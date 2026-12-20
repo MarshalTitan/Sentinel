@@ -10,6 +10,16 @@ Record the plugin, Core and Hub versions, exact commit and evidence for each che
 - [ ] Load with Hub absent. Open settings from the native command, Hub card, Plugins and Quick Launch. Verify Profiles discovery and load preferences. Test a live character change, IPC failure and reload. Confirm no queued action, sharing permission or command runs from preview or discovery.
 - [ ] Compare Modern 2 and Obsidian at 1080p, 1440p and 4K. Check narrow windows, UI and text scaling, minimization, opacity, restoration, focus and idle performance while moving.
 
+### Workshop and Exchange supervised checks
+
+Use a small order first. Record the item count, job, free slots and wallet before each step. Keep other automation idle.
+
+1. With Artisan and GatherBuddy Reborn unloaded, choose **Gathering → Built-in only**. Queue a small Cobalt Ore order with some already held. Verify that Workshop equips Miner, travels, opens a matching node and counts only new items. Repeat with Botanist. Stop during movement and confirm Workshop releases its own route.
+2. Run **Gather + craft** for a fixed collectable with **Until scrip cap** selected. Set the free-slot reserve close to the available slots to force an early trip. Verify a saved crafting gearset, inn arrival, departure, the Revenant’s Toll appraiser, one receipt per copy, return and a final delivery. Compare production and turn-in counts separately.
+3. Test an unrelated copy of the same item, a low rating, a locked destination, a missing dependency and an interrupted receipt. Verify no unapproved hand-in or repeated action. Check the Hub summary and confirm Quick Launch opens settings without starting a run.
+4. Approach the cap without shopping. Verify that Workshop waits before overflow and resumes only after enough currency has been spent and the shop is closed. Retest with one approved stackable reward, a small quantity, a wallet reserve and a spending limit. Confirm only that entry can be purchased. Check paused, restarted and expired profiles.
+5. Test a gathered collectable with a supported provider. Confirm that delivery resumes gathering without entering an inn. Try ordinary materials separately and verify no appraisal or scrip purchase occurs. For the 200-plier test, reconcile every batch and stop at 200 confirmed outputs.
+
 ### Phase 3 supervised game checks
 
 1. Start four clients under one OS account. Check concurrent Roster edits, privacy, offline reset rollover and observations before and after visiting the retainer bell.

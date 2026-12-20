@@ -39,7 +39,7 @@ The gate checks the Core directory inside the Hub ZIP, new host and command mark
 | SentinelGlamour | [0.1.0.1](https://github.com/MarshalTitan/SentinelGlamour/releases/tag/v0.1.0.1) | First release | Outfit collection, plans and ownership |
 | SentinelAtlas | [0.1.0.0](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.0) | First release | Territories, completion evidence and map layers |
 | SentinelExchange | [0.1.0.0](https://github.com/MarshalTitan/SentinelExchange/releases/tag/v0.1.0.0) | First release | Currency, shopping and supervised appraisals |
-| SentinelWorkshop | [0.1.0.0](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.0) | First release | Production orders, local solver and Exchange handoffs |
+| SentinelWorkshop | [0.1.0.1](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.1) | First release | [Gather + craft](https://github.com/MarshalTitan/SentinelWorkshop/blob/9a8537eb284fc67d8c97f0353bf1cd72cea6fff2/README.md#gather-and-craft-one-order), verified inventory and inn arrival, crafting gearsets |
 
 The [Duo relay deployment](https://github.com/MarshalTitan/SentinelDuo/tree/relay-live/relay) follows the dedicated relay-live branch. The plugin follows main. Keep the protocol compatible while clients update. Verify the health endpoint and run the two-peer test before changing the default endpoint. The [two-player acceptance checks](TEST_MATRIX.md) cover the remaining game-client behavior.
 

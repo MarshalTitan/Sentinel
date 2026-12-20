@@ -1,10 +1,16 @@
 # Test Matrix
 
-## Sentinel Azure 0.1.0.4 · 20 December 2026
+## Sentinel Glamour 0.1.0.2 · 20 December 2026
 
-[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50676506022) · [source](https://github.com/MarshalTitan/SentinelAzure/blob/cf9229b498d237b3accf9a7a0b86c9e33e28922a/README.md)
+[Windows build and release](https://github.com/MarshalTitan/SentinelGlamour/actions/runs/50681214702) · [source](https://github.com/MarshalTitan/SentinelGlamour/blob/b8971417d5a1caded4c88878b5b30b39d82264d9/README.md)
 
-Check the Stage 11 exit, Stage 12 counter and approach from the entrance, stun during Act 2, then the next eligible stage. Test an obstructed field pull and original spell slot recovery. For supported solo dungeon lessons, check the exact invitation, one AutoDuty route, movement handoff and Azure combat. Verify the enemy action resolves before the finisher. Test failed learning, the per-source cap, a delayed spellbook unlock, exit and restoration of Duty Finder options. Unsupported paths stay guided. Live combat and server transitions still need supervised testing.
+Open the Glamour Dresser and Armoire in either order and check a partial outfit. Compare physical ownership, local checkmarks and website checks. Verify public profile matching, private profile handling and character isolation on relogin. Use a fresh export for the same character to preview additions. Check that previous IDs survive and other categories stay unchanged. Verify Disconnect preserves local progress. Live game and signed-in website checks require supervision.
+
+## Sentinel Azure 0.1.0.5 · 20 December 2026
+
+[Windows build and release](https://github.com/MarshalTitan/SentinelAzure/actions/runs/50681233859) · [source](https://github.com/MarshalTitan/SentinelAzure/blob/3c6af0214e76bace4a11cdb2098808f862485cc0/README.md)
+
+Supervise a Stage 12 defeat, return to Ul’dah, revival and reentry. Check shield timing, ranged pull, Wild Horn and Trounce dodges, the Fumes stun and stationary casts. Confirm a verified clear advances to the next eligible stage. In a supported solo AutoDuty dungeon, verify teacher protection, the starting-point prompt after a wipe, exit and a fresh spellbook scan. Repeat a clear without learning past the usual cap. Verify learning stops repeats, turning repeat off restores the limit, and Pause and Stop work during recovery.
 
 ## Sentinel Rewind 0.2.0.0 · 20 December 2026
 

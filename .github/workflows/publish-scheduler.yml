@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          echo '08c667eb848724da0d3f2c07efe11682f07782892b677f0f80f731be67333803  SentinelScheduler.zip' | sha256sum -c -
+          echo 'b911ba7ef474a17de054994a8019dfa5bb2ec55d031fccf19c8b6ad082641504  SentinelScheduler.zip' | sha256sum -c -
           unzip -t SentinelScheduler.zip
-          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.5" and .DalamudApiLevel==15'
-          gh release create v0.1.1.5 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.5' --notes 'Sentinel Scheduler 0.1.1.5 uses shared plugin status cards with conditional requirements and separate provider readiness. Existing preferences and gameplay behavior are unchanged.' --latest=false
-          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.5/SentinelScheduler.zip' -o /tmp/check.zip
+          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.1.6" and .DalamudApiLevel==15'
+          gh release create v0.1.1.6 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.1.6' --notes 'Live theme changes from Hub, local appearance controls, Crystal and Imperial. Scheduling behavior is unchanged.' --latest=false
+          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.1.6/SentinelScheduler.zip' -o /tmp/check.zip
           cmp SentinelScheduler.zip /tmp/check.zip

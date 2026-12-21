@@ -13,34 +13,34 @@ Every existing or new plugin must pass this checklist before release is complete
 
 The gate checks the Core directory inside the Hub ZIP, new host and command markers, declared Profiles compatibility and catalog membership. A new identity cannot claim an original compatibility adapter. Static checks complement the native dispatch and settings tests. A failed check keeps the release incomplete.
 
-## Live versions on 20 December 2026
+## Live versions on 21 December 2026
 
-[Core 0.7.0.2](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.7.0.2) supplies the Hub directory, companion endpoints and production coordination. Verify its [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.7.0.2/package-hashes.json) before pinning. The previous column shows the Phase 3 starting version. Retained plugins use their verified Core releases and the Hub compatibility path.
+[Core 0.8.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.8.0.1) supplies the shared theme engine and retains the existing Hub directory. The previous column lists each plugin version before this rollout. Check the [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.8.0.1/package-hashes.json), [appearance guide](https://github.com/MarshalTitan/SentinelCore/blob/main/docs/APPEARANCE.md) and [theme gallery](https://github.com/MarshalTitan/SentinelCore/tree/main/docs/themes).
 
 | Internal name | Release | Previous | Scope |
 | --- | --- | --- | --- |
-| SRankSentinel | [0.8.2.2](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.2.2) | 0.8.2.2 | Existing release supported |
-| ClassySentinel | [0.8.7.2](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.7.2) | 0.8.7.1 | Live job and gearset count |
-| SentinelProfiles | [0.2.2.2](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.2.2) | 0.2.2.2 | Existing release supported |
-| SentinelRelay | [0.5.0.19](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.19) | 0.5.0.18 | Privacy-safe connection status |
-| SentinelHUD | [0.8.10.5](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.10.5) | 0.8.10.4 | Live HUD panel and currency status |
-| SentinelHub | [0.17.0.2](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.17.0.2) | 0.16.0.0 | Azure dashboard registration, Quick Launch and dependency monitoring |
-| SentinelTrain | [0.1.0.21](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.21) | 0.1.0.21 | Existing release supported |
-| SentinelLeves | [0.1.1.7](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.7) | 0.1.1.7 | Existing release supported |
-| SentinelScheduler | [0.1.1.5](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.5) | 0.1.1.5 | Existing release supported |
-| SentinelRewind | [0.2.0.0](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.2.0.0) | 0.1.0.1 | [Local action requests and effects, movement trails, status and duty events, and gameplay exports](https://github.com/MarshalTitan/SentinelRewind/blob/b1cec8be40e1e83194894cb9c351b95aed4fef9e/README.md) |
-| SentinelDuo | [0.2.0.2](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.2) | 0.2.0.1 | Mutually approved Atlas comparison |
-| SentinelGoals | [0.2.0.2](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.2) | 0.2.0.1 | Native achievement tracking with an optional Blue Mage filter from Azure |
-| SentinelInventory | [0.1.0.1](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared stock observations and item lookup |
-| SentinelSpoils | [0.1.0.0](https://github.com/MarshalTitan/SentinelSpoils/releases/tag/v0.1.0.0) | 0.1.0.0 | Existing release supported |
-| SentinelFarms | [0.1.0.1](https://github.com/MarshalTitan/SentinelFarms/releases/tag/v0.1.0.1) | 0.1.0.1 | Existing release supported |
-| SentinelReset | [0.2.0.1](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.1) | 0.2.0.0 | Opt-in Masked Carnivale challenges from current Azure observations |
-| SentinelRoster | [0.1.0.0](https://github.com/MarshalTitan/SentinelRoster/releases/tag/v0.1.0.0) | First release | Local multi-client roster and progression |
-| SentinelGlamour | [0.1.0.2](https://github.com/MarshalTitan/SentinelGlamour/releases/tag/v0.1.0.2) | 0.1.0.1 | [Dresser and Armoire scans with FFXIV Collect progress](https://github.com/MarshalTitan/SentinelGlamour/blob/b8971417d5a1caded4c88878b5b30b39d82264d9/README.md) |
-| SentinelAtlas | [0.1.0.0](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.0) | First release | Territories, completion evidence and map layers |
-| SentinelExchange | [0.1.0.1](https://github.com/MarshalTitan/SentinelExchange/releases/tag/v0.1.0.1) | First release | [Workshop appraisals](https://github.com/MarshalTitan/SentinelExchange/blob/1c7583bbba9a6779f8bb2e471594fa1ee8a85b92/README.md#automatic-deliveries-with-workshop) and approved scrip purchases at Revenant’s Toll |
-| SentinelWorkshop | [0.1.0.7](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.7) | First release | [Built-in gathering](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/README.md#gather-items-without-crafting), [HQ ingredients and subcrafts](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/Crafting/README.md#hq-ingredients-and-quality-targets), [Trained Eye, progress and crafting log reuse](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/Crafting/README.md#continuing-a-subcraft-order) and [collectable delivery](https://github.com/MarshalTitan/SentinelWorkshop/blob/d6cd9aeb1c471f8970ebce2c97111b8a51c15c9d/README.md#collectable-delivery-and-spending) |
-| SentinelAzure | [0.1.0.5](https://github.com/MarshalTitan/SentinelAzure/releases/tag/v0.1.0.5) | 0.1.0.4 | [Carnivale recovery, Stage 12 movement and repeat solo dungeons](https://github.com/MarshalTitan/SentinelAzure/blob/3c6af0214e76bace4a11cdb2098808f862485cc0/README.md) |
+| SRankSentinel | [0.8.2.3](https://github.com/MarshalTitan/SRankSentinel/releases/tag/v0.8.2.3) | 0.8.2.2 | Hunt pages and artwork |
+| ClassySentinel | [0.8.7.3](https://github.com/MarshalTitan/ClassySentinel/releases/tag/v0.8.7.3) | 0.8.7.2 | Shared appearance and local preferences |
+| SentinelProfiles | [0.2.2.3](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.2.3) | 0.2.2.2 | Appearance snapshots for profiles and characters |
+| SentinelRelay | [0.5.0.20](https://github.com/MarshalTitan/SentinelRelay/releases/tag/v0.5.0.20) | 0.5.0.19 | Shared appearance and local preferences |
+| SentinelHUD | [0.8.10.6](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.10.6) | 0.8.10.5 | Shared appearance and local preferences |
+| SentinelHub | [0.17.0.3](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.17.0.3) | 0.17.0.2 | Theme Manager, previews and plugin overrides |
+| SentinelTrain | [0.1.0.22](https://github.com/MarshalTitan/SentinelTrain-Releases/releases/tag/v0.1.0.22) | 0.1.0.21 | Shared theme and local Train looks |
+| SentinelLeves | [0.1.1.8](https://github.com/MarshalTitan/SentinelLeves/releases/tag/v0.1.1.8) | 0.1.1.7 | Shared palette on the existing Leves layout |
+| SentinelScheduler | [0.1.1.6](https://github.com/MarshalTitan/Sentinel/releases/tag/v0.1.1.6) | 0.1.1.5 | Shared appearance and local preferences |
+| SentinelRewind | [0.2.0.1](https://github.com/MarshalTitan/SentinelRewind/releases/tag/v0.2.0.1) | 0.2.0.0 | Capture pages and timeline |
+| SentinelDuo | [0.2.0.3](https://github.com/MarshalTitan/SentinelDuo/releases/tag/v0.2.0.3) | 0.2.0.2 | Shared appearance and local preferences |
+| SentinelGoals | [0.2.0.3](https://github.com/MarshalTitan/SentinelGoals/releases/tag/v0.2.0.3) | 0.2.0.2 | Cards and floating tracker |
+| SentinelInventory | [0.1.0.2](https://github.com/MarshalTitan/SentinelInventory/releases/tag/v0.1.0.2) | 0.1.0.1 | Shared appearance and local preferences |
+| SentinelSpoils | [0.1.0.1](https://github.com/MarshalTitan/SentinelSpoils/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared appearance and local preferences |
+| SentinelFarms | [0.1.0.2](https://github.com/MarshalTitan/SentinelFarms/releases/tag/v0.1.0.2) | 0.1.0.1 | Shared appearance and local preferences |
+| SentinelReset | [0.2.0.2](https://github.com/MarshalTitan/SentinelReset/releases/tag/v0.2.0.2) | 0.2.0.1 | Shared appearance and local preferences |
+| SentinelRoster | [0.1.0.1](https://github.com/MarshalTitan/SentinelRoster/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared appearance and local preferences |
+| SentinelGlamour | [0.1.0.3](https://github.com/MarshalTitan/SentinelGlamour/releases/tag/v0.1.0.3) | 0.1.0.2 | Shared appearance and local preferences |
+| SentinelAtlas | [0.1.0.1](https://github.com/MarshalTitan/SentinelAtlas/releases/tag/v0.1.0.1) | 0.1.0.0 | Shared appearance and local preferences |
+| SentinelExchange | [0.1.0.2](https://github.com/MarshalTitan/SentinelExchange/releases/tag/v0.1.0.2) | 0.1.0.1 | Shared appearance and local preferences |
+| SentinelWorkshop | [0.1.0.8](https://github.com/MarshalTitan/SentinelWorkshop/releases/tag/v0.1.0.8) | 0.1.0.7 | Shared appearance and local preferences |
+| SentinelAzure | [0.1.0.6](https://github.com/MarshalTitan/SentinelAzure/releases/tag/v0.1.0.6) | 0.1.0.5 | Shared appearance and local preferences |
 
 The [Duo relay deployment](https://github.com/MarshalTitan/SentinelDuo/tree/relay-live/relay) follows the dedicated relay-live branch. The plugin follows main. Keep the protocol compatible while clients update. Verify the health endpoint and run the two-peer test before changing the default endpoint. The [two-player acceptance checks](TEST_MATRIX.md) cover the remaining game-client behavior.
 

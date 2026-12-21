@@ -1,5 +1,13 @@
 # Test Matrix
 
+## Shared themes · 21 December 2026
+
+[Core tests](https://github.com/MarshalTitan/SentinelCore/actions/runs/50867345439) · [Hub](https://github.com/MarshalTitan/SentinelHub/actions/runs/50868259352) · [S Rank](https://github.com/MarshalTitan/SRankSentinel/actions/runs/50868217748) · [Goals](https://github.com/MarshalTitan/SentinelGoals/actions/runs/50867644799) · [Rewind](https://github.com/MarshalTitan/SentinelRewind/actions/runs/50867659891) · [19 native previews](https://github.com/MarshalTitan/SentinelCore/tree/main/docs/themes)
+
+Core tests cover the five base families and nine presets, render scopes, contrast, invalid imports, multiple DPI settings and the solid fallback. Local simulated IPC checks exercise hot switches, overrides, offline startup, profile restore and cleanup. The previews use example data. The Leves package retains its original window layout and uses the shared appearance bridge. Existing game and role colours remain user controlled.
+
+Supervised checks still needed in FFXIV include client-specific font settings, simultaneous plugin windows, minimized overlays, the live Treasure Maps queue, a profile switch after relogging, and frame times with several game clients. Crystal uses simulated frost without a screen capture. Check that turning down effects improves rendering cost on the target hardware.
+
 ## Sentinel Glamour 0.1.0.2 · 20 December 2026
 
 [Windows build and release](https://github.com/MarshalTitan/SentinelGlamour/actions/runs/50681214702) · [source](https://github.com/MarshalTitan/SentinelGlamour/blob/b8971417d5a1caded4c88878b5b30b39d82264d9/README.md)

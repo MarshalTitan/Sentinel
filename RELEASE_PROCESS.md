@@ -13,7 +13,11 @@ Every existing or new plugin must pass this checklist before release is complete
 
 The gate checks the Core directory inside the Hub ZIP, new host and command markers, declared Profiles compatibility and catalog membership. A new identity cannot claim an original compatibility adapter. Static checks complement the native dispatch and settings tests. A failed check keeps the release incomplete.
 
-## Live versions on 21 December 2026
+## Ecosystem expansion, 21 December 2026
+
+The [release report](docs/ECOSYSTEM_EXPANSION.md) lists the 15 updated plugins, Core 0.8.1.1, package fingerprints, setup, automated checks and remaining in-game verification. The [worldwide levequest matrix](https://github.com/MarshalTitan/SentinelLeves/blob/main/coverage.csv) distinguishes partial support from implemented routes awaiting live testing.
+
+## Appearance rollout on 21 December 2026
 
 [Core 0.8.0.1](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.8.0.1) supplies the shared theme engine and retains the existing Hub directory. The previous column lists each plugin version before this rollout. Check the [package hashes](https://github.com/MarshalTitan/SentinelCore/releases/download/v0.8.0.1/package-hashes.json), [appearance guide](https://github.com/MarshalTitan/SentinelCore/blob/main/docs/APPEARANCE.md) and [theme gallery](https://github.com/MarshalTitan/SentinelCore/tree/main/docs/themes).
 

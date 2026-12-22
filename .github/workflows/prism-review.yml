@@ -105,7 +105,7 @@ jobs:
           grep -F 'with 0 fallback warning(s)' "$RUNNER_TEMP/generated.log"
           diff -u repo.json "$RUNNER_TEMP/check.json"
       - name: Extract each public installer and verify its manifest in a new directory
-        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets -ExpectedInternalName SentinelPrism -ExpectedVersion 0.1.1.0
+        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets -ExpectedInternalName SentinelPrism -ExpectedVersion 0.1.2.0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

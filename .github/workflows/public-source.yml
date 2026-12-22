@@ -1,0 +1,31 @@
+name: Verify public release sources
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 10 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run policy tests
+        run: node --test generator/published-source.test.mjs
+      - name: Check each public tag, dependency declaration and release ZIP without GitHub credentials
+        run: node generator/audit-public-source.mjs "$RUNNER_TEMP/public-source.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-source-audit
+          path: ${{ runner.temp }}/public-source.json
+          if-no-files-found: warn

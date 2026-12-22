@@ -1,5 +1,7 @@
 # Release Process
 
+Every release must meet the [public source and build policy](docs/PUBLIC_SOURCE.md). The catalog checks new releases against their public source tags before promotion.
+
 See the [planning and control rollout](docs/INTELLIGENT_PLANNING.md) for the 21 updated plugins, retained Leves package, shared Core 0.9.0.0, supported controls and limits of the evidence. The catalog validator checks the SHA-256 and byte size of these exact releases against [the recorded ZIPs](generator/planning-release.json).
 
 ## Permanent Hub compatibility checklist

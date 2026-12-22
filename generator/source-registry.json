@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "plugins": {
+    "SRankSentinel": {
+      "repository": "SRankSentinel",
+      "branch": "main",
+      "version": "0.8.3.0",
+      "commit": "b4f4f7807652913ff2063ab37969d534f1fad7aa",
+      "sha256": "565fe07e42b24cb73b6322f48e6bb42d450b569e19e45deac736e92d06256a4a"
+    },
+    "ClassySentinel": {
+      "repository": "ClassySentinel",
+      "branch": "main",
+      "version": "0.8.8.0",
+      "commit": "e9c44ebcc98807e6ada4ca77c5ae41f6f2463486",
+      "sha256": "594b5c0d727b22a5663013e8f45cc8b4465e4835ee49024f88681eec74510066"
+    },
+    "SentinelProfiles": {
+      "repository": "SentinelProfiles",
+      "branch": "main",
+      "version": "0.2.3.0",
+      "commit": "1dd625ab6c289c04418b5031f5cd428ba1f27738",
+      "sha256": "0cdea5a6aed948be0a10cfeaf5bc75f4b7c59667e46dd9238aa9a8bbf0b5a261"
+    },
+    "SentinelRelay": {
+      "repository": "SentinelRelay",
+      "branch": "release-0.5",
+      "version": "0.5.0.21",
+      "commit": "a1cdaa39ecd93b8a69e45f194683f825f6214256",
+      "sha256": "21d371c9c43650753f49f3fe1cf0051c7adfb8af6c0fe4dafac929a3f28c10b2"
+    },
+    "SentinelHUD": {
+      "repository": "SentinelHUD",
+      "branch": "main",
+      "version": "0.8.11.0",
+      "commit": "69a2e2a7a8e18d094a296d6f9f6b438863124837",
+      "sha256": "d23225c0f143b6ac62a25fcbbfb681a93d6ca35178c68f572fde553abdbce787"
+    },
+    "SentinelHub": {
+      "repository": "SentinelHub",
+      "branch": "main",
+      "version": "0.19.0.3",
+      "commit": "fc1e14db1c37991e744b11d7398be03471f1c607",
+      "sha256": "786e16356d053709297b6540db1281b365f96cccede75155ccc4ea41d5386c23"
+    },
+    "SentinelTrain": {
+      "repository": "SentinelTrain-Releases",
+      "branch": "main",
+      "version": "0.1.0.24",
+      "commit": "6acaa46fc4ec26f941e7d0ce456702971ec97fe0",
+      "sha256": "34ce3cda5f64f1798eaef5bb52b4ef10d1d0acc1afb0a33c9aa6ae8dac24b046"
+    },
+    "SentinelLeves": {
+      "repository": "SentinelLeves",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "3c188bfeaed0353cdac055dd61f1a01e64feb438",
+      "sha256": "56cf63d15225bde7ed96f96c6721e6bdd96e640b3d97e1c691445717c1274990"
+    },
+    "SentinelScheduler": {
+      "repository": "Sentinel",
+      "branch": "scheduler-releases",
+      "version": "0.1.2.1",
+      "commit": "fde68d2bd35794821544fc0f012231d376690fb7",
+      "sha256": "3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a"
+    },
+    "SentinelRewind": {
+      "repository": "SentinelRewind",
+      "branch": "main",
+      "version": "0.4.0.3",
+      "commit": "5181fd9e67cd57c411f5d412bc5ac60542843a6e",
+      "sha256": "91dccd31de35d9889662b36463e45ed9eefc68113d7d7c1636b9f990da5d4e1e"
+    },
+    "SentinelDuo": {
+      "repository": "SentinelDuo",
+      "branch": "main",
+      "version": "0.4.0.1",
+      "commit": "1d11c9ba894f9ddee3bd6b735006eb92ba3384dc",
+      "sha256": "88d77016a529387e51c6e26fde2cc2e89613019910b5bca8e0d0443088ecfc84"
+    },
+    "SentinelGoals": {
+      "repository": "SentinelGoals",
+      "branch": "main",
+      "version": "0.2.2.2",
+      "commit": "c96b9cdf0dbf3c321bda61b179023fc75852e148",
+      "sha256": "7ae806cedadaeda675dd8585bd5d0f8163767d639503fde6b1d284da5a8e2fbc"
+    },
+    "SentinelInventory": {
+      "repository": "SentinelInventory",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "422cab0b8cce24431f5d0e813dfb0737af1fa67d",
+      "sha256": "b161b605c4ff745c65113814dddcf5dedaa4ccb6f7edcd0317ed7022c3c47703"
+    },
+    "SentinelSpoils": {
+      "repository": "SentinelSpoils",
+      "branch": "main",
+      "version": "0.2.0.1",
+      "commit": "312f65a710189c7bea05651af9f5517aff8e3d60",
+      "sha256": "04d27b15c8f062c8fbd471e6cdf60df5834364330c80f2a3011dd1dc683ac321"
+    },
+    "SentinelFarms": {
+      "repository": "SentinelFarms",
+      "branch": "main",
+      "version": "0.2.0.1",
+      "commit": "8effbdcdf9054e910c1f186c6d295bddff71da65",
+      "sha256": "081524171b71128f7d9d0b46e40168d01e6242e8d3bd84ca2efa9c5add8503e2"
+    },
+    "SentinelReset": {
+      "repository": "SentinelReset",
+      "branch": "main",
+      "version": "0.2.1.1",
+      "commit": "e75dabee33acf4f17007e350bc3e9cd7b8a955fa",
+      "sha256": "76217d02e62aa5d4eb6515dc3ea1184ac440b288ccd95c1f33d28aa5624155b1"
+    },
+    "SentinelRoster": {
+      "repository": "SentinelRoster",
+      "branch": "main",
+      "version": "0.2.0.1",
+      "commit": "1e1fbe97b79afc11e2301fe43d4ce7dc41c90997",
+      "sha256": "8c8f00f37ce5772d274e8e0d5a8a9b93c02b5a403ef7fb3fad78969b642153d3"
+    },
+    "SentinelGlamour": {
+      "repository": "SentinelGlamour",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "ec115be1694b50ef99ceec55327b3ed58ba9357b",
+      "sha256": "8f1b7cb6688b05ba49d059dc33e10da7845344e1ad65a5ea52f3ee3cac5b08bc"
+    },
+    "SentinelAtlas": {
+      "repository": "SentinelAtlas",
+      "branch": "main",
+      "version": "0.1.1.1",
+      "commit": "cecedf5e00fab18c64e6a4e88bcd7c1c501d731c",
+      "sha256": "ad7536cb17ef9ad06ef58a8beaee0e4c941eae8318edf30de2752340dd8a07ec"
+    },
+    "SentinelExchange": {
+      "repository": "SentinelExchange",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "9f60d979381bb955c2a988ecac2d9244c5e983ed",
+      "sha256": "ff369a97cf0ec404dc37e0835a290ac4fafca7fdd0428330a509500c856bbc88"
+    },
+    "SentinelWorkshop": {
+      "repository": "SentinelWorkshop",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "8fa8980aec2fa1e772b60deae151a4f5dd416c44",
+      "sha256": "5567a6270afbebb7f00c9cd32041dfed1129121e27a1f7c202858062ddc67e26"
+    },
+    "SentinelAzure": {
+      "repository": "SentinelAzure",
+      "branch": "main",
+      "version": "0.2.0.0",
+      "commit": "bad5da05cc1f83e8bf7ecba184ee2040dd6d8916",
+      "sha256": "d51d76b2e6a673992e5812ae0a467c4ea20a1554570faee4473307fcf0ba3162"
+    }
+  },
+  "core": {
+    "v0.9.0.0": {
+      "commit": "3e722cb14cd21d6bb6d54fc1a49f1d8255c5f775",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.9.0.nupkg": {
+          "sha256": "760f7d10985ffa970e1016314da677a948e2686d2bd2ae6d0f2d11d02a5d5292",
+          "sha512": "qpCNilFEaEcQAHVVFZzcYehUjxFeY8FjqSFgBeQ7W9fJp32lqa6davnnSoyWF72nS7Xp5dROTEdtB8lWtX0jyQ=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.9.0.nupkg": {
+          "sha256": "cbdd22b024191a707b15735b7e199254440e3678d9ee23ae6883848bc7d58d72",
+          "sha512": "3z0fzdk76bRDHGLgNvAYu3b9lCf+wOXtenVzoYt7K7XW3F+mBT7IrrBZtpk/DqOTD8rbVmx/mD95HN5zYzhw1w=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.9.0.nupkg": {
+          "sha256": "35208b1eeee4224ab9d373f0921f32a16d5515cf0755071632b14f11a4c96c39",
+          "sha512": "aUIIMe+BrKGPLwRozup+4Y+uOWMoOisVOfkWEk8WDm5aaFgXDE63lP/AT+jcbMZrA5Qy8JU3xG5Y5rq+8bXQlA=="
+        }
+      }
+    }
+  }
+}

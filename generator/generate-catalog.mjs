@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
+import { checkCandidate } from "./published-source.mjs";
 import { validateHub } from "./hub.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
   decodeContentsResponse,
   generateCatalog,
-  verifyEntryAssets,
 } from "./catalog.mjs";
 
 const options = parseArguments(process.argv.slice(2));
@@ -28,7 +28,7 @@ const result = await generateCatalog({
   currentCatalog,
   fetchManifest,
   validateRemoteEntry: options.verifyAssets
-    ? (entry) => verifyEntryAssets(entry)
+    ? (entry, record) => checkCandidate(entry, record, currentCatalog)
     : async () => {},
   onWarning: (warning) => {
     if (process.env.GITHUB_ACTIONS === "true")

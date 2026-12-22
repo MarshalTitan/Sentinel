@@ -250,7 +250,7 @@ export function decodeContentsResponse(payload, sourceName) {
   }
 }
 
-export async function verifyEntryAssets(entry, fetchImpl = globalThis.fetch) {
+export async function verifyEntryAssets(entry, fetchImpl = globalThis.fetch, inspectSource) {
   const icon = await downloadBytes(entry.IconUrl, fetchImpl, `${entry.InternalName} icon`);
   verifyShield(entry, icon);
 
@@ -280,7 +280,8 @@ export async function verifyEntryAssets(entry, fetchImpl = globalThis.fetch) {
       fetchImpl,
       `${entry.InternalName} ${packageInfo.label} release ZIP`,
     );
-    inspectPluginZip(zip, entry, packageInfo, icon);
+    const read = inspectPluginZip(zip, entry, packageInfo, icon);
+    if (inspectSource) await inspectSource(packageInfo, zip, read);
   }
 }
 
@@ -339,6 +340,7 @@ export function inspectPluginZip(bytes, entry, packageInfo, icon) {
       `${entry.InternalName} package API level is ${manifest.DalamudApiLevel}; expected ${packageInfo.apiLevel}.`,
     );
   }
+  return name => files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined;
 }
 
 function validateReleaseUrl(value, version, internalName) {

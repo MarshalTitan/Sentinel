@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
+import { checkCandidate } from "./published-source.mjs";
 import { appendFile, readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import {
   decodeContentsResponse,
   generateCatalog,
   validateCatalog,
-  verifyEntryAssets,
 } from "./catalog.mjs";
 
 const token = process.env.GITHUB_TOKEN;
@@ -30,7 +30,7 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {
     registry,
     currentCatalog,
     fetchManifest: fetchChildManifest,
-    validateRemoteEntry: (entry) => verifyEntryAssets(entry),
+    validateRemoteEntry: (entry, record) => checkCandidate(entry, record, currentCatalog),
     onWarning: (warning) => console.warn(`::warning::${warning}`),
   });
 

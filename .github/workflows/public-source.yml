@@ -1,11 +1,10 @@
 name: Verify public release sources
 on:
   push:
-    branches: [main]
+    branches: [work/rebuild-source-baseline]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '43 10 * * 1'
+
 permissions:
   contents: read
 jobs:

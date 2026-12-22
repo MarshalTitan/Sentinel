@@ -1,8 +1,6 @@
 name: Rebuild audited public sources
 on:
   workflow_dispatch:
-  push:
-    branches: [work/rebuild-source-baseline]
 permissions:
   contents: read
 jobs:

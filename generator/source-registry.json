@@ -46,23 +46,23 @@
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
       "branch": "main",
-      "version": "0.1.0.24",
-      "commit": "6acaa46fc4ec26f941e7d0ce456702971ec97fe0",
-      "sha256": "34ce3cda5f64f1798eaef5bb52b4ef10d1d0acc1afb0a33c9aa6ae8dac24b046"
+      "version": "0.1.0.25",
+      "commit": "0ca9f1044ec0ed76d044756827bbca05c5a54b5a",
+      "sha256": "d4d78c30c2f3dc484a35fd58f3b5dc141c329c787efe152ad308b232149e1f3e"
     },
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.2.0.0",
-      "commit": "3c188bfeaed0353cdac055dd61f1a01e64feb438",
-      "sha256": "56cf63d15225bde7ed96f96c6721e6bdd96e640b3d97e1c691445717c1274990"
+      "version": "0.2.1.0",
+      "commit": "080c04c0f99772afaeefe75983c99d200024cf1e",
+      "sha256": "db66f333d24af26e0cd87e8b965fbbfad80356e09ed42ee6dfcc81d89cf9c653"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
       "branch": "scheduler-releases",
-      "version": "0.1.2.1",
-      "commit": "fde68d2bd35794821544fc0f012231d376690fb7",
-      "sha256": "3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a"
+      "version": "0.1.2.2",
+      "commit": "cfdb3fcb8cdfb5439000e6cea978c6be5b1eeaab",
+      "sha256": "742266c602f20304055b3c7f880ff7d2a37379c612d509b1a66843f0273d7c0b"
     },
     "SentinelRewind": {
       "repository": "SentinelRewind",

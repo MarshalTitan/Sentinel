@@ -111,13 +111,6 @@ export function checkEditableSource(name, version, tree, rules = inventory) {
   return project;
 }
 
-// The two original packaging tags predate public source retention. Exceptions
-// depend on the exact old tag, source SHA and release bytes, never the latest tag.
-const historical = new Set([
-  'SentinelLeves@0.2.0.0:3c188bfeaed0353cdac055dd61f1a01e64feb438:56cf63d15225bde7ed96f96c6721e6bdd96e640b3d97e1c691445717c1274990',
-  'SentinelScheduler@0.1.2.1:fde68d2bd35794821544fc0f012231d376690fb7:3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a',
-]);
-
 export function checkBuild(name, version, tree, sha256, read, rules = inventory) {
   const rule = rules.plugins[name];
   assert(rule && validCommit.test(tree.commit) && validHash.test(sha256), 'Missing release identity');
@@ -127,16 +120,14 @@ export function checkBuild(name, version, tree, sha256, read, rules = inventory)
     assert(sha256 === rule.sha256, 'Reviewed release ZIP changed');
   }
   const row = { name, version, repository: rule.repository, tag: 'v' + version, commit: tree.commit, sha256 };
-  if (historical.has(name + '@' + version + ':' + tree.commit + ':' + sha256))
-    return { ...row, evidence: 'legacy packaging only' };
   const project = checkEditableSource(name, version, tree, rules);
   const stamp = read('SOURCE_COMMIT.txt');
   if (stamp) assert(stamp.toString('utf8').replace(/^\uFEFF/, '').trim() === tree.commit, 'Source stamp and release tag disagree');
-  if (!stamp && !pinned)
+  if (!stamp)
     assert(read(name + '.dll')?.includes(tree.commit), 'Release needs SOURCE_COMMIT.txt or the full commit in the plugin DLL');
   if (name === 'SentinelLeves')
     assert(read('SentinelLeves.World.dll')?.length, 'Missing worldwide Leves assembly');
-  return { ...row, project, evidence: stamp ? 'source stamp' : pinned ? 'reviewed digest' : 'assembly revision' };
+  return { ...row, project, evidence: stamp ? 'source stamp' : 'assembly revision' };
 }
 
 export async function checkCandidate(entry, record, current = [], audit = () => {}) {
@@ -147,7 +138,6 @@ export async function checkCandidate(entry, record, current = [], audit = () => 
   await verifyEntryAssets(entry, globalThis.fetch, unchanged ? undefined : async ({ version }, zip, read) => {
     const tree = await publicTag(record.repository, version);
     const row = checkBuild(entry.InternalName, version, tree, digest(zip), read);
-    if (!row.project) console.warn('::warning::Historical packaging-only tag for ' + row.name + ' ' + version);
     audit(row);
   });
 }

@@ -53,14 +53,14 @@ test('a reviewed version rejects changed bytes and a moved tag independently', (
   assert.throws(() => checkBuild(name, rule.version, { commit: rule.commit }, sha, stamp), /ZIP changed/);
 });
 
-test('old packaging exceptions are exact and never apply to later versions', () => {
+test('reject packaging-only tags, including the original Leves and Scheduler releases', () => {
   const old = [
     ['SentinelLeves', '0.2.0.0', '3c188bfeaed0353cdac055dd61f1a01e64feb438', '56cf63d15225bde7ed96f96c6721e6bdd96e640b3d97e1c691445717c1274990'],
     ['SentinelScheduler', '0.1.2.1', 'fde68d2bd35794821544fc0f012231d376690fb7', '3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a'],
   ];
   for (const [id, v, original, zipHash] of old) {
     const tree = { commit: original, files: new Set(), texts: new Map() };
-    assert.equal(checkBuild(id, v, tree, zipHash, () => null).evidence, 'legacy packaging only');
+    assert.throws(() => checkBuild(id, v, tree, zipHash, () => null), /README/);
     assert.throws(() => checkBuild(id, version, tree, zipHash, stamp));
     assert.throws(() => checkBuild(id, v, tree, sha, stamp));
     assert.throws(() => checkBuild(id, v, { ...tree, commit }, zipHash, stamp));
@@ -130,4 +130,11 @@ test('failed source checks retain the last-known-good entry and produce a warnin
   });
   assert.deepEqual(result.catalog, [previous]);
   assert.match(result.warnings[0], /full commit/);
+});
+
+test('reviewed builds requiring revision evidence cannot use digest alone', () => {
+  const rules = structuredClone(inventory);
+  Object.assign(rules.plugins[name], { version, commit, sha256: sha });
+  assert.throws(() => checkBuild(name, version, fixture(), sha, () => null, rules), /full commit/);
+  assert.equal(checkBuild(name, version, fixture(), sha, stamp, rules).evidence, 'source stamp');
 });

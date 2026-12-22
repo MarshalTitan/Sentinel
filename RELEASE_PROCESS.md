@@ -1,5 +1,7 @@
 # Release Process
 
+See the [planning and control rollout](docs/INTELLIGENT_PLANNING.md) for the 21 updated plugins, retained Leves package, shared Core 0.9.0.0, supported controls and limits of the evidence. The catalog validator checks the SHA-256 and byte size of these exact releases against [the recorded ZIPs](generator/planning-release.json).
+
 ## Permanent Hub compatibility checklist
 
 Every existing or new plugin must pass this checklist before release is complete. A GitHub tag alone is insufficient. Keep evidence with the exact source and Windows validation run. Document supervised checks separately from automated results.

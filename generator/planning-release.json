@@ -30,9 +30,9 @@
     "planning": true
   },
   "SentinelHub": {
-    "version": "0.19.0.2",
-    "bytes": 67313487,
-    "sha256": "6ea8143a3eed66f528540d1693881759d59c36319ad2852ff01598fd5b00e2ca",
+    "version": "0.19.0.3",
+    "bytes": 67317466,
+    "sha256": "786e16356d053709297b6540db1281b365f96cccede75155ccc4ea41d5386c23",
     "planning": true
   },
   "SentinelTrain": {
@@ -54,9 +54,9 @@
     "planning": true
   },
   "SentinelRewind": {
-    "version": "0.4.0.2",
-    "bytes": 1481587,
-    "sha256": "b4aa104a7054df7f0120c3b97ee2d08e9617fc60ae854558ee95f1b95d9e611d",
+    "version": "0.4.0.3",
+    "bytes": 1482634,
+    "sha256": "91dccd31de35d9889662b36463e45ed9eefc68113d7d7c1636b9f990da5d4e1e",
     "planning": true
   },
   "SentinelDuo": {

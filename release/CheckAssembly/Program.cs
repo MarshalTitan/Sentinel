@@ -7,19 +7,6 @@ using System.Security.Cryptography;
 if(args.Length != 2) throw new ArgumentException("Provide original and rebuilt DLL paths.");
 var original = File.ReadAllBytes(args[0]);
 var rebuild = File.ReadAllBytes(args[1]);
-foreach(var b in new[]{original, rebuild}) {
-    using var image = new PEReader(new MemoryStream(b));
-    var meta=image.GetMetadataReader();
-    Console.WriteLine($"Image size {b.Length} metadata {meta.MetadataLength} ID {meta.GetGuid(meta.GetModuleDefinition().Mvid)}");
-    foreach(var dir in image.ReadDebugDirectory()) {
-        if(dir.Type==DebugDirectoryEntryType.CodeView)
-            Console.WriteLine($"PDB file {Path.GetFileName(image.ReadCodeViewDebugDirectoryData(dir).Path)}");
-    }
-    foreach(var attr in meta.GetAssemblyDefinition().GetCustomAttributes().Select(meta.GetCustomAttribute)) {
-        Console.WriteLine($"Custom {Convert.ToHexString(SHA256.HashData(meta.GetBlobBytes(attr.Value)))[..12]}");
-    }
-}
-Console.WriteLine("Byte offsets: " + string.Join(",",Enumerable.Range(0,Math.Min(original.Length,rebuild.Length)).Where(i=>original[i]!=rebuild[i]).Take(45)));
 var recorded = Methods(original).ToArray();
 var observed = Methods(rebuild).ToArray();
 if (recorded.Length == 0 || !recorded.SequenceEqual(observed))

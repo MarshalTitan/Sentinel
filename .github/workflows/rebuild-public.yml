@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SentinelHUD]
+        plugin: [SentinelCore]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,6 +51,30 @@ jobs:
           subprocess.run(["dotnet", "run", "--project", "release/CheckAssembly", "-c", "Release", "--", "released.dll", "rebuilt.dll"],check=True)
 
 
+      - name: Compare all three Core libraries with the published NuGet packages
+        if: matrix.plugin == 'SentinelCore'
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          tag=json.loads(Path('release/pinned-inputs.json').read_text())['repositories']['SentinelCore']['tag']
+          packages=json.loads(Path('generator/source-registry.json').read_text())['core'][tag]['packages']
+          for filename,pin in packages.items():
+              url='https://github.com/MarshalTitan/SentinelCore/releases/download/'+tag+'/'+filename
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  raw=response.read()
+              if hashlib.sha256(raw).hexdigest()!=pin['sha256']:
+                  raise ValueError('Core digest changed')
+              with zipfile.ZipFile(BytesIO(raw)) as z:
+                  dll,=[p for p in z.namelist() if p.startswith('lib/') and p.endswith('.dll')]
+                  binary=z.read(dll)
+              folder=Path('D:/a/SentinelCore/SentinelCore/src') / Path(dll).stem / 'bin'
+              copies=list(folder.rglob(Path(dll).name))
+              if not copies or not any(p.read_bytes()==binary for p in copies):
+                  raise ValueError('Different or missing '+dll)
+              print('Byte-identical',dll)
+
   projects:
     runs-on: windows-latest
     timeout-minutes: 20
@@ -62,6 +86,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          path: audit-inputs
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
@@ -75,26 +100,29 @@ jobs:
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $pin = (Get-Content generator/source-registry.json -Raw | ConvertFrom-Json).plugins.'${{ matrix.plugin }}'
-          git init -q source
-          git -C source remote add origin "https://github.com/MarshalTitan/$($pin.repository)"
-          git -C source fetch --depth=1 --no-tags origin "refs/tags/v$($pin.version)"
-          if ((git -C source rev-parse 'FETCH_HEAD^{commit}') -cne $pin.commit) { throw 'Release tag moved' }
-          git -C source checkout --detach $pin.commit
+          $pin = (Get-Content audit-inputs/generator/source-registry.json -Raw | ConvertFrom-Json).plugins.'${{ matrix.plugin }}'
+          $dir = "D:\a\$($pin.repository)\$($pin.repository)"
+          "REBUILD_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+          git init -q $dir
+          git -C $dir remote add origin "https://github.com/MarshalTitan/$($pin.repository)"
+          git -C $dir fetch --depth=1 --no-tags origin "refs/tags/v$($pin.version)"
+          if ((git -C $dir rev-parse 'FETCH_HEAD^{commit}') -cne $pin.commit) { throw 'Release tag moved' }
+          git -C $dir checkout --detach $pin.commit
       - name: Rebuild and compare both Leves projects
         if: matrix.plugin == 'SentinelLeves'
-        working-directory: source
+        working-directory: ${{ env.REBUILD_DIR }}
         run: python build.py
       - name: Rebuild Scheduler and run its startup simulation
         if: matrix.plugin == 'SentinelScheduler'
-        working-directory: source
+        working-directory: ${{ env.REBUILD_DIR }}
         run: ./scripts/build.ps1
       - name: Rebuild Train with its recorded ECommons revision
         if: matrix.plugin == 'SentinelTrain'
-        working-directory: source
+        working-directory: ${{ env.REBUILD_DIR }}
         shell: pwsh
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
+          $env:GITHUB_SHA = (Get-Content "$env:GITHUB_WORKSPACE/audit-inputs/generator/source-registry.json" -Raw | ConvertFrom-Json).plugins.SentinelTrain.commit
           git submodule update --init --recursive
           ./.github/scripts/Verify-Source.ps1
           $archive = Join-Path $env:RUNNER_TEMP 'train-api.zip'
@@ -115,8 +143,10 @@ jobs:
           from pathlib import Path
           from io import BytesIO
           import json, zipfile, urllib.request, hashlib
+          import os
+          src=Path(os.environ['REBUILD_DIR'])
           name='${{ matrix.plugin }}'
-          pin=json.loads(Path("generator/source-registry.json").read_text())["plugins"][name]
+          pin=json.loads(Path("audit-inputs/generator/source-registry.json").read_text())["plugins"][name]
           url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
           with urllib.request.urlopen(url,timeout=90) as response:
               asset=response.read()
@@ -125,14 +155,17 @@ jobs:
           if name=='SentinelTrain':
               with zipfile.ZipFile(BytesIO(asset)) as archive:
                   expected=archive.read(name+'.dll')
-              dll,=Path('source/AutoHuntTrain/bin/Release').rglob(name+'.dll')
+              dll,=(src/'AutoHuntTrain/bin/Release').rglob(name+'.dll')
               actual=dll.read_bytes()
               target='Train DLL'
           else:
               expected=asset
               folder='.bin' if name=='SentinelLeves' else '.scratch'
-              actual=(Path('source') / folder / (name+'.zip')).read_bytes()
+              actual=(src / folder / (name+'.zip')).read_bytes()
               target=name+' ZIP'
           if expected!=actual:
+              if name!='SentinelTrain':
+                  with zipfile.ZipFile(BytesIO(expected)) as a, zipfile.ZipFile(BytesIO(actual)) as b:
+                      print('Different members', [n for n in a.namelist() if a.read(n)!=b.read(n)])
               raise ValueError(target+' differs from public release')
           print('Byte-identical',target,hashlib.sha256(actual).hexdigest())

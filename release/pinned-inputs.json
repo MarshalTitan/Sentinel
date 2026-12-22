@@ -125,6 +125,12 @@
       "commit": "ed35f6b8522a94e9914b9aafd520d7c568542fdb",
       "workflow": "build.yml",
       "job": 157952343745
+    },
+    "SentinelPrism": {
+      "tag": "v0.1.0.0",
+      "commit": "dfc3d77ebefda2cf2cd9de829d7d76f451098138",
+      "workflow": "release.yml",
+      "job": 157966008112
     }
   }
 }

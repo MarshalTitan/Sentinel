@@ -154,6 +154,13 @@
       "version": "0.2.0.0",
       "commit": "bad5da05cc1f83e8bf7ecba184ee2040dd6d8916",
       "sha256": "d51d76b2e6a673992e5812ae0a467c4ea20a1554570faee4473307fcf0ba3162"
+    },
+    "SentinelPrism": {
+      "repository": "SentinelPrism",
+      "branch": "main",
+      "version": "0.1.0.0",
+      "commit": "dfc3d77ebefda2cf2cd9de829d7d76f451098138",
+      "sha256": "cd2ca86f56018bb2f0025d76c89974db24a9a719623213a122c903af3a27d329"
     }
   },
   "core": {

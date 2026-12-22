@@ -40,7 +40,7 @@ export async function publicTag(repo, version) {
         continue;
       }
       files.add(path);
-      if (/(?:^|\/)(?:Directory\.Build\.props|sentinelcore-packages\.json|packages\.lock\.json|[^/]+\.csproj|README\.md|\.gitmodules)$/i.test(path))
+      if (path === 'assets/icon.svg' || /(?:^|\/)(?:Directory\.Build\.props|sentinelcore-packages\.json|packages\.lock\.json|[^/]+\.csproj|README\.md|\.gitmodules)$/i.test(path))
         selected.set(path, sha);
     }
     const texts = new Map();

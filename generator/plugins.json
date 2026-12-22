@@ -130,5 +130,11 @@
     "repository": "SentinelAzure",
     "branch": "main",
     "internalName": "SentinelAzure"
+  },
+  {
+    "owner": "MarshalTitan",
+    "repository": "SentinelPrism",
+    "branch": "main",
+    "internalName": "SentinelPrism"
   }
 ]

@@ -20,10 +20,11 @@ Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for a
 
 ## Choose a companion
 
-The catalog has 22 installable plugins. The thirteen companions below run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
+The catalog has 23 installable plugins. The fourteen companions below run independently. Install only the ones you want. Sentinel window themes and Prism's optional native game styling are separate settings.
 
 | Plugin | Open | First step |
 | --- | --- | --- |
+| [Sentinel Prism](https://github.com/MarshalTitan/SentinelPrism) | `/sprism` | Native styling starts off. Try Liquid Crystal on one window. Use `/sprism off` to stop or `/sprism restore` to clear approval. |
 | [Sentinel Roster](https://github.com/MarshalTitan/SentinelRoster) | `/sroster` | Check active characters, wealth and offline observations. |
 | [Sentinel Workshop](https://github.com/MarshalTitan/SentinelWorkshop) | `/sworkshop` | Preview an order and check material reserves before starting. |
 | [Sentinel Exchange](https://github.com/MarshalTitan/SentinelExchange) | `/sexchange` | Check balances and rewards, then review a purchase at an open shop. |

@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelCore]
+        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelPrism, SentinelCore]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,10 +50,10 @@ jobs:
               if dll!=rebuild.read(name+'.dll'):
                   raise ValueError('Rebuilt plugin DLL differs')
               print('Byte-identical',name+'.dll',hashlib.sha256(dll).hexdigest())
-          if name=='SentinelWorkshop':
+          if name in ('SentinelWorkshop', 'SentinelPrism'):
               if asset!=local:
-                  raise ValueError('Workshop ZIP differs')
-              print('Byte-identical Workshop ZIP',pin['sha256'])
+                  raise ValueError(name + ' ZIP differs')
+              print('Byte-identical', name, 'ZIP', pin['sha256'])
       - name: Compare all three Core libraries with the published NuGet packages
         if: matrix.plugin == 'SentinelCore'
         shell: python

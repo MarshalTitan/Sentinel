@@ -130,5 +130,11 @@
     "archivePath": "assets/icon.png",
     "sha256": "4252dbd549a48203452cec4f9eea633a69b86a4e30a857b29a3d420468de2e7f",
     "svgSha256": "6201343fca8e0fd31791d419330afea5939d9b89e3def8c7d22df48287c1e03c"
+  },
+  "SentinelPrism": {
+    "url": "https://raw.githubusercontent.com/MarshalTitan/SentinelPrism/main/assets/icon.png",
+    "archivePath": "assets/icon.png",
+    "sha256": "aac643ff3b0839951c4b198ede16f30a70decd2497f4a0a4bf2897b8da4c03d4",
+    "svgSha256": "dd945180aac212dce9db51566ceba7d8d14969df454fd0e96e8556a824f46081"
   }
 }

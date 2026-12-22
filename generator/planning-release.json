@@ -1,0 +1,134 @@
+{
+  "SRankSentinel": {
+    "version": "0.8.3.0",
+    "bytes": 15075410,
+    "sha256": "565fe07e42b24cb73b6322f48e6bb42d450b569e19e45deac736e92d06256a4a",
+    "planning": true
+  },
+  "ClassySentinel": {
+    "version": "0.8.8.0",
+    "bytes": 1425597,
+    "sha256": "594b5c0d727b22a5663013e8f45cc8b4465e4835ee49024f88681eec74510066",
+    "planning": true
+  },
+  "SentinelProfiles": {
+    "version": "0.2.3.0",
+    "bytes": 1456436,
+    "sha256": "0cdea5a6aed948be0a10cfeaf5bc75f4b7c59667e46dd9238aa9a8bbf0b5a261",
+    "planning": true
+  },
+  "SentinelRelay": {
+    "version": "0.5.0.21",
+    "bytes": 1498866,
+    "sha256": "21d371c9c43650753f49f3fe1cf0051c7adfb8af6c0fe4dafac929a3f28c10b2",
+    "planning": true
+  },
+  "SentinelHUD": {
+    "version": "0.8.11.0",
+    "bytes": 1653888,
+    "sha256": "d23225c0f143b6ac62a25fcbbfb681a93d6ca35178c68f572fde553abdbce787",
+    "planning": true
+  },
+  "SentinelHub": {
+    "version": "0.19.0.2",
+    "bytes": 67313487,
+    "sha256": "6ea8143a3eed66f528540d1693881759d59c36319ad2852ff01598fd5b00e2ca",
+    "planning": true
+  },
+  "SentinelTrain": {
+    "version": "0.1.0.24",
+    "bytes": 3087007,
+    "sha256": "34ce3cda5f64f1798eaef5bb52b4ef10d1d0acc1afb0a33c9aa6ae8dac24b046",
+    "planning": true
+  },
+  "SentinelLeves": {
+    "version": "0.2.0.0",
+    "bytes": 1445185,
+    "sha256": "56cf63d15225bde7ed96f96c6721e6bdd96e640b3d97e1c691445717c1274990",
+    "planning": false
+  },
+  "SentinelScheduler": {
+    "version": "0.1.2.1",
+    "bytes": 1439620,
+    "sha256": "3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a",
+    "planning": true
+  },
+  "SentinelRewind": {
+    "version": "0.4.0.2",
+    "bytes": 1481587,
+    "sha256": "b4aa104a7054df7f0120c3b97ee2d08e9617fc60ae854558ee95f1b95d9e611d",
+    "planning": true
+  },
+  "SentinelDuo": {
+    "version": "0.4.0.1",
+    "bytes": 1509485,
+    "sha256": "88d77016a529387e51c6e26fde2cc2e89613019910b5bca8e0d0443088ecfc84",
+    "planning": true
+  },
+  "SentinelGoals": {
+    "version": "0.2.2.2",
+    "bytes": 1478267,
+    "sha256": "7ae806cedadaeda675dd8585bd5d0f8163767d639503fde6b1d284da5a8e2fbc",
+    "planning": true
+  },
+  "SentinelInventory": {
+    "version": "0.2.0.0",
+    "bytes": 1441798,
+    "sha256": "b161b605c4ff745c65113814dddcf5dedaa4ccb6f7edcd0317ed7022c3c47703",
+    "planning": true
+  },
+  "SentinelSpoils": {
+    "version": "0.2.0.1",
+    "bytes": 1409821,
+    "sha256": "04d27b15c8f062c8fbd471e6cdf60df5834364330c80f2a3011dd1dc683ac321",
+    "planning": true
+  },
+  "SentinelFarms": {
+    "version": "0.2.0.1",
+    "bytes": 1418151,
+    "sha256": "081524171b71128f7d9d0b46e40168d01e6242e8d3bd84ca2efa9c5add8503e2",
+    "planning": true
+  },
+  "SentinelReset": {
+    "version": "0.2.1.1",
+    "bytes": 1426131,
+    "sha256": "76217d02e62aa5d4eb6515dc3ea1184ac440b288ccd95c1f33d28aa5624155b1",
+    "planning": true
+  },
+  "SentinelRoster": {
+    "version": "0.2.0.1",
+    "bytes": 1442160,
+    "sha256": "8c8f00f37ce5772d274e8e0d5a8a9b93c02b5a403ef7fb3fad78969b642153d3",
+    "planning": true
+  },
+  "SentinelGlamour": {
+    "version": "0.2.0.0",
+    "bytes": 1454977,
+    "sha256": "8f1b7cb6688b05ba49d059dc33e10da7845344e1ad65a5ea52f3ee3cac5b08bc",
+    "planning": true
+  },
+  "SentinelAtlas": {
+    "version": "0.1.1.1",
+    "bytes": 66837136,
+    "sha256": "ad7536cb17ef9ad06ef58a8beaee0e4c941eae8318edf30de2752340dd8a07ec",
+    "planning": true
+  },
+  "SentinelExchange": {
+    "version": "0.2.0.0",
+    "bytes": 1462626,
+    "sha256": "ff369a97cf0ec404dc37e0835a290ac4fafca7fdd0428330a509500c856bbc88",
+    "planning": true
+  },
+  "SentinelWorkshop": {
+    "version": "0.2.0.0",
+    "bytes": 1955212,
+    "sha256": "5567a6270afbebb7f00c9cd32041dfed1129121e27a1f7c202858062ddc67e26",
+    "planning": true
+  },
+  "SentinelAzure": {
+    "version": "0.2.0.0",
+    "bytes": 1766613,
+    "sha256": "d51d76b2e6a673992e5812ae0a467c4ea20a1554570faee4473307fcf0ba3162",
+    "planning": true
+  }
+}

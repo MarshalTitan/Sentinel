@@ -1,3 +1,4 @@
+import { verifyPlanningRelease } from "./planning-release.mjs";
 import { verifyHubPackage } from "./hub.mjs";
 import { inflateRawSync } from "node:zlib";
 import { createHash } from "node:crypto";
@@ -316,6 +317,8 @@ export function inspectPluginZip(bytes, entry, packageInfo, icon) {
     if (!files.has("SentinelCore.dll")) throw new Error("Missing bundled SentinelCore");
     verifyHubPackage(entry, manifest, extractZipEntry(bytes, files.get(entry.InternalName + ".dll")),
       extractZipEntry(bytes, files.get("SentinelCore.dll")));
+    verifyPlanningRelease(entry.InternalName, packageInfo.version, bytes, name =>
+      files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);
     const rule = shields[entry.InternalName];
     const matches = [...files].filter(([name]) => name.replaceAll("\\", "/") === rule.archivePath);
     if (manifest.IconUrl !== entry.IconUrl || matches.length !== 1 ||

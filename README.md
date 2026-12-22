@@ -21,3 +21,8 @@ Start, Pause and Stop control Scheduler. They do not stop a task already running
 
 Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://github.com/icykoneko/ff14-fish-tracker-app/tree/f5a51e5d3eb0eccb9a5e25899397e0d9cb5a6f66) under the included MIT license. No network requests or account data are needed for forecasts.
 
+
+
+## Calendar in 0.1.2.0
+
+Open the weekly calendar from the dashboard. Drag an activity onto a day or a start time. Completed daily and weekly reminders advance to the next available date. The calendar uses local time, respects known fishing buffers and recalculates after delays. Use Start timer and Complete for historical estimates. Enable local reminders while monitoring if desired. Hub and Duo plans require your approval. Calendar entries never dispatch gameplay or abandon duties.

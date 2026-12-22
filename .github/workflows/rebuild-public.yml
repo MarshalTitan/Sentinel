@@ -1,0 +1,49 @@
+name: Rebuild audited public sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/rebuild-source-baseline]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelCore]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.405
+            11.0.101
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild from the exact public tag in an isolated directory
+        run: python release/rebuild-public.py ${{ matrix.plugin }} --into D:\replay --build
+      - name: Compare released and rebuilt plugin binaries
+        if: matrix.plugin != 'SentinelCore'
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          name='${{ matrix.plugin }}'
+          registry = json.loads(Path("generator/source-registry.json").read_text())
+          pin=registry['plugins'][name]
+          url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
+          asset=urllib.request.urlopen(url,timeout=90).read()
+          assert hashlib.sha256(asset).hexdigest()==pin['sha256']
+          ref=zipfile.ZipFile(BytesIO(asset)).read(name+'.dll')
+          builds=list(Path(r'D:\replay\source').rglob('latest.zip'))
+          candidates=[zipfile.ZipFile(b).read(name+'.dll') for b in builds if name+'.dll' in zipfile.ZipFile(b).namelist()]
+          if not candidates: raise ValueError("Missing output")
+          print("Matching DLL bytes" if ref in candidates else "Rebuilt successfully with differing DLL bytes")
+

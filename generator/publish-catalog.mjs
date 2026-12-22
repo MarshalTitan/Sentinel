@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { childReader } from "./public-manifest.mjs";
 import { checkCandidate } from "./published-source.mjs";
 import { appendFile, readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
@@ -19,12 +20,13 @@ if (!owner || !repository)
 
 const registry = JSON.parse(await readFile("generator/plugins.json", "utf8"));
 const childCache = new Map();
+const readChild = childReader();
 let finalCommit = "unchanged";
 let changed = false;
 let completed = false;
 
 for (let attempt = 1; attempt <= 3; attempt += 1) {
-  const central = await fetchContents(owner, repository, "main", true);
+  const central = await fetchCentralContents();
   const currentCatalog = decodeContentsResponse(central, `${owner}/${repository}@main/repo.json`);
   const result = await generateCatalog({
     registry,
@@ -35,7 +37,9 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {
   });
 
   if (isDeepStrictEqual(result.catalog, currentCatalog)) {
-    console.log("Central repo.json already matches every authoritative child manifest.");
+    console.log(result.warnings.length
+      ? "No verified changes. Preserved unavailable entries."
+      : "Central repo.json already matches every authoritative child manifest.");
     await verifyPublicCatalog(currentCatalog);
     completed = true;
     break;
@@ -87,30 +91,18 @@ if (process.env.GITHUB_OUTPUT) {
 
 async function fetchChildManifest(record) {
   const key = `${record.owner}/${record.repository}@${record.branch}`;
-  if (!childCache.has(key)) {
-    childCache.set(key, (async () => {
-      const payload = await fetchContents(record.owner, record.repository, record.branch, false);
-      return decodeContentsResponse(payload, `${key}/repo.json`);
-    })());
-  }
+  if (!childCache.has(key)) childCache.set(key, readChild(record));
   return structuredClone(await childCache.get(key));
 }
 
-async function fetchContents(sourceOwner, sourceRepository, branch, authenticated) {
-  const url = new URL(
-    `/repos/${sourceOwner}/${sourceRepository}/contents/repo.json`,
-    "https://api.github.com",
-  );
-  url.searchParams.set("ref", branch);
+async function fetchCentralContents() {
+  const url = new URL(`/repos/${owner}/${repository}/contents/repo.json`, "https://api.github.com");
+  url.searchParams.set("ref", "main");
   const response = await fetch(url, {
-    headers: authenticated ? authenticatedHeaders() : publicHeaders(),
+    headers: authenticatedHeaders(),
     signal: AbortSignal.timeout(30_000),
   });
-  if (!response.ok) {
-    throw new Error(
-      `${sourceOwner}/${sourceRepository}@${branch}/repo.json returned HTTP ${response.status}.`,
-    );
-  }
+  if (!response.ok) throw Error("Central manifest returned HTTP " + response.status);
   return response.json();
 }
 

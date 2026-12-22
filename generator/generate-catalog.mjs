@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
+import { childReader } from "./public-manifest.mjs";
 import { checkCandidate } from "./published-source.mjs";
 import { validateHub } from "./hub.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
-  decodeContentsResponse,
   generateCatalog,
 } from "./catalog.mjs";
 
@@ -14,6 +14,7 @@ const registry = await readJson(options.registry);
 validateHub(registry);
 const currentCatalog = await readJson(options.catalog);
 const manifestCache = new Map();
+const readChild = childReader();
 
 const fetchManifest = async (record) => {
   const cacheKey = `${record.owner}/${record.repository}@${record.branch}`;
@@ -50,23 +51,7 @@ async function loadManifest(record) {
     return readJson(path);
   }
 
-  const sourceName = `${record.owner}/${record.repository}@${record.branch}/repo.json`;
-  const url = new URL(
-    `/repos/${record.owner}/${record.repository}/contents/repo.json`,
-    "https://api.github.com",
-  );
-  url.searchParams.set("ref", record.branch);
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "SentinelCatalogGenerator/1.0",
-    },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok)
-    throw new Error(`${sourceName} returned HTTP ${response.status}.`);
-  return decodeContentsResponse(await response.json(), sourceName);
+  return readChild(record);
 }
 
 async function readJson(path) {

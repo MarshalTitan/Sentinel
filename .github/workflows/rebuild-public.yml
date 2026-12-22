@@ -1,6 +1,8 @@
 name: Rebuild audited public sources
 on:
   workflow_dispatch:
+  push:
+    branches: [work/rebuild-source-baseline]
 permissions:
   contents: read
 jobs:
@@ -11,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SentinelFarms, SentinelGoals]
+        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelCore]
     steps:
       - uses: actions/checkout@v4
         with:

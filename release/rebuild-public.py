@@ -33,6 +33,7 @@ def environment(root):
                GITHUB_ENV=str(root / "env.txt"), DOTNET_CLI_TELEMETRY_OPTOUT="1",
                DALAMUD_HOME=str(root / "roaming/XIVLauncher/addon/Hooks/dev"),
                RUSTUP_TOOLCHAIN="1.94.0")
+    # MSBuild uses these standard CI flags for deterministic source paths.
     env.update(CI="true", GITHUB_ACTIONS="true")
     return env
 

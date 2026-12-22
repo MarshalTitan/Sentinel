@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>0.1.2.1</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' == ''">$(APPDATA)/XIVLauncher/addon/Hooks/dev</DalamudLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SentinelScheduler.Core/SentinelScheduler.Core.csproj" />
+    <PackageReference Include="MarshalTitan.SentinelCore.UI" Version="[0.9.0]" />
+    <Reference Include="Dalamud;Dalamud.Common;Dalamud.Bindings.ImGui;Lumina;Lumina.Excel">
+      <HintPath>$(DalamudLibPath)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Update="SentinelScheduler.json;assets/icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="VerifyDalamud" BeforeTargets="ResolveAssemblyReferences"
+          Condition="!Exists('$(DalamudLibPath)/Dalamud.dll')">
+    <Error Text="Set DalamudLibPath to your API 15 Dalamud directory." />
+  </Target>
+</Project>

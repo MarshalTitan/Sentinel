@@ -1,26 +1,22 @@
-name: Publish Sentinel Scheduler
+name: Build and verify Scheduler
 on:
   push:
     branches: [scheduler-releases]
-    paths: [SentinelScheduler.zip, .github/workflows/publish-scheduler.yml]
+  pull_request:
+    branches: [scheduler-releases]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  release:
-    if: github.repository == 'MarshalTitan/Sentinel' && github.ref == 'refs/heads/scheduler-releases'
-    runs-on: ubuntu-latest
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Check package and publish immutable version
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          echo '3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a  SentinelScheduler.zip' | sha256sum -c -
-          unzip -t SentinelScheduler.zip
-          unzip -p SentinelScheduler.zip SentinelScheduler.json | jq -e '.InternalName=="SentinelScheduler" and .AssemblyVersion=="0.1.2.1" and .DalamudApiLevel==15'
-          gh release create v0.1.2.1 SentinelScheduler.zip --target "$GITHUB_SHA" --title 'Sentinel Scheduler 0.1.2.1' --notes 'Check both players’ readiness and plan approval before importing a private Duo reminder. Calendar history now shows the duration of timed activities.' --latest=false
-          curl -fLsS --retry 5 --retry-all-errors 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.1/SentinelScheduler.zip' -o /tmp/check.zip
-          cmp SentinelScheduler.zip /tmp/check.zip
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Rebuild and compare with the existing release
+        shell: pwsh
+        run: ./scripts/build.ps1 -CompareBaseline

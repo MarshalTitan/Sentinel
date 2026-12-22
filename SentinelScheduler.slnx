@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SentinelScheduler/SentinelScheduler.csproj" />
+    <Project Path="src/SentinelScheduler.Core/SentinelScheduler.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScheduleChecks/ScheduleChecks.csproj" />
+    <Project Path="tests/StartupChecks/StartupChecks.csproj" />
+    <Project Path="tests/CompareBaseline/CompareBaseline.csproj" />
+  </Folder>
+</Solution>

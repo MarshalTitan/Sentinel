@@ -2,11 +2,23 @@
 
 Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud and open `/sscheduler`.
 
-Sentinel Scheduler 0.1.1.4 updates the installer and bundled icon to the shared Obsidian shield. Existing preferences and gameplay behavior are unchanged.
+The public `scheduler-releases` branch of [MarshalTitan/Sentinel](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases) is the development project for Scheduler. Use it for all future changes. The old development history stays separate to protect contributor contact details. Existing release URLs and settings are unchanged.
 
-Sentinel Scheduler 0.1.1.3 shares read-only Big Fish timing, preparation and activity status with Sentinel Goals. Sentinel Rewind can receive plan changes, provider readiness and request outcomes. No target names, character information or chat are sent. Provider confirmation remains mandatory.
+## Build from source
 
-Version 0.1.1.2 adds Modern 3 / Obsidian with an adjustable text size and sidebar. Open **Settings** to choose Modern 2 or Obsidian. Minimize to see the next activity and restore to return to the same page.
+Use a clean Windows clone with Git, PowerShell 7.4+, Python 3.11+ and .NET SDK 10.0.403. The build verifies a pinned Dalamud API 15 reference archive and two specific SentinelCore packages without using an installed game or user profile. The solution is `SentinelScheduler.slnx`.
+
+```powershell
+git clone --branch scheduler-releases --single-branch https://github.com/MarshalTitan/Sentinel.git Scheduler
+cd Scheduler
+./scripts/build.ps1 -CompareBaseline
+```
+
+The 0.1.2.1 source baseline runs scheduling checks and an in-memory Dalamud startup and disposal test. It compares the packaged method signatures and executable bodies, manifests, dependencies, artwork and notices against the original pinned release. Compiler revision metadata changes with the public commit. Keep the original ZIP and release tag unchanged. The generated package is `.scratch/SentinelScheduler.zip`. No private inputs are required.
+
+## Third-party components
+
+The build carries the existing MIT notices for the Fish Tracker and SentinelCore, and the font license for Lato. The API reference archive stays out of the plugin ZIP. Auto PvP Series Grind and WahTools are optional external integrations. Neither one's source nor binary is bundled.
 
 ## Set up a supervised session
 
@@ -23,10 +35,8 @@ Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://githu
 
 
 
-## Calendar in 0.1.2.0
+## Activity calendar · 0.1.2.0
 
-Open the weekly calendar from the dashboard. Drag an activity onto a day or a start time. Completed daily and weekly reminders advance to the next available date. The calendar uses local time, respects known fishing buffers and recalculates after delays. Use Start timer and Complete for historical estimates. Enable local reminders while monitoring if desired. Hub and Duo plans require your approval. Calendar entries never dispatch gameplay or abandon duties.
+Use **Dashboard → Open weekly calendar**. Schedule a one-time, daily or weekly reminder in local time. Lower priority numbers resolve equal requested starts. Drag an activity onto a day or onto another start time to swap them. Each template keeps one outstanding occurrence. Completing it schedules the next occurrence and skips expired repeats. The calendar keeps up to 128 entries per character. Start a timer manually and choose Complete for a measured duration. Estimates use the last ten measurements of that activity and row from a rolling history of 512 samples.
 
-## Calendar update 0.1.2.1
-
-Check both players’ readiness and plan approval before importing a private Duo reminder. Calendar history now shows the duration of timed activities.
+The revised times reserve known fishing preparation and recalculate when an activity takes longer. Calendar entries are advisory and never dispatch gameplay actions or abandon a duty. The separate opt-in coordination rules under Priorities still apply to your selected workflows. Optional local reminders run only during monitoring. Use the Duo button for an accepted, ready plan with consent. Only the duration and a generic reminder are stored. Hub can submit an approved plan through Sentinel.SentinelScheduler.Plan.v1. No partner identifiers, activity notes or commands are accepted. Calendars are local to this character. Relogging cancels live timing and keeps the unfinished appointments.

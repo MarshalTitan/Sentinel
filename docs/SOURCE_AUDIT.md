@@ -1,10 +1,21 @@
 # Public source and distribution audit
 
-**21 December 2026 · Dalamud API 15**
+## 22 December 2026 · Dalamud API 15
 
-All 22 plugins have public editable source, tagged builds and verified download URLs. Use the [existing catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud Settings → Experimental → Custom Plugin Repositories. No additional link or GitHub login is needed. Plugin identities have not changed.
+The [single public catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) carries the following changes since the 21 December baseline. Use [source pins](../generator/source-registry.json) for the reviewed commits and package digests.
 
-## Current builds
+| Project and release | Verification |
+| --- | --- |
+| [SentinelCore 0.9.1.0](https://github.com/MarshalTitan/SentinelCore/tree/v0.9.1.0) · [build](https://github.com/MarshalTitan/SentinelCore/actions/runs/51145593811) · [NuGet](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.9.1.0) | All three library DLLs matched in the [public audit and Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/51147291787). The previous packages remain pinned for plugins which still depend on them. |
+| [SentinelHub 0.19.1.0](https://github.com/MarshalTitan/SentinelHub/tree/v0.19.1.0) · [build](https://github.com/MarshalTitan/SentinelHub/actions/runs/51146721071) · [ZIP](https://github.com/MarshalTitan/SentinelHub/releases/download/v0.19.1.0/SentinelHub.zip) | The plugin DLL matched in the [public audit and Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/51147291787). The bundled Hub directory includes the `/sprism` entry. |
+
+These checks cover anonymous access, source identity, installer contents and rebuilt binaries. Native game behavior, performance, controller navigation and interaction with other UI modifications require supervised in-game verification.
+
+## 21 December 2026 baseline
+
+All 22 baseline plugins have public editable source, tagged builds and verified download URLs. Use the [existing catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) in Dalamud Settings → Experimental → Custom Plugin Repositories. No additional link or GitHub login is needed. Plugin identities have not changed.
+
+### Baseline builds
 
 The commands are the reviewed settings or main window routes. The project column links to the public development branch. Each version links to its editable source tag. The build column links to release-commit CI. The [independent Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/50952231532) tested the listed output byte for byte against each public download. A DLL match covers the primary managed plugin. Full ZIP matches include the packaged dependencies and resources as well. The [rebuild guide](REBUILD_PUBLIC.md) explains the inputs and limits.
 
@@ -44,7 +55,7 @@ Relay uses its stable release-0.5 branch for the published package. Train uses S
 
 The [catalog check](https://github.com/MarshalTitan/Sentinel/actions/runs/50952336843) generated 22 entries without fallback and compared them with the checked-in catalog. The catalog suite passed 58 automated tests. The independent [rebuild preparation checks](https://github.com/MarshalTitan/Sentinel/actions/runs/50952231524) passed nine tests. Windows and Linux distribution checks use public links without notification credentials. The [public source check](https://github.com/MarshalTitan/Sentinel/actions/runs/50952336769) fetched all 22 tags and packages without authentication, checked project versions, tests, declared dependencies, icons, manifests, DLLs and source revisions, and checked three public SentinelCore packages by SHA-256 and SHA-512. A separate comparison found all 22 child manifests identical to their catalog entries. Each plugin has one visible entry and the same public URL for installation, update and testing. These were download and structural checks. A game client did not install or load the plugins.
 
-[Source and package pins](../generator/source-registry.json) record the complete commit and release digest. The [release policy](PUBLIC_SOURCE.md) applies to new and changed candidates. The publisher keeps the previous working entry when a proposed update fails validation. It rejects a new plugin with no valid candidate. All 22 current tags contain editable projects. No old packaging-only tag can be promoted. The [weekly audit](../.github/workflows/public-source.yml) checks even unchanged entries. The [manual rebuild](../.github/workflows/rebuild-public.yml) does not publish anything.
+[Source and package pins](../generator/source-registry.json) record the complete commit and release digest. The [release policy](PUBLIC_SOURCE.md) applies to new and changed candidates. The publisher keeps the previous working entry when a proposed update fails validation. It rejects a new plugin with no valid candidate. All 22 baseline tags contain editable projects. No old packaging-only tag can be promoted. The [weekly audit](../.github/workflows/public-source.yml) checks even unchanged entries. The [manual rebuild](../.github/workflows/rebuild-public.yml) does not publish anything.
 
 The separate [planning release record](INTELLIGENT_PLANNING.md) lists the preceding changes, Hub controls, automated test coverage, remaining feature gaps and supervised game checks per plugin. The four updates below supersede their rows in that record. Other plugin versions are unchanged in this recovery pass.
 

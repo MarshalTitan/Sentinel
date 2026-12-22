@@ -29,3 +29,18 @@ test('Reject an outdated Hub or a companion missing its host, Core identity or P
   assert.throws(()=>verifyHubPackage(item,{SupportsProfiles:false},host,current));
   assert.throws(()=>verifyHubPackage({...item,SupportsProfiles:false},{},host,current));
 });
+
+test('Prism integration is discoverable without activating native styling', () => {
+  const prism = directory.find(row => row.Id === 'SentinelPrism');
+  assert.equal(prism.Adapter, 'Summary');
+  assert.equal(prism.Command, '/sprism');
+  for (const peer of ['SentinelHub', 'SentinelHUD', 'SentinelProfiles'])
+    assert.ok(prism.Integrations.includes(peer), peer);
+  const entry = { InternalName: prism.Id, SupportsProfiles: true };
+  const host = Buffer.concat([Buffer.from('SentinelHost'), Buffer.from(prism.Command, 'utf16le')]);
+  const current = readFileSync(new URL('./hub-registrations.json', import.meta.url));
+  verifyHubPackage(entry, {}, host, current);
+  assert.throws(() => verifyHubPackage(entry, {}, host, Buffer.from('pre-Prism Core')), /identity/);
+  assert.throws(() => verifyHubPackage(entry, {}, Buffer.from('SentinelHost'), current), /approved command/);
+  assert.throws(() => verifyHubPackage(entry, { SupportsProfiles: false }, host, current), /Profiles/);
+});

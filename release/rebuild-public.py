@@ -60,7 +60,9 @@ def checkout(name, target, env):
             "sdk": {"version": PINS["sdk"], "rollForward": "disable"}}:
         raise ValueError("Unexpected SDK override")
     if name == "SentinelHUD":
-        if git("rev-parse", "HEAD:external/SentinelCore") != REPOS["SentinelCore"]["commit"]:
+        # The tagged HUD keeps the Core gitlink it shipped with, even when
+        # the standalone Core baseline advances.
+        if git("rev-parse", "HEAD:external/SentinelCore") != entry["coreCommit"]:
             raise ValueError("Unexpected HUD submodule")
         if (target / "external").is_symlink():
             raise ValueError("Unexpected HUD link")

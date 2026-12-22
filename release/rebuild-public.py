@@ -43,7 +43,7 @@ def checkout(name, target, env):
         raise ValueError("Expected a new checkout directory")
 
     def git(*args):
-        return subprocess.check_output(["git", "-c", "core.autocrlf=false", *args],
+        return subprocess.check_output(["git", "-c", "core.autocrlf=true" if os.name=="nt" else "core.autocrlf=false", *args],
                                        cwd=target, env=env, text=True).strip()
 
     git("init", "-q")
@@ -111,7 +111,7 @@ def recipe(name):
     if entry["workflow"] == "release.yml":
         steps = ["python .github/package.py prepare"]
         if name == "SentinelWorkshop":
-            steps += ["rustup toolchain install 1.94.0 --profile minimal", "python Crafting/build.py"]
+            steps += ["rustup toolchain install 1.94.0 --profile minimal --no-self-update", "python Crafting/build.py"]
         steps += ["dotnet restore tests/Tests.csproj --locked-mode",
                   "dotnet build tests/Tests.csproj -c Release --no-restore",
                   "dotnet run --project tests/Tests.csproj -c Release --no-build" +
@@ -169,13 +169,23 @@ def prepare(name, root, api=False, build=False):
     env = environment(root)
     sdk = PINS["sdk"]
     (root / "global.json").write_text(json.dumps({"sdk": {"version": sdk, "rollForward": "disable"}}))
-    src = root / "source"
+    src = root / name
     checkout(name, src, env)
     if api or build:
         prepare_api(root, env)
     if build:
         if subprocess.check_output(["dotnet", "--version"], cwd=src, env=env, text=True).strip() != sdk:
             raise ValueError(f"Expected SDK {sdk}")
+        if name == "SentinelWorkshop":
+            # Rustup expects its proxy executables in the isolated CARGO_HOME.
+            rust = shutil.which("rustup.exe", path=env["PATH"])
+            if not rust:
+                raise ValueError("Install rustup first")
+            proxies = Path(env["CARGO_HOME"]) / "bin"
+            proxies.mkdir()
+            for name_in_path in ("rustup.exe", "cargo.exe", "rustc.exe", "rustdoc.exe"):
+                shutil.copyfile(rust, proxies / name_in_path)
+            env["PATH"] = str(proxies) + os.pathsep + env["PATH"]
         if name == "SentinelHub":
             prepare_hub(src, env)
         script = root / "validate.ps1"

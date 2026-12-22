@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Rebuild from the exact public tag in an isolated directory
-        run: python release/rebuild-public.py ${{ matrix.plugin }} --into D:\replay --build
+        run: python release/rebuild-public.py ${{ matrix.plugin }} --into D:\a\${{ matrix.plugin }} --build
       - name: Compare released and rebuilt plugin binaries
         if: matrix.plugin != 'SentinelCore'
         shell: python
@@ -42,8 +42,11 @@ jobs:
           asset=urllib.request.urlopen(url,timeout=90).read()
           assert hashlib.sha256(asset).hexdigest()==pin['sha256']
           ref=zipfile.ZipFile(BytesIO(asset)).read(name+'.dll')
-          builds=list(Path(r'D:\replay\source').rglob('latest.zip'))
+          builds=list((Path('D:/a') / name / name).rglob('latest.zip'))
           candidates=[zipfile.ZipFile(b).read(name+'.dll') for b in builds if name+'.dll' in zipfile.ZipFile(b).namelist()]
           if not candidates: raise ValueError("Missing output")
-          print("Matching DLL bytes" if ref in candidates else "Rebuilt successfully with differing DLL bytes")
+          import subprocess
+          Path("released.dll").write_bytes(ref)
+          Path("rebuilt.dll").write_bytes(candidates[0])
+          subprocess.run(["dotnet", "run", "--project", "release/CheckAssembly", "-c", "Release", "--", "released.dll", "rebuilt.dll"],check=True)
 

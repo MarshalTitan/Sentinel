@@ -40,7 +40,7 @@ def environment(root):
 
 def checkout(name, target, env):
     entry = REPOS[name]
-    target.mkdir(exist_ok=True)  # HUD's gitlink already created an empty directory.
+    target.mkdir(exist_ok=True)
     if target.is_symlink() or any(target.iterdir()):
         raise ValueError("Expected a new checkout directory")
 
@@ -55,7 +55,9 @@ def checkout(name, target, env):
     if git("rev-parse", ref + "^{commit}") != entry["commit"]:
         raise ValueError(f"{name} tag moved. Review the public release before rebuilding.")
     git("checkout", "--detach", "-q", entry["commit"])
-    if (target / "global.json").exists():
+    sdk = target / "global.json"
+    if sdk.exists() and json.loads(sdk.read_text("utf-8-sig")) != {
+            "sdk": {"version": PINS["sdk"], "rollForward": "disable"}}:
         raise ValueError("Unexpected SDK override")
     if name == "SentinelHUD":
         if git("rev-parse", "HEAD:external/SentinelCore") != REPOS["SentinelCore"]["commit"]:

@@ -39,6 +39,20 @@ class ReplayTests(unittest.TestCase):
         self.assertIn("-- --ui", "\n".join(tool.recipe("SentinelInventory")))
         self.assertIn("relay/tests/Loopback", "\n".join(tool.recipe("SentinelDuo")))
 
+    def test_pinned_release_registry(self):
+        registry = Path(__file__).resolve().parents[1] / 'generator' / 'source-registry.json'
+        rules = json.loads(registry.read_text(encoding='utf-8'))
+        ids = set(tool.REPOS) - {'SentinelCore'}
+        self.assertEqual(ids | {'SentinelScheduler', 'SentinelTrain', 'SentinelLeves'}, set(rules['plugins']))
+        for name in ids:
+            with self.subTest(name=name):
+                ref = rules['plugins'][name]
+                self.assertEqual(ref['repository'], name)
+                self.assertEqual('v' + ref['version'], tool.REPOS[name]['tag'])
+                self.assertEqual(ref['commit'], tool.REPOS[name]['commit'])
+        core = tool.REPOS['SentinelCore']
+        self.assertEqual(rules['core'][core['tag']]['commit'], core['commit'])
+
     def test_environment_is_private(self):
         with patch.dict(os.environ, {"GH_TOKEN": "fixture", "GIT_ASKPASS": "unused", "APPDATA": "original"}):
             env = tool.environment(self.root)

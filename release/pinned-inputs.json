@@ -108,10 +108,10 @@
       "job": 157251273537
     },
     "SentinelWorkshop": {
-      "tag": "v0.2.0.0",
-      "commit": "8fa8980aec2fa1e772b60deae151a4f5dd416c44",
+      "tag": "v0.2.0.1",
+      "commit": "a18683df68ee7cc0083f85189b239e93868cc3a7",
       "workflow": "release.yml",
-      "job": 157254194799
+      "job": 157292881041
     },
     "SentinelAzure": {
       "tag": "v0.2.0.0",

@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SentinelCore]
+        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelCore]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,18 +39,23 @@ jobs:
           registry = json.loads(Path("generator/source-registry.json").read_text())
           pin=registry['plugins'][name]
           url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
-          asset=urllib.request.urlopen(url,timeout=90).read()
-          assert hashlib.sha256(asset).hexdigest()==pin['sha256']
-          ref=zipfile.ZipFile(BytesIO(asset)).read(name+'.dll')
-          builds=list((Path('D:/a') / name / name).rglob('latest.zip'))
-          candidates=[zipfile.ZipFile(b).read(name+'.dll') for b in builds if name+'.dll' in zipfile.ZipFile(b).namelist()]
-          if not candidates: raise ValueError("Missing output")
-          import subprocess
-          Path("released.dll").write_bytes(ref)
-          Path("rebuilt.dll").write_bytes(candidates[0])
-          subprocess.run(["dotnet", "run", "--project", "release/CheckAssembly", "-c", "Release", "--", "released.dll", "rebuilt.dll"],check=True)
-
-
+          with urllib.request.urlopen(url,timeout=90) as response:
+              asset=response.read()
+          if hashlib.sha256(asset).hexdigest()!=pin['sha256']:
+              raise ValueError('Published ZIP digest changed')
+          root=Path('D:/a') / name / name
+          if name=='SentinelHUD':
+              root=root/'src'/name
+          local=(root/'bin/Release'/name/'latest.zip').read_bytes()
+          with zipfile.ZipFile(BytesIO(asset)) as release, zipfile.ZipFile(BytesIO(local)) as rebuild:
+              dll=release.read(name+'.dll')
+              if dll!=rebuild.read(name+'.dll'):
+                  raise ValueError('Rebuilt plugin DLL differs')
+              print('Byte-identical',name+'.dll',hashlib.sha256(dll).hexdigest())
+          if name=='SentinelWorkshop':
+              if asset!=local:
+                  raise ValueError('Workshop ZIP differs')
+              print('Byte-identical Workshop ZIP',pin['sha256'])
       - name: Compare all three Core libraries with the published NuGet packages
         if: matrix.plugin == 'SentinelCore'
         shell: python

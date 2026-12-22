@@ -1,6 +1,8 @@
 # Rebuild a public Sentinel source tag
 
-This tool prepares the 19 public plugin tags and SentinelCore in [pinned-inputs.json](../release/pinned-inputs.json). It follows the recorded release tag, including Relay's stable 0.5 line. It never changes a published tag, catalog entry or installed plugin. Train, Scheduler and Leves have separate build instructions in their owning projects.
+The [manual Windows workflow](../.github/workflows/rebuild-public.yml) checks the 22 installable plugins and three Core libraries. It compares the public ZIP digests to the reviewed registry and checks the bytes of each rebuilt primary plugin DLL or full ZIP against its published counterpart. It also compares the three public Core libraries. A failure stops the affected comparison. Runs have read-only access and do not update the catalog.
+
+The Python helper prepares the 19 public plugin tags and SentinelCore in [pinned-inputs.json](../release/pinned-inputs.json). It follows the recorded release tag, including Relay's stable 0.5 line. It never changes a published tag, catalog entry or installed plugin. The other three builds run directly from their project scripts. See [Train](https://github.com/MarshalTitan/SentinelTrain-Releases), [Scheduler](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases) and [Leves](https://github.com/MarshalTitan/SentinelLeves).
 
 ## Inspect or prepare
 
@@ -28,6 +30,10 @@ For most plugins the resulting ZIP is under `<repository>/bin/Release/<plugin>/l
 
 ## Reproduction limits
 
-The [Windows runner image](https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md) had 10.0.405 and 11.0.101 installed. These tagged projects have no `global.json`. The replay selects 11.0.101 explicitly, based on the highest available SDK and the [Scheduler comparison](https://github.com/MarshalTitan/Sentinel/actions/runs/50947632512). The original logs do not identify the selected SDK for every compiler invocation. Toolchain selection, reference archive, Core packages and source commits are pinned here. Remaining public downloads, machine paths, runtime behavior and ZIP timestamps can affect the output. Rebuilding does not establish historical byte identity or in-game behavior.
+The [Windows runner image](https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md) had 10.0.405 and 11.0.101 installed. Earlier tags lacked `global.json`. The replay selects 11.0.101 explicitly, based on the highest available SDK and the [Scheduler comparison](https://github.com/MarshalTitan/Sentinel/actions/runs/50947632512). The original logs do not identify the selected SDK for every compiler invocation. Toolchain selection, reference archive, Core packages and source commits are pinned here. Use GitHub's original HTTPS remote spelling and the recorded CI flags for path mapping. HUD needs the actual Core submodule checkout. The helper sets those values automatically. Workshop builds the Rust worker with reproducible linking and remapped paths and checks the digest in the managed plugin.
+
+Remaining public downloads, machine paths, native toolchain changes, runtime behavior and ZIP timestamps can affect the output. The workflow compares the complete installer bytes for Leves, Scheduler and Workshop. For the other projects a primary DLL comparison does not verify every rebuilt helper, resource, PDB or ZIP metadata byte. Public ZIPs are independently verified against the recorded SHA-256 digests. Passing a rebuild does not establish in-game behavior.
+
+When adopting a new release as the audited baseline, update the [source registry](../generator/source-registry.json) and the helper's inputs together. Check whether the project's commands or SDK have changed. New source tags are checked before catalog promotion independently of this manual rebuild.
 
 To check the helper without network access, run `python -B -m unittest discover -s release -p test_rebuild_public.py`.

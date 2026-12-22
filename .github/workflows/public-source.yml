@@ -20,6 +20,11 @@ jobs:
           node-version: '22'
       - name: Run policy tests
         run: node --test generator/published-source.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check clean build preparation and source pin validation
+        run: python -B -m unittest discover -s release -p test_rebuild_public.py
       - name: Check each public tag, dependency declaration and release ZIP without GitHub credentials
         run: node generator/audit-public-source.mjs "$RUNNER_TEMP/public-source.json"
       - uses: actions/upload-artifact@v4

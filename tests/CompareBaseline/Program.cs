@@ -17,7 +17,14 @@ foreach (var item in oldZip.Entries)
     if (item.FullName is "SentinelScheduler.dll" or "SentinelScheduler.Core.dll")
     {
         var baseline = Methods(oldBytes).ToArray();
-        if (baseline.Length == 0 || !baseline.SequenceEqual(Methods(newBytes))) throw new Exception("Different IL in "+item.FullName);
+        var rebuilt = Methods(newBytes).ToArray();
+        if (baseline.Length == 0 || !baseline.SequenceEqual(rebuilt))
+        {
+            var different = baseline.Zip(rebuilt).Where(p=>p.First!=p.Second).ToList();
+            Console.WriteLine($"Different methods: {different.Count} of {baseline.Length} / {rebuilt.Length}.");
+            foreach (var pair in different.Take(3)) Console.WriteLine($"{pair.First} vs {pair.Second}");
+            throw new Exception("Different IL in "+item.FullName);
+        }
         Console.WriteLine($"Compared {baseline.Length} method signatures and bodies in {item.FullName}.");
     }
     else if (item.FullName.EndsWith(".json"))

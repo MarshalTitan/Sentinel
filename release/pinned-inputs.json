@@ -33,13 +33,14 @@
       "tag": "v0.8.11.0",
       "commit": "69a2e2a7a8e18d094a296d6f9f6b438863124837",
       "workflow": "build.yml",
-      "job": 157249813569
+      "job": 157249813569,
+      "coreCommit": "3e722cb14cd21d6bb6d54fc1a49f1d8255c5f775"
     },
     "SentinelHub": {
-      "tag": "v0.19.0.3",
-      "commit": "fc1e14db1c37991e744b11d7398be03471f1c607",
+      "tag": "v0.19.1.0",
+      "commit": "4b2788fa594dd5942dd63d373fdc35c3128baa25",
       "workflow": "build.yml",
-      "job": 157266173945
+      "job": 157956264026
     },
     "SentinelRewind": {
       "tag": "v0.4.0.3",
@@ -120,10 +121,10 @@
       "job": 157249787248
     },
     "SentinelCore": {
-      "tag": "v0.9.0.0",
-      "commit": "3e722cb14cd21d6bb6d54fc1a49f1d8255c5f775",
+      "tag": "v0.9.1.0",
+      "commit": "ed35f6b8522a94e9914b9aafd520d7c568542fdb",
       "workflow": "build.yml",
-      "job": 157248313734
+      "job": 157952343745
     }
   }
 }

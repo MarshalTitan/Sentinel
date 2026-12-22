@@ -39,9 +39,9 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.19.0.3",
-      "commit": "fc1e14db1c37991e744b11d7398be03471f1c607",
-      "sha256": "786e16356d053709297b6540db1281b365f96cccede75155ccc4ea41d5386c23"
+      "version": "0.19.1.0",
+      "commit": "4b2788fa594dd5942dd63d373fdc35c3128baa25",
+      "sha256": "d5d788ae320c655fdc579420c474471aaae3decd5ab124cbc2e4127b404b7d30"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
@@ -171,6 +171,23 @@
         "MarshalTitan.SentinelCore.UI.0.9.0.nupkg": {
           "sha256": "35208b1eeee4224ab9d373f0921f32a16d5515cf0755071632b14f11a4c96c39",
           "sha512": "aUIIMe+BrKGPLwRozup+4Y+uOWMoOisVOfkWEk8WDm5aaFgXDE63lP/AT+jcbMZrA5Qy8JU3xG5Y5rq+8bXQlA=="
+        }
+      }
+    },
+    "v0.9.1.0": {
+      "commit": "ed35f6b8522a94e9914b9aafd520d7c568542fdb",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.9.1.nupkg": {
+          "sha256": "ad33617c15406386295c164bbe9d03f519c33a5910643614f9d98e4225eb12f4",
+          "sha512": "vMIhITzXCKCUnNlWtw0MkNJJbeKI1wT/0ayNCLueBfTnqtsv33pZ4zc22CmQJlTGLXTiNSVeakeQ3HH+W5WXLw=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.9.1.nupkg": {
+          "sha256": "24bafc328181bf2814500b5740bf323774a1bb38131e9edf86b49ef4541751aa",
+          "sha512": "9ytz8jtmEx6mM7np6g2ozDyFQ7sR3iZl6a4PiNDvkYIj0limLrjinX61GZFnQNMgKTkNAlWoxGELgSd/BxCezQ=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.9.1.nupkg": {
+          "sha256": "117b5178b58cb84faec57a57d4da9210513a9710568be7aedfe6e53cf325df6c",
+          "sha512": "MqhIYNrU/S4UFyID8jWcpqHzWgFOu4SFzWS9vgJtnTJ39tSUuYF/NT6mTRWxK7BKMvdiKdsYRbEHg+Of7OKl0w=="
         }
       }
     }

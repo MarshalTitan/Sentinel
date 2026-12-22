@@ -23,7 +23,6 @@ class ReplayTests(unittest.TestCase):
         self.root = Path(temp.name)
 
     def test_manifest_and_steps(self):
-        self.assertEqual(len(tool.REPOS), 20)
         for name, entry in tool.REPOS.items():
             with self.subTest(name=name):
                 self.assertRegex(entry["tag"], r"^v\d+\.\d+\.\d+\.\d+$")
@@ -52,6 +51,18 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(ref['commit'], tool.REPOS[name]['commit'])
         core = tool.REPOS['SentinelCore']
         self.assertEqual(rules['core'][core['tag']]['commit'], core['commit'])
+
+        self.assertIn(tool.REPOS['SentinelHUD']['coreCommit'],
+                      {row['commit'] for row in rules['core'].values()})
+
+    def test_workflow_covers_all_pinned_builds(self):
+        workflow = Path(__file__).resolve().parents[1] / '.github/workflows/rebuild-public.yml'
+        rows = [line.strip().removeprefix("plugin: [").removesuffix("]").split(", ")
+                for line in workflow.read_text(encoding='utf-8').splitlines()
+                if line.strip().startswith("plugin: [")]
+        self.assertEqual(len(rows), 2)
+        self.assertCountEqual(rows[0], list(tool.REPOS))
+        self.assertCountEqual(rows[1], ['SentinelLeves', 'SentinelScheduler', 'SentinelTrain'])
 
     def test_environment_is_private(self):
         with patch.dict(os.environ, {"GH_TOKEN": "fixture", "GIT_ASKPASS": "unused", "APPDATA": "original"}):

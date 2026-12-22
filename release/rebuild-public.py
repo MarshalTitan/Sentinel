@@ -47,7 +47,7 @@ def checkout(name, target, env):
                                        cwd=target, env=env, text=True).strip()
 
     git("init", "-q")
-    git("remote", "add", "origin", f"https://github.com/MarshalTitan/{name}.git")
+    git("remote", "add", "origin", f"https://github.com/MarshalTitan/{name}")
     ref = "refs/tags/" + entry["tag"]
     git("fetch", "--depth=1", "--no-tags", "origin", f"{ref}:{ref}")
     if git("rev-parse", ref + "^{commit}") != entry["commit"]:

@@ -77,7 +77,7 @@ class ReplayTests(unittest.TestCase):
         git("tag", "v1.0.0.0")
         # Only the test process maps the public URL to a local, disposable Git repository.
         env.update(GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0=f"url.{src.as_uri()}.insteadOf",
-                   GIT_CONFIG_VALUE_0="https://github.com/MarshalTitan/Sample.git")
+                   GIT_CONFIG_VALUE_0="https://github.com/MarshalTitan/Sample")
         row = {"commit": git("rev-parse", "HEAD"), "tag": "v1.0.0.0"}
         with patch.dict(tool.REPOS, {"Sample": row}):
             tool.checkout("Sample", self.root / "copy", env)

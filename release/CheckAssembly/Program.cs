@@ -33,6 +33,11 @@ static IEnumerable<string> Methods(byte[] bytes)
             var data = image.GetSectionData(method.RelativeVirtualAddress).GetContent(0,size);
             code = Convert.ToHexString(SHA256.HashData(data.AsSpan()));
         }
-        yield return $"{meta.GetString(type.Namespace)}.{meta.GetString(type.Name)}.{meta.GetString(method.Name)} {method.Attributes} {method.ImplAttributes} {Convert.ToHexString(meta.GetBlobBytes(method.Signature))} {code}";
+        // File-local source generator names embed a hash of the absolute build path.
+        // Limit normalization to this prefix, keeping the generated class, signature and full method body.
+        string typeName = meta.GetString(type.Name);
+        if (meta.GetString(type.Namespace) == "System.Text.RegularExpressions.Generated")
+            typeName = System.Text.RegularExpressions.Regex.Replace(typeName, @"^<RegexGenerator_g>F[A-F0-9]{64}__", "<RegexGenerator_g>F__");
+        yield return $"{meta.GetString(type.Namespace)}.{typeName}.{meta.GetString(method.Name)} {method.Attributes} {method.ImplAttributes} {Convert.ToHexString(meta.GetBlobBytes(method.Signature))} {code}";
     }
 }

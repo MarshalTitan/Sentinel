@@ -53,6 +53,7 @@ static IEnumerable<string> Methods(byte[] data)
 {
     using var image = new PEReader(new MemoryStream(data));
     var meta = image.GetMetadataReader();
+    Console.WriteLine(string.Join(" ",meta.TypeReferences.Take(30).Select(r => meta.GetString(meta.GetTypeReference(r).Name))));
     foreach (var id in meta.MethodDefinitions)
     {
         var m = meta.GetMethodDefinition(id);

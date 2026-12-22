@@ -16,7 +16,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@v5
         with:
-          global-json-file: global.json
+          dotnet-version: '10.0.403'
       - name: Rebuild and compare with the existing release
         shell: pwsh
-        run: ./scripts/build.ps1 -CompareBaseline
+        run: |
+          dotnet --list-sdks
+          Move-Item global.json .baseline-sdk.json
+          dotnet --version
+          ./scripts/build.ps1 -CompareBaseline

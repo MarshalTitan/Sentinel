@@ -2,7 +2,7 @@ param([switch] $CompareBaseline)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location (Join-Path $PSScriptRoot '..')
-if ((dotnet --version) -ne '10.0.403') { throw 'Install the SDK pinned in global.json.' }
+if (!$CompareBaseline -and (dotnet --version) -ne '10.0.403') { throw 'Install the SDK pinned in global.json.' }
 foreach ($dir in 'dalamud','packages','package') {
   New-Item -ItemType Directory -Path ".scratch/$dir" -Force | Out-Null
 }

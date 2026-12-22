@@ -252,4 +252,31 @@ Check("advance recurring template",agenda.Items.Count==1 && agenda.Items[0].Due>
 var reloaded=JsonSerializer.Deserialize<Agenda>(JsonSerializer.Serialize(agenda))!;
 reloaded.Clean();
 Check("calendar save",reloaded.Items.SequenceEqual(agenda.Items) && reloaded.Completed.SequenceEqual(agenda.Completed));
+var morning = new DateTimeOffset(DateTime.SpecifyKind(now.LocalDateTime.Date.AddHours(10),DateTimeKind.Unspecified));
+var daily = new Appointment(Guid.NewGuid(),new("SentinelGoals",30),morning,1);
+var weekly = new Appointment(Guid.NewGuid(),new("SentinelAtlas",15),Agenda.Shift(morning,-6),7);
+var calendar = new Agenda { Items=[daily,weekly] };
+var savedCalendar=JsonSerializer.Serialize(calendar);
+var weekPreview=calendar.Project(morning,[],Guid.Empty,default,true);
+Check("7 day preview contains daily slots and a weekly repeat",weekPreview.Count(s=>s.Preview && s.Item.Id==daily.Id)==6 &&
+    weekPreview.Count(s=>s.Preview && s.Item.Id==weekly.Id)==1);
+Check("forecast is read only",JsonSerializer.Serialize(calendar)==savedCalendar &&
+    calendar.Project(morning,[],Guid.Empty,default).Length==2);
+var runningWeek=calendar.Project(morning,[],daily.Id,morning.AddMinutes(-10),true);
+Check("future repeat does not inherit running timer",runningWeek[0].Starts==morning.AddMinutes(-10) &&
+    runningWeek.Where(s=>s.Preview).All(s=>s.Starts>=s.Requested));
+var late = daily with {Due=morning.AddHours(13).AddMinutes(45)};
+calendar.Items=[late];
+Check("next day overflow is visible",calendar.Project(morning,[],Guid.Empty,default,true)[0].CrossesDay);
+calendar.Items=[daily];
+var tomorrow=Agenda.Shift(morning,1);
+var protectedFish=new ScheduleRow(new(ActivityKind.BigFish,"Test",tomorrow.AddMinutes(20),tomorrow.AddMinutes(30)),
+    tomorrow,1,WindowState.Upcoming,false);
+var conflicts=calendar.Project(morning,[protectedFish],Guid.Empty,default,true);
+Check("repeat respects fishing prep",conflicts[1].Preview && conflicts[1].Reserved && conflicts[1].Starts==tomorrow.AddMinutes(30));
+var delayed=calendar.Project(tomorrow,[protectedFish],daily.Id,morning,true);
+Check("overrun conflicts with fishing without interrupting timer",delayed[0].Reserved && delayed[0].Starts==morning &&
+    delayed[0].Ends>tomorrow);
+calendar.Finish(daily,tomorrow.AddMinutes(1),null);
+Check("skip elapsed templates after delay",calendar.Items.Single().Due==Agenda.Shift(morning,2));
 Console.WriteLine($"Passed {checks} deterministic scheduling checks. No live duties were started.");

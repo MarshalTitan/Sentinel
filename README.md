@@ -6,15 +6,25 @@ The public `scheduler-releases` branch of [MarshalTitan/Sentinel](https://github
 
 ## Build from source
 
-Use a clean Windows clone with Git, PowerShell 7.4+, Python 3.11+ and .NET SDK 10.0.403. The build verifies a pinned Dalamud API 15 reference archive and two specific SentinelCore packages without using an installed game or user profile. The solution is `SentinelScheduler.slnx`.
+Use a clean Windows clone with Git, PowerShell 7.4+, Python 3.11+, .NET SDK 11.0.101 and the .NET 10 runtime and targeting pack from SDK 10.0.405. The build verifies a pinned Dalamud API 15 reference archive and two specific SentinelCore packages without using an installed game or user profile. The solution is `SentinelScheduler.slnx`.
 
 ```powershell
-git clone --branch scheduler-releases --single-branch https://github.com/MarshalTitan/Sentinel.git Scheduler
+git clone --branch v0.1.2.2 --single-branch https://github.com/MarshalTitan/Sentinel.git Scheduler
 cd Scheduler
-./scripts/build.ps1 -CompareBaseline
+./scripts/build.ps1
 ```
 
-The 0.1.2.1 source baseline runs scheduling checks and an in-memory Dalamud startup and disposal test. It compares the packaged method signatures and executable bodies, manifests, dependencies, artwork and notices against the original pinned release. Compiler revision metadata changes with the public commit. Keep the original ZIP and release tag unchanged. The generated package is `.scratch/SentinelScheduler.zip`. No private inputs are required.
+The build runs scheduling checks and simulated Dalamud startup and disposal checks. It creates `.scratch/SentinelScheduler.zip`, including `SOURCE_COMMIT.txt`. Check the build hash against the SHA-256 digest on the GitHub Release page. The original private contributor metadata stays out of this repository. Earlier public downloads are unchanged.
+
+For future development, clone `scheduler-releases` instead of a version tag. Keep the package version in both the plugin project and plugin manifest. Update `RELEASE.md` and commit the approved release with subject `Publish Scheduler <version>`. This exact subject on the public Scheduler branch enables publication. The workflow first builds and tests twice and requires matching package hashes. It checks that both DLLs identify the release commit, publishes its tag, compares a fresh anonymous download, then promotes the scheduler manifest. Never edit old tags, manually replace release assets, or commit a binary package in place of source.
+
+## Calendar update 0.1.2.2
+
+The seven-day view includes projected daily and weekly entries. Projected entries account for reserved fishing windows, available time and priority. An overdue reminder retains a single outstanding occurrence. The preview assumes completion and skips elapsed repeats. Only the current occurrence can be moved, completed, sent to Hub or announced locally. If an activity crosses its requested date or a running timer exceeds its estimate, the calendar shows a warning. Active duties keep running.
+
+## Source recovery
+
+[Source for 0.1.2.1](https://github.com/MarshalTitan/Sentinel/tree/f0901d53ae3f51d43f4cf0307e1c8f037dc1323e) was verified against the historical download. The [comparison](https://github.com/MarshalTitan/Sentinel/actions/runs/50947632512) checked all 560 scheduling methods and 322 plugin methods, dependencies, manifests, notices and artwork. That historical build installed a 10.0 SDK but the hosted runner selected 11.0.101 to compile for .NET 10. New builds pin this compiler explicitly. The old tag and installer still point to the original package. To repeat the comparison, use the linked baseline checkout, set its `global.json` SDK version to `11.0.101` and run `./scripts/build.ps1 -CompareBaseline` with the .NET 10 targeting pack installed.
 
 ## Third-party components
 

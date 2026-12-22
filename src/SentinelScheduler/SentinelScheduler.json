@@ -2,7 +2,7 @@
   "Author": "MTitan",
   "Name": "Sentinel Scheduler",
   "InternalName": "SentinelScheduler",
-  "AssemblyVersion": "0.1.2.1",
+  "AssemblyVersion": "0.1.2.2",
   "Punchline": "Schedule activities, approved Hub plans and fishing windows.",
   "Description": "Track eight Big Fish and Coral Manta. Get preparation alerts and supervise Frontline and WahTools handoffs. Open with /sscheduler. Opt in to prioritized Sentinel queues, safe pauses, hunt train preparation and resumption under Priorities.",
   "ApplicableVersion": "any",

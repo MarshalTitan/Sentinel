@@ -2,6 +2,7 @@ name: Build and verify Scheduler
 on:
   push:
     branches: [scheduler-releases]
+    paths-ignore: [repo.json]
   pull_request:
     branches: [scheduler-releases]
 permissions:
@@ -10,17 +11,82 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 15
+    outputs:
+      digest: ${{ steps.check.outputs.digest }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: '10.0.403'
-      - name: Rebuild and compare with the existing release
+          dotnet-version: |
+            10.0.405
+            11.0.101
+      - name: Run policy and startup tests and verify a second build
         shell: pwsh
+        id: check
         run: |
-          dotnet --list-sdks
-          Move-Item global.json .baseline-sdk.json
-          dotnet --version
-          ./scripts/build.ps1 -CompareBaseline
+          ./scripts/build.ps1
+          $digest = (Get-FileHash .scratch/SentinelScheduler.zip).Hash.ToLowerInvariant()
+          Remove-Item -Recurse -Force .scratch/package
+          ./scripts/build.ps1
+          if ($digest -ne (Get-FileHash .scratch/SentinelScheduler.zip).Hash) { throw 'Different ZIP on rebuild.' }
+          Write-Host "Reproducible ZIP $digest"
+          "digest=$digest" | Out-File $env:GITHUB_OUTPUT -Append -Encoding utf8
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Scheduler
+          path: |
+            .scratch/SentinelScheduler.zip
+            .scratch/repo.json
+          if-no-files-found: error
+          include-hidden-files: true
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.repository == 'MarshalTitan/Sentinel' && github.ref == 'refs/heads/scheduler-releases' && startsWith(github.event.head_commit.message, 'Publish Scheduler ')
+    concurrency: scheduler-release
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: Scheduler
+          path: verified
+      - name: Publish tested source commit, check anonymous download and promote child manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP_DIGEST: ${{ needs.build.outputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          branch_tip() { gh api "$repo/git/ref/heads/scheduler-releases" --jq '.object.sha'; }
+          test "$(branch_tip)" = "$GITHUB_SHA"
+          cd verified
+          echo "$ZIP_DIGEST  SentinelScheduler.zip" | sha256sum -c -
+          test "$(unzip -p SentinelScheduler.zip SOURCE_COMMIT.txt)" = "$GITHUB_SHA"
+          v=$(jq -er '.[0].AssemblyVersion' repo.json)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          last=$(jq -er '.[0].AssemblyVersion' ../repo.json)
+          test "$v" != "$last"
+          test "$(printf '%s\n' "$last" "$v" | sort -V | tail -1)" = "$v"
+          test "$(git log -1 --format=%s)" = "Publish Scheduler $v"
+          if gh release view "v$v" --json tagName >/dev/null 2>&1; then
+            test "$(gh api "$repo/git/ref/tags/v$v" --jq '.object.sha')" = "$GITHUB_SHA"
+          else
+            gh release create "v$v" SentinelScheduler.zip --target "$GITHUB_SHA" --title "Sentinel Scheduler $v" --notes-file ../RELEASE.md --latest=false
+          fi
+          test "$(gh api "$repo/git/ref/tags/v$v" --jq '.object.sha')" = "$GITHUB_SHA"
+          url="https://github.com/MarshalTitan/Sentinel/releases/download/v$v/SentinelScheduler.zip"
+          curl --fail --silent --show-error --location --retry 7 --retry-all-errors "$url" -o public.zip
+          cmp SentinelScheduler.zip public.zip
+          test "$(branch_tip)" = "$GITHUB_SHA"
+          current=$(gh api "$repo/contents/repo.json?ref=$GITHUB_SHA" --jq '.sha')
+          gh api -X PUT "$repo/contents/repo.json" -f branch=scheduler-releases -f sha="$current" \
+            -f message="Announce verified Scheduler $v" -f content="$(base64 -w0 repo.json)" --jq '.commit.sha'
+          echo "Verified Scheduler $v from $GITHUB_SHA against $ZIP_DIGEST"

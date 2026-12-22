@@ -56,7 +56,7 @@ public sealed partial class Plugin
                 Math.Clamp((int)configuration.Planning.Buffer(row.Window.Kind).TotalMinutes,1,720),
                 until<=45?90:30,50,DeadlineUtc:row.Window.Closes.ToUnixTimeSeconds());
         }
-        foreach(var s in window.Slots.Where(s=>s.Starts<=monitor.Now.AddHours(3)).Take(2))
+        foreach(var s in window.Slots.Where(s=>!s.Preview && s.Starts<=monitor.Now.AddHours(3)).Take(2))
             yield return new(s.Item.Activity.Plugin=="SentinelDuo"?"Duo":"Daily",
                 $"Calendar · {s.Item.Activity.Plugin}",$"Planned {s.Starts.ToLocalTime():ddd HH:mm}","Your scheduled activity",
                 s.Item.Activity.Minutes,65,40,DeadlineUtc:s.Ends.ToUnixTimeSeconds());
@@ -116,6 +116,7 @@ public sealed partial class Plugin
         if (!book.Alerts || monitor.Mode!=MonitorMode.Monitoring) return;
         foreach(var row in window.Slots)
         {
+            if (row.Preview) continue;
             var due=row.Requested.AddMinutes(-book.Lead);
             if(now<due || now>row.Requested.AddMinutes(1) || !announced.Add((row.Item.Id,due.ToUnixTimeSeconds())))continue;
             announce($"Calendar · {row.Item.Activity.Plugin} at {row.Requested.ToLocalTime():HH:mm}"+(row.Moved?" · conflict, review the revised time":""));
@@ -142,7 +143,7 @@ internal sealed partial class SchedulerWindow
     }
     internal void Recalculate(DateTimeOffset now)
     {
-        Slots=Book?.Project(now,monitor.Plan.Schedule,timing,beganAt)??[];
+        Slots=Book?.Project(now,monitor.Plan.Schedule,timing,beganAt,previewWeek:true)??[];
         CalendarChanged=false;
     }
     private void Edited()
@@ -157,6 +158,7 @@ internal sealed partial class SchedulerWindow
         if(Book is not {} book){ImGui.TextWrapped("Log in to see your calendar.");return;}
         if(CalendarChanged)Recalculate(monitor.Now);
         ImGui.TextWrapped("Local time · drag an activity to a day or another start time. Calendar entries are reminders only. Fishing buffers stay protected. Duties continue until you finish.");
+        ImGui.TextWrapped("Future repeats are estimates until the previous reminder is completed. They reserve time in the preview and do not send alerts.");
         ImGui.SetNextItemWidth(220*UiScale);
         ImGui.Combo("Activity",ref plugin,Agenda.Plugins,Agenda.Plugins.Length);
         string id=Agenda.Plugins[plugin];
@@ -209,6 +211,15 @@ internal sealed partial class SchedulerWindow
                 {
                     if(slot.Gap>0)ImGui.TextDisabled($"{slot.Gap} min free before this slot");
                     string title=$"{a.Due.ToLocalTime():HH:mm} · {a.Activity.Plugin}"+(a.Activity.RowId==0?"":$" #{a.Activity.RowId}");
+                    if (slot.Preview)
+                    {
+                        ImGui.TextDisabled($"Repeat estimate · {title} · {a.Activity.Minutes} min");
+                        ImGui.TextWrapped($"Projected {slot.Starts.ToLocalTime():ddd HH:mm} – {slot.Ends.ToLocalTime():ddd HH:mm}");
+                        if (slot.CrossesDay) ImGui.TextWrapped("This repeat may not fit on its requested day.");
+                        if (slot.Reserved || slot.Moved) ImGui.TextWrapped(slot.Reserved
+                            ? "Projected conflict with a protected fishing window." : "Projected delay from another activity.");
+                        continue;
+                    }
                     ImGui.Button(title);
                     if(ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left) && !active)dragging=a.Id;
                     if(drop && grabbed!=null && !active && grabbed.Id!=a.Id && ImGui.IsItemHovered())
@@ -218,9 +229,15 @@ internal sealed partial class SchedulerWindow
                         Edited();dragging=default;return;
                     }
                     ImGui.TextWrapped($"{a.Activity.Minutes} min · priority {a.Priority} · {(a.Interval==7?"weekly":a.Interval==1?"daily":"once")} · estimated end {slot.Ends.ToLocalTime():ddd HH:mm}");
+                    if (slot.CrossesDay) ImGui.TextWrapped("This activity no longer fits on its requested day.");
                     if(slot.Moved || slot.Reserved)
                         ImGui.TextWrapped($"Conflict · {(slot.Reserved?"fishing buffer":"delay or overlap")} · revised start {slot.Starts.ToLocalTime():ddd HH:mm}");
-                    if(active)ImGui.TextWrapped($"Timing · {(monitor.Now-beganAt).TotalMinutes:0} min");
+                    if(active)
+                    {
+                        var elapsed=(monitor.Now-beganAt).TotalMinutes;
+                        ImGui.TextWrapped($"Timing · {elapsed:0} min");
+                        if (elapsed>=a.Activity.Minutes) ImGui.TextWrapped("Over the time estimate. Later activities will keep moving until you finish.");
+                    }
                     else if(timing==Guid.Empty && ImGui.SmallButton("Start timer")){timing=a.Id;beganAt=monitor.Now;CalendarChanged=true;}
                     if(ImGui.SmallButton("Complete"))
                     {

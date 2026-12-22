@@ -1,8 +1,7 @@
-param([switch] $CompareBaseline)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location (Join-Path $PSScriptRoot '..')
-if (!$CompareBaseline -and (dotnet --version) -ne '10.0.403') { throw 'Install the SDK pinned in global.json.' }
+if ((dotnet --version) -ne '11.0.101') { throw 'Install the SDK pinned in global.json.' }
 foreach ($dir in 'dalamud','packages','package') {
   New-Item -ItemType Directory -Path ".scratch/$dir" -Force | Out-Null
 }
@@ -40,10 +39,5 @@ foreach ($name in 'SentinelScheduler','SentinelScheduler.Core') {
   if (!$info.ProductVersion.EndsWith("+$rev")) { throw "Incorrect source revision for $name" }
 }
 dotnet run --project tests/StartupChecks -c Release -- .scratch/package $refs
+[IO.File]::WriteAllText("$pwd/.scratch/package/SOURCE_COMMIT.txt", $rev)
 python scripts/package.py
-if ($CompareBaseline) {
-  $file = '.scratch/original.zip'
-  Invoke-WebRequest 'https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.1/SentinelScheduler.zip' -OutFile $file
-  if ((Get-FileHash $file).Hash -ne '3429f60099be767d3b51787a856d337cf1daf21c25f847f42ffe55ac8da49c2a') { throw 'Original release mismatch' }
-  dotnet run --project tests/CompareBaseline -c Release -- $file .scratch/SentinelScheduler.zip
-}

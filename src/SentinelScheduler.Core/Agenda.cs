@@ -7,6 +7,8 @@ public sealed record Approved(string Plugin, int Minutes, uint RowId = 0);
 public sealed record Appointment(Guid Id, Approved Activity, DateTimeOffset Due, int Interval = 0, int Priority = 3);
 public sealed record Slot(Appointment Item, DateTimeOffset Requested, DateTimeOffset Starts, DateTimeOffset Ends, bool Reserved, int Gap)
 {
+    public bool Preview { get; init; }
+    public bool CrossesDay => Ends.LocalDateTime.Date > Requested.LocalDateTime.Date;
     public bool Moved => Starts - Requested >= TimeSpan.FromMinutes(1);
 }
 public sealed record Sample(string Plugin, uint Row, int Minutes, DateTimeOffset Ended);
@@ -85,32 +87,62 @@ public sealed class Agenda
             Completed.Add(new(a.Activity.Plugin,a.Activity.RowId,(int)Math.Ceiling((now-t).TotalMinutes),now));
             if (Completed.Count>512) Completed.RemoveAt(0);
         }
-        if (a.Interval>0)
+        if (a.Interval>0) Items.Add(Next(a,now));
+    }
+
+    private static Appointment Next(Appointment item, DateTimeOffset now)
+    {
+        var next = Shift(item.Due, item.Interval);
+        if (next < now)
         {
-            var next = Shift(a.Due, a.Interval);
-            if (next < now) next = Shift(next, Math.Max(0,(now.LocalDateTime.Date-next.LocalDateTime.Date).Days / a.Interval * a.Interval));
-            if (next <= now) next=Shift(next,a.Interval);
-            Items.Add(a with { Due=next });
+            // Advance by whole cycles to keep the weekly weekday even for a long overdue slot.
+            var days = (now.LocalDateTime.Date - next.LocalDateTime.Date).Days;
+            next = Shift(next,Math.Max(0,days / item.Interval * item.Interval));
+        }
+        if (next <= now) next = Shift(next,item.Interval);
+        return item with { Due = next };
+    }
+
+    private IEnumerable<(Appointment Item, bool Preview)> Occurrences(DateTimeOffset now, bool previewWeek)
+    {
+        var end = now.LocalDateTime.Date.AddDays(7);
+        foreach (var entry in Items)
+        {
+            yield return (entry,false);
+            if (!previewWeek || entry.Interval is not (1 or 7)) continue;
+            var future = Next(entry,now);
+            while (future.Due.LocalDateTime.Date < end)
+            {
+                yield return (future,true);
+                future = Next(future,now);
+            }
         }
     }
 
-    public Slot[] Project(DateTimeOffset now, IEnumerable<ScheduleRow> windows, Guid active, DateTimeOffset started)
+    public Slot[] Project(DateTimeOffset now, IEnumerable<ScheduleRow> windows, Guid active, DateTimeOffset started, bool previewWeek=false)
     {
         var reservations=windows.Where(w=>w.IsPending && w.Window.Closes>now).OrderBy(w=>w.PrepareAt).ToArray();
         var cursor=now;
         var result=new List<Slot>();
-        foreach (var item in Items.OrderByDescending(i=>i.Id==active).ThenBy(i=>i.Due).ThenBy(i=>i.Priority))
+        foreach (var (item, preview) in Occurrences(now,previewWeek)
+            .OrderByDescending(i => !i.Preview && i.Item.Id==active)
+            .ThenBy(i => i.Item.Due).ThenBy(i => i.Item.Priority))
         {
-            var start = item.Id == active ? started : item.Due < cursor ? cursor : item.Due;
+            var running = !preview && item.Id == active;
+            var start = running ? started : item.Due < cursor ? cursor : item.Due;
+            var end = start.AddMinutes(item.Activity.Minutes);
+            if (running && end <= now) end=now.AddMinutes(1);
             bool reserved=false;
             foreach (var window in reservations)
             {
-                if (start >= window.Window.Closes || start.AddMinutes(item.Activity.Minutes)<=window.PrepareAt) continue;
+                if (start >= window.Window.Closes || end<=window.PrepareAt) continue;
                 reserved=true;
-                if (item.Id!=active) start=window.Window.Closes;
+                if (!running)
+                {
+                    start=window.Window.Closes;
+                    end=start.AddMinutes(item.Activity.Minutes);
+                }
             }
-            var end=start.AddMinutes(item.Activity.Minutes);
-            if (end<=now) end=now.AddMinutes(1);
             var free = cursor;
             int gap = 0;
             foreach(var block in reservations)
@@ -120,7 +152,7 @@ public sealed class Agenda
                 free = block.Window.Closes;
             }
             gap+=(int)Math.Max(0,(start-free).TotalMinutes);
-            result.Add(new(item,item.Due,start,end,reserved,gap));
+            result.Add(new(item,item.Due,start,end,reserved,gap) { Preview=preview });
             cursor=end;
         }
         return result.ToArray();

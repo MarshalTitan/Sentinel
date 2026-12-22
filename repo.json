@@ -3,7 +3,7 @@
     "Author": "MTitan",
     "Name": "Sentinel Scheduler",
     "InternalName": "SentinelScheduler",
-    "AssemblyVersion": "0.1.2.0",
+    "AssemblyVersion": "0.1.2.1",
     "Punchline": "Schedule activities, approved Hub plans and fishing windows.",
     "Description": "Track eight Big Fish and Coral Manta. Get preparation alerts and supervise Frontline and WahTools handoffs. Open with /sscheduler. Opt in to prioritized Sentinel queues, safe pauses, hunt train preparation and resumption under Priorities.",
     "ApplicableVersion": "any",
@@ -16,13 +16,13 @@
       "scheduling"
     ],
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/Sentinel/scheduler-releases/assets/icon.png",
-    "TestingAssemblyVersion": "0.1.2.0",
+    "TestingAssemblyVersion": "0.1.2.1",
     "TestingDalamudApiLevel": 15,
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.0/SentinelScheduler.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.0/SentinelScheduler.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.0/SentinelScheduler.zip",
-    "LastUpdate": 1797900798
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.1/SentinelScheduler.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.1/SentinelScheduler.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/Sentinel/releases/download/v0.1.2.1/SentinelScheduler.zip",
+    "LastUpdate": 1797901654
   }
 ]

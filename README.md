@@ -26,3 +26,7 @@ Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://githu
 ## Calendar in 0.1.2.0
 
 Open the weekly calendar from the dashboard. Drag an activity onto a day or a start time. Completed daily and weekly reminders advance to the next available date. The calendar uses local time, respects known fishing buffers and recalculates after delays. Use Start timer and Complete for historical estimates. Enable local reminders while monitoring if desired. Hub and Duo plans require your approval. Calendar entries never dispatch gameplay or abandon duties.
+
+## Calendar update 0.1.2.1
+
+Check both players’ readiness and plan approval before importing a private Duo reminder. Calendar history now shows the duration of timed activities.

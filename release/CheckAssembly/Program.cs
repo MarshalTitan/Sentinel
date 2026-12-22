@@ -20,6 +20,9 @@ foreach(var b in new[]{original, rebuild}) {
     }
 }
 Console.WriteLine("Byte offsets: " + string.Join(",",Enumerable.Range(0,Math.Min(original.Length,rebuild.Length)).Where(i=>original[i]!=rebuild[i]).Take(45)));
+foreach(var p in Enumerable.Range(0,Math.Min(original.Length,rebuild.Length)).Where(i=>original[i]!=rebuild[i] && i>512).Take(4)){
+    foreach(var b in new[]{original,rebuild}) Console.WriteLine("Metadata diff "+p+" "+new string(b.Skip(p-30).Take(60).Select(i=>i>=32&&i<127?(char)i:'.').ToArray()));
+}
 var recorded = Methods(original).ToArray();
 var observed = Methods(rebuild).ToArray();
 if (recorded.Length == 0 || !recorded.SequenceEqual(observed))

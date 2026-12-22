@@ -138,3 +138,12 @@ test('reviewed builds requiring revision evidence cannot use digest alone', () =
   assert.throws(() => checkBuild(name, version, fixture(), sha, () => null, rules), /full commit/);
   assert.equal(checkBuild(name, version, fixture(), sha, stamp, rules).evidence, 'source stamp');
 });
+
+test('Prism source keeps the reviewed original icon alongside the installer PNG', () => {
+  const tree = fixture('SentinelPrism');
+  tree.files.add('assets/icon.png');
+  const check = () => checkEditableSource('SentinelPrism', version, tree);
+  assert.throws(check, /editable shield/);
+  tree.texts.set('assets/icon.svg', '<svg/>');
+  assert.throws(check, /editable shield/);
+});

@@ -7,6 +7,7 @@ import { validateEntry, verifyEntryAssets } from './catalog.mjs';
 
 export const inventory = JSON.parse(readFileSync(new URL('./source-registry.json', import.meta.url)));
 const digest = b => createHash('sha256').update(b).digest('hex');
+const artwork = JSON.parse(readFileSync(new URL('./obsidian-icons.json', import.meta.url)));
 const validCommit = /^[0-9a-f]{40}$/;
 const validHash = /^[0-9a-f]{64}$/;
 const versionPattern = /^\d+\.\d+\.\d+\.\d+$/;
@@ -103,6 +104,12 @@ export function checkEditableSource(name, version, tree, rules = inventory) {
   const versions = [...definitions.matchAll(/<Version>\s*([^<]*?)\s*<\/Version>/g)];
   assert(versions.length > 0 && versions.every(m => m[1] === version), 'Tag and project version disagree');
   checkCorePins(tree, project, rules.core);
+  if (name === 'SentinelPrism') {
+    const original = tree.texts.get('assets/icon.svg');
+    assert(original && digest(original) === artwork[name].svgSha256,
+      'Prism needs its reviewed editable shield in the source tag');
+    assert(tree.files.has('assets/icon.png'), 'Prism needs its installer icon in the source tag');
+  }
   if (name === 'SentinelLeves') {
     const extension = [...tree.files].find(path => posix.basename(path) === 'SentinelLeves.World.csproj');
     assert(extension, 'Missing worldwide Leves project');

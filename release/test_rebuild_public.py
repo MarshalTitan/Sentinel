@@ -64,6 +64,15 @@ class ReplayTests(unittest.TestCase):
         self.assertCountEqual(rows[0], list(tool.REPOS))
         self.assertCountEqual(rows[1], ['SentinelLeves', 'SentinelScheduler', 'SentinelTrain'])
 
+    def test_prism_rebuild_uses_release_inputs(self):
+        self.assertEqual(tool.recipe('SentinelPrism'), [
+            'python .github/package.py prepare',
+            'dotnet restore tests/Tests.csproj --locked-mode',
+            'dotnet build tests/Tests.csproj -c Release --no-restore',
+            'dotnet run --project tests/Tests.csproj -c Release --no-build',
+            'python .github/package.py check',
+        ])
+
     def test_environment_is_private(self):
         with patch.dict(os.environ, {"GH_TOKEN": "fixture", "GIT_ASKPASS": "unused", "APPDATA": "original"}):
             env = tool.environment(self.root)

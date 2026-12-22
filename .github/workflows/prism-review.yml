@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SentinelHUD, SentinelCore, SentinelHub]
+        plugin: [SentinelPrism]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,10 +51,10 @@ jobs:
               if dll!=rebuild.read(name+'.dll'):
                   raise ValueError('Rebuilt plugin DLL differs')
               print('Byte-identical',name+'.dll',hashlib.sha256(dll).hexdigest())
-          if name=='SentinelWorkshop':
+          if name in ('SentinelWorkshop', 'SentinelPrism'):
               if asset!=local:
-                  raise ValueError('Workshop ZIP differs')
-              print('Byte-identical Workshop ZIP',pin['sha256'])
+                  raise ValueError(name + ' ZIP differs')
+              print('Byte-identical', name, 'ZIP', pin['sha256'])
       - name: Compare all three Core libraries with the published NuGet packages
         if: matrix.plugin == 'SentinelCore'
         shell: python
@@ -104,6 +104,8 @@ jobs:
           node generator/generate-catalog.mjs --verify-assets --output "$RUNNER_TEMP/check.json" | tee "$RUNNER_TEMP/generated.log"
           grep -F 'with 0 fallback warning(s)' "$RUNNER_TEMP/generated.log"
           diff -u repo.json "$RUNNER_TEMP/check.json"
+      - name: Extract each public installer and verify its manifest in a new directory
+        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets -ExpectedInternalName SentinelPrism -ExpectedVersion 0.1.0.0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

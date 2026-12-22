@@ -62,7 +62,7 @@ def checkout(name, target, env):
             raise ValueError("Unexpected HUD submodule")
         if (target / "external").is_symlink():
             raise ValueError("Unexpected HUD link")
-        checkout("SentinelCore", target / "external/SentinelCore", env)
+        git("submodule", "update", "--init", "--recursive", "--", "external/SentinelCore")
     if git("status", "--porcelain"):
         raise ValueError("Checkout contains changes")
 

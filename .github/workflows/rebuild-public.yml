@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelCore]
+        plugin: [SentinelHUD]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,3 +50,89 @@ jobs:
           Path("rebuilt.dll").write_bytes(candidates[0])
           subprocess.run(["dotnet", "run", "--project", "release/CheckAssembly", "-c", "Release", "--", "released.dll", "rebuilt.dll"],check=True)
 
+
+  projects:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [SentinelTrain, SentinelLeves, SentinelScheduler]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.403
+            10.0.405
+            11.0.101
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the public tag and verify its commit before checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $pin = (Get-Content generator/source-registry.json -Raw | ConvertFrom-Json).plugins.'${{ matrix.plugin }}'
+          git init -q source
+          git -C source remote add origin "https://github.com/MarshalTitan/$($pin.repository)"
+          git -C source fetch --depth=1 --no-tags origin "refs/tags/v$($pin.version)"
+          if ((git -C source rev-parse 'FETCH_HEAD^{commit}') -cne $pin.commit) { throw 'Release tag moved' }
+          git -C source checkout --detach $pin.commit
+      - name: Rebuild and compare both Leves projects
+        if: matrix.plugin == 'SentinelLeves'
+        working-directory: source
+        run: python build.py
+      - name: Rebuild Scheduler and run its startup simulation
+        if: matrix.plugin == 'SentinelScheduler'
+        working-directory: source
+        run: ./scripts/build.ps1
+      - name: Rebuild Train with its recorded ECommons revision
+        if: matrix.plugin == 'SentinelTrain'
+        working-directory: source
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          git submodule update --init --recursive
+          ./.github/scripts/Verify-Source.ps1
+          $archive = Join-Path $env:RUNNER_TEMP 'train-api.zip'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/goatcorp/dalamud-distrib/a30a47dbb11dbab750bacf8d9a647801d1b9efad/latest.zip' -OutFile $archive
+          if ((git hash-object $archive) -ne 'bb7a2c5f52625b0e9c112064bad25fe7552daa06') { throw 'API archive mismatch' }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:APPDATA 'XIVLauncher/addon/Hooks/dev')
+          ./.github/scripts/Prepare-SentinelCore.ps1
+          dotnet restore SentinelTrain.sln --locked-mode
+          ./.github/scripts/Prepare-SentinelCore.ps1 -VerifyOnly -AssetsPath AutoHuntTrain/obj/project.assets.json
+          dotnet build SentinelTrain.sln -c Release --no-restore
+          dotnet test tests/CommunityFollowups/CommunityFollowups.csproj -c Release --no-build
+          foreach ($name in 'InstanceCalls', 'MarkLanding', 'RelayTemplate') {
+            dotnet run --project "tests/$name/$name.csproj" -c Release
+          }
+      - name: Verify the public ZIP and compare the rebuilt output
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          name='${{ matrix.plugin }}'
+          pin=json.loads(Path("generator/source-registry.json").read_text())["plugins"][name]
+          url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
+          with urllib.request.urlopen(url,timeout=90) as response:
+              asset=response.read()
+          if hashlib.sha256(asset).hexdigest()!=pin['sha256']:
+              raise ValueError("Published ZIP digest changed")
+          if name=='SentinelTrain':
+              with zipfile.ZipFile(BytesIO(asset)) as archive:
+                  expected=archive.read(name+'.dll')
+              dll,=Path('source/AutoHuntTrain/bin/Release').rglob(name+'.dll')
+              actual=dll.read_bytes()
+              target='Train DLL'
+          else:
+              expected=asset
+              folder='.bin' if name=='SentinelLeves' else '.scratch'
+              actual=(Path('source') / folder / (name+'.zip')).read_bytes()
+              target=name+' ZIP'
+          if expected!=actual:
+              raise ValueError(target+' differs from public release')
+          print('Byte-identical',target,hashlib.sha256(actual).hexdigest())

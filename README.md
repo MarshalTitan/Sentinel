@@ -2,7 +2,7 @@
 
 This repository is the permanent public catalog for independently versioned Sentinel plugins.
 
-[Public source and build policy](docs/PUBLIC_SOURCE.md) · [Release versions](RELEASE_PROCESS.md) · [Installer artwork](docs/OBSIDIAN_ICONS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
+[Source audit and current packages](docs/SOURCE_AUDIT.md) · [Rebuild from a public tag](docs/REBUILD_PUBLIC.md) · [Public source and build policy](docs/PUBLIC_SOURCE.md) · [Release versions](RELEASE_PROCESS.md) · [Installer artwork](docs/OBSIDIAN_ICONS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
 
 Add this URL under **Dalamud Settings → Experimental → Custom Plugin Repositories**:
 
@@ -20,7 +20,7 @@ Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for a
 
 ## Choose a companion
 
-The catalog has 21 installable plugins. The twelve companions below run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
+The catalog has 22 installable plugins. The thirteen companions below run independently. Install only the ones you want. Each starts in Modern 3 Obsidian and offers Modern 2 under **Appearance**.
 
 | Plugin | Open | First step |
 | --- | --- | --- |
@@ -28,6 +28,7 @@ The catalog has 21 installable plugins. The twelve companions below run independ
 | [Sentinel Workshop](https://github.com/MarshalTitan/SentinelWorkshop) | `/sworkshop` | Preview an order and check material reserves before starting. |
 | [Sentinel Exchange](https://github.com/MarshalTitan/SentinelExchange) | `/sexchange` | Check balances and rewards, then review a purchase at an open shop. |
 | [Sentinel Glamour](https://github.com/MarshalTitan/SentinelGlamour) | `/sglamour` | Review outfit progress and pin missing pieces. |
+| [Sentinel Azure](https://github.com/MarshalTitan/SentinelAzure) | `/sazure` | Check missing Blue Mage spells and stages. Use `/sazure review` to inspect recorded attempts. |
 | [Sentinel Atlas](https://github.com/MarshalTitan/SentinelAtlas) | `/satlas` | Explore a zone and pin a verified objective. |
 | [Sentinel Spoils](https://github.com/MarshalTitan/SentinelSpoils) | `/sspoils` | Start a session. Record the map owner, confirm loot and check the split before copying a recap. |
 | [Sentinel Farms](https://github.com/MarshalTitan/SentinelFarms) | `/sfarms` | Select the duty and arm the tracker. Review the run log and confirm loot. |
@@ -44,9 +45,9 @@ In `/shub`, choose **Dashboard → Customize** to add the new cards and Quick La
 Each installable plugin repository owns its authoritative `repo.json`, release ZIP, icon, version,
 Dalamud API level, description, tags, and other plugin-specific metadata. The [registry](generator/plugins.json) identifies the authoritative repository and branch for each plugin. See [retired projects and installation safeguards](docs/RETIREMENTS.md).
 
-Sentinel Scheduler publishes its binary, icon and authoritative manifest on the
+Sentinel Scheduler builds and publishes its source, binary, icon and authoritative manifest on the
 [`scheduler-releases` branch](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases).
-The source remains private. Install **Sentinel Scheduler** in Dalamud and use `/sscheduler`
+The release tag identifies the editable project. Install **Sentinel Scheduler** in Dalamud and use `/sscheduler`
 to track fishing windows and supervise Frontline and WahTools requests. Each request requires confirmation.
 
 This central repository owns:
@@ -173,4 +174,4 @@ configuration continuity is tied to its unchanged `InternalName`.
 
 ## Supported projects and retirements
 
-The supported installable plugins are SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelTrain, SentinelLeves, SentinelScheduler, SentinelRewind, SentinelDuo, SentinelGoals and SentinelInventory. SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.
+See the [22 public projects, source tags and tested installers](docs/SOURCE_AUDIT.md). SentinelCore remains a development library. See [project retirements](docs/RETIREMENTS.md) for withdrawn projects, direct-feed status, historical artifacts and repository archiving.

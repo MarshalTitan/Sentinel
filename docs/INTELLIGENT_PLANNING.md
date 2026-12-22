@@ -1,7 +1,9 @@
 # Sentinel planning and control release
 
+> **Follow-up releases** · The [public source audit](SOURCE_AUDIT.md) covers Leves 0.2.1.0, Scheduler 0.1.2.2, Train 0.1.0.25 and Workshop 0.2.0.1. Their current editable projects are public. The following table records the earlier rollout.
+
 **21 December 2026 · Dalamud API 15**  
-The [live catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) serves 21 updated plugins and the unchanged Leves package. Earlier checks of intermediate catalogs sometimes timed out as newer child manifests arrived. The current catalog and child manifests should be checked together. SentinelCore ships inside the plugin ZIPs. Keep the existing feed, open the Dalamud Plugin Installer and check for updates. Update both Duo clients before using the new planner permissions.
+The [live catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) initially served 21 updated plugins and the unchanged Leves package. Earlier checks of intermediate catalogs sometimes timed out as newer child manifests arrived. The current catalog and child manifests should be checked together. SentinelCore ships inside the plugin ZIPs. Keep the existing feed, open the Dalamud Plugin Installer and check for updates. Update both Duo clients before using the new planner permissions.
 
 This is a partial delivery of the full expansion. The table records what shipped. The checks below ran on build machines, with simulations for game-dependent behavior. **No live FFXIV session was used for verification.**
 
@@ -48,8 +50,8 @@ All 22 identities have reviewed settings routes, dashboard entries, Quick Launch
 
 ## What the checks establish
 
-- The [central validation workflow](https://github.com/MarshalTitan/Sentinel/actions/workflows/validate.yml) runs 43 tests of identity, publication and catalog rules. It regenerates the list from independent child manifests, checks that the checked-in catalog matches, downloads the packages and compares internal names, versions, API levels, artwork and supported Hub identities. For this release, it checks ZIP sizes and SHA-256 values and verifies shared planning references in all 21 updated packages. Assembly checks alone cannot prove live IPC dispatch.
-- Public URLs were compared across all 22 entries. Install, update and testing links reference the corresponding release ZIP. The distribution checks also run independently on Windows and Linux. The public Scheduler package comes from the existing release branch. Private project sources were not published. Relay follows its stable 0.5 line and Train uses its existing releases repository.
+- The [central validation workflow](https://github.com/MarshalTitan/Sentinel/actions/workflows/validate.yml) ran 43 tests at the time of this rollout of identity, publication and catalog rules. It regenerates the list from independent child manifests, checks that the checked-in catalog matches, downloads the packages and compares internal names, versions, API levels, artwork and supported Hub identities. For this release, it checks ZIP sizes and SHA-256 values and verifies shared planning references in all 21 updated packages. Assembly checks alone cannot prove live IPC dispatch.
+- Public URLs were compared across all 22 entries. Install, update and testing links reference the corresponding release ZIP. The distribution checks also run independently on Windows and Linux. The public Scheduler package comes from the existing release branch. The current public branch also contains the Scheduler project. Relay follows its stable 0.5 line and Train uses its existing releases repository.
 - [Hub's Windows tests](https://github.com/MarshalTitan/SentinelHub/actions/runs/50943325054) exercised Classic, Modern 2, Obsidian, Crystal, Imperial, nine colour presets and a custom palette in the planning view matrix. Cases include a simulated signed-in character, three scales, profile and character layout isolation, guarded workflow dispatch, changed recommendations, time limits, schedule consent, rollover and unavailable providers. Each plugin has its own test scope. Coverage varies across themes and optional integrations.
 - The simulations used test data, native ImGui or isolated service doubles. They do not demonstrate frame rates on several real game clients, correct live pathfinding or real network delivery. No live Discord message, purchase, partner invitation or gameplay action was used for testing.
 
@@ -76,7 +78,7 @@ All 22 identities have reviewed settings routes, dashboard entries, Quick Launch
 
 ### Leves
 
-The latest available 0.2.0.0 package contains the worldwide extension. Its matching editable project was unavailable. Rebuilding the older project would remove current behavior. The live package was preserved. Continuing native work requires the matching private 0.2.0.0 source for both the host and worldwide extension. No native route was added, promoted to verified or rewritten.
+The earlier rollout kept 0.2.0.0 in place while its editable project was missing. Both assemblies have since been reconstructed, compared with the original and released with [native analysis and optional partial-route assistance](https://github.com/MarshalTitan/SentinelLeves/tree/v0.2.1.0). No route has been promoted to verified without a live completion.
 
 Hub reads the [published route matrix](https://github.com/MarshalTitan/SentinelLeves/blob/main/coverage.csv) and the game sheets. The matrix has 1,757 rows, of which 1,461 are implemented but awaiting in-game tests and 296 are partial. All 180 large-scale rows are partial. No route has been newly verified in game. A reward signal plus a matching single journal exit and exact task title can record a route. A missing acceptance timestamp leaves duration unknown. A receipt does not establish unattended completion. Delivery reservations are advisory and need adjustment after turn-in. The Hub allowance reserve is a planning aid. Use Leves itself to enforce spending limits.
 

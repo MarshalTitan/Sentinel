@@ -2,7 +2,16 @@
 
 Every release must meet the [public source and build policy](docs/PUBLIC_SOURCE.md). The catalog checks new releases against their public source tags before promotion.
 
-See the [planning and control rollout](docs/INTELLIGENT_PLANNING.md) for the 21 updated plugins, retained Leves package, shared Core 0.9.0.0, supported controls and limits of the evidence. The catalog validator checks the SHA-256 and byte size of these exact releases against [the recorded ZIPs](generator/planning-release.json).
+Use the [current build and distribution audit](docs/SOURCE_AUDIT.md) for public branches, tagged projects, verified installers and superseding versions. The [planning and control rollout](docs/INTELLIGENT_PLANNING.md) records earlier features, Hub controls, migration tests and remaining limitations. The original [package inventory](generator/planning-release.json) preserves the hashes and sizes checked at that rollout.
+
+## Rebuild and release requirements
+
+Every release must preserve its source in a public GitHub project. A private archive, local working copy or compiled installer cannot be the only copy. Keep prior tags and downloads immutable. Protect private historical identities and restricted assets when preparing new public histories.
+
+- [ ] Confirm the public project includes its full implementation, solution or build entry point, dependency pins and notices, tests and build instructions.
+- [ ] Build the exact tagged sources on clean runners. Run the project tests, validate all installer dependencies and confirm both the source revision and the public ZIP digest. Require two equivalent builds and record which files matched byte for byte.
+- [ ] Use the [public source workflow](.github/workflows/public-source.yml) to check that every tag and installer can be fetched anonymously. Review any failures before promotion.
+- [ ] When updating the reviewed baseline, update [rebuild inputs](release/pinned-inputs.json) and [source registry](generator/source-registry.json) together. Extend the [manual rebuild](.github/workflows/rebuild-public.yml) and its tests for new build procedures. Check all affected entries from the public feed.
 
 ## Permanent Hub compatibility checklist
 

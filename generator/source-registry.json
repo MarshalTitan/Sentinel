@@ -32,9 +32,9 @@
     "SentinelHUD": {
       "repository": "SentinelHUD",
       "branch": "main",
-      "version": "0.8.11.0",
-      "commit": "69a2e2a7a8e18d094a296d6f9f6b438863124837",
-      "sha256": "d23225c0f143b6ac62a25fcbbfb681a93d6ca35178c68f572fde553abdbce787"
+      "version": "0.8.12.0",
+      "commit": "be0612034b87d6da97ca875f5af134a011f23b02",
+      "sha256": "a10944b435ef43ced7448db47d6c077f9e36445b97483e1ab488f297f480a633"
     },
     "SentinelHub": {
       "repository": "SentinelHub",
@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.1.2.0",
-      "commit": "ec3c692633a3a5ff5a016a8cbb5ad53d90e7ec41",
-      "sha256": "6cc66273e7944c0bc91d8b6d65fad0af2d95dd8939d2ebf0dc50c77bbd9fe3a7"
+      "version": "0.1.3.0",
+      "commit": "2dd371641333eb1aed10cd3b72cdc484aad81d7d",
+      "sha256": "e67b7dcacd7b9aa1056b240500de7867aeafb9596b014ba419f2c7d07d90be28"
     }
   },
   "core": {

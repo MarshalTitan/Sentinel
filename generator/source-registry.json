@@ -18,9 +18,9 @@
     "SentinelProfiles": {
       "repository": "SentinelProfiles",
       "branch": "main",
-      "version": "0.2.3.1",
-      "commit": "4c1d5e31c8bacb464760ff3a358c7d46b2b9ad1d",
-      "sha256": "ae9b31846a8a39cee2d856757793e93de3d3af1035551ae69386515c63122d52"
+      "version": "0.2.4.0",
+      "commit": "2af10166cea05162e49a012665c90682534b749a",
+      "sha256": "d4674a94b348c4f2fe28ceee25218504761b7768f99ba088d0d438ebf24455d9"
     },
     "SentinelRelay": {
       "repository": "SentinelRelay",
@@ -32,16 +32,16 @@
     "SentinelHUD": {
       "repository": "SentinelHUD",
       "branch": "main",
-      "version": "0.8.13.0",
-      "commit": "0fc436b7e0c1f667df5e61a8cca8505236c83eb1",
-      "sha256": "c081ecc0c8306e352ccaa707fd7248bf28678427a220ecffd799e58d86f3d7cf"
+      "version": "0.8.14.1",
+      "commit": "c1aee3b85c460836e29ceb69a6da319d2016b8eb",
+      "sha256": "f52b4deb3a1376d2a44df985c99c2824e32e71dafda176255ebdf13009d30957"
     },
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.19.2.0",
-      "commit": "3ee06db12a8927df630bc65b8c3963ff1bc9fcb0",
-      "sha256": "550d05d6497ea56b22e43a1253fa5428e8ec22d1496c80508876f114b11b6234"
+      "version": "0.19.3.1",
+      "commit": "d296cdfe8f58c5e2088c7e772a69b7b427077a94",
+      "sha256": "95cb677327eaa4a306fd2dbbbf39e35391ca3a9928e2317a2d52f9270730bedb"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
@@ -81,9 +81,9 @@
     "SentinelGoals": {
       "repository": "SentinelGoals",
       "branch": "main",
-      "version": "0.2.2.3",
-      "commit": "2c7e05967feb50a69f0fe479c30d3ffb867fc3ce",
-      "sha256": "48813a84dc4d72b4f12312a166c613b52b26c7f8c1728ebfecb497711c86cbf1"
+      "version": "0.2.3.0",
+      "commit": "4e28ea30e216fc583c53bffcbf4f36aa8f91ffff",
+      "sha256": "98968525d4b7f8fe230b0e3586279c4f0a923739575397c759120bab243730c3"
     },
     "SentinelInventory": {
       "repository": "SentinelInventory",
@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.1.5.0",
-      "commit": "f9f3aefee65db8aafc8e6e65033842a4e476ba2c",
-      "sha256": "ee1ae92f97632bf17a50c930a7d87f763a5002ffb60965db1f76ea1941506f3a"
+      "version": "0.2.0.0",
+      "commit": "645bc4bb36766f66d0609886e9bb63e06069a967",
+      "sha256": "e216a486412439b2b1af7b50cc0a2bd17441e1f6c7ce205589834ee32447ed72"
     }
   },
   "core": {

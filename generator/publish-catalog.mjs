@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { verifyPublishedCatalog } from "./verify-publication.mjs";
 import { childReader } from "./public-manifest.mjs";
 import { checkCandidate } from "./published-source.mjs";
 import { appendFile, readFile } from "node:fs/promises";
@@ -7,7 +8,6 @@ import { isDeepStrictEqual } from "node:util";
 import {
   decodeContentsResponse,
   generateCatalog,
-  validateCatalog,
 } from "./catalog.mjs";
 
 const token = process.env.GITHUB_TOKEN;
@@ -108,29 +108,8 @@ async function fetchCentralContents() {
 
 async function verifyPublicCatalog(expected, cacheKey = Date.now().toString()) {
   const url = new URL(`https://raw.githubusercontent.com/${owner}/${repository}/main/repo.json`);
-  url.searchParams.set("catalog", cacheKey);
-  let lastError;
-  for (let attempt = 1; attempt <= 12; attempt += 1) {
-    try {
-      const response = await fetch(url, {
-        headers: { "User-Agent": "SentinelCatalogGenerator/1.0" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (!response.ok)
-        throw new Error(`HTTP ${response.status}`);
-      const actual = await response.json();
-      validateCatalog(actual);
-      if (!isDeepStrictEqual(actual, expected))
-        throw new Error("public content has not reached the expected commit yet");
-      console.log(`Verified the permanent public catalog with ${actual.length} entries.`);
-      return;
-    } catch (error) {
-      lastError = error;
-      if (attempt < 12)
-        await new Promise((resolve) => setTimeout(resolve, 5_000));
-    }
-  }
-  throw new Error(`Public catalog verification failed: ${lastError.message}`);
+  await verifyPublishedCatalog(url, cacheKey, expected);
+  console.log(`Verified the permanent public catalog with ${expected.length} entries.`);
 }
 
 function publicHeaders() {

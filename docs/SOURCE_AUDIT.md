@@ -1,5 +1,21 @@
 # Public source and distribution audit
 
+## 23 December 2026 · Liquid Crystal controls and movable achievement tracker
+
+Update Sentinel Prism, Hub, Profiles, HUD and Goals in `/xlplugins`. Open `/shub prism` for native styling and `/shub coverage` to inspect scan results. Manage profiles and backups in `/shub looks` and the small achievement tracker in `/shub tracker`. To move just the small achievement display, enable **Share pins with Sentinel HUD** in Goals → Tracking. In **HUD → General → Sentinel Goals**, turn on **Show achievement tracker**, select **Edit position**, drag the tracker, then lock it. Use `/shud unlock` and `/shud lock` for the full layout. The larger **Pinned goals** window has its own visibility switch. Custom labels require separate permission.
+
+The [installer audit](https://github.com/MarshalTitan/Sentinel/actions/runs/51463448489/job/159034350077) verified the public source tags and installer hashes, checked the five updated plugins for the expected IPC addresses, compared the bundled UI assembly in all 23 packages with the published Core 0.9.2.0 UI package, and checked each extracted manifest against the public feed. [Isolated Windows rebuilds](https://github.com/MarshalTitan/Sentinel/actions/runs/51463448489) reproduced all five plugin DLLs byte for byte and matched the full Prism ZIP. The five updated plugins use the same Core pin. These checks do not verify in-game rendering, controller input or performance on a live client.
+
+If the public feed is slow to refresh, the catalog publisher retries anonymous reads for up to six minutes. It reports success only when the complete published catalog matches the expected entries.
+
+| Plugin | Source tag | Workflow | Package |
+| --- | --- | --- | --- |
+| SentinelProfiles | [0.2.4.0](https://github.com/MarshalTitan/SentinelProfiles/tree/v0.2.4.0) | [Build](https://github.com/MarshalTitan/SentinelProfiles/actions/runs/51460038362) | [Installer](https://github.com/MarshalTitan/SentinelProfiles/releases/download/v0.2.4.0/SentinelProfiles.zip) |
+| SentinelHUD | [0.8.14.1](https://github.com/MarshalTitan/SentinelHUD/tree/v0.8.14.1) | [Build](https://github.com/MarshalTitan/SentinelHUD/actions/runs/51461877073) | [Installer](https://github.com/MarshalTitan/SentinelHUD/releases/download/v0.8.14.1/SentinelHUD.zip) |
+| SentinelHub | [0.19.3.1](https://github.com/MarshalTitan/SentinelHub/tree/v0.19.3.1) | [Build](https://github.com/MarshalTitan/SentinelHub/actions/runs/51461896070) | [Installer](https://github.com/MarshalTitan/SentinelHub/releases/download/v0.19.3.1/SentinelHub.zip) |
+| SentinelGoals | [0.2.3.0](https://github.com/MarshalTitan/SentinelGoals/tree/v0.2.3.0) | [Build](https://github.com/MarshalTitan/SentinelGoals/actions/runs/51459788886) | [Installer](https://github.com/MarshalTitan/SentinelGoals/releases/download/v0.2.3.0/SentinelGoals.zip) |
+| SentinelPrism | [0.2.0.0](https://github.com/MarshalTitan/SentinelPrism/tree/v0.2.0.0) | [Build](https://github.com/MarshalTitan/SentinelPrism/actions/runs/51463057609) | [Installer](https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.0.0/SentinelPrism.zip) |
+
 ## 23 December 2026 · Prism / Liquid Crystal
 
 Update your installed Sentinel plugins in `/xlplugins`, then open `/shub liquid` to preview **Prism / Liquid Crystal**. Choose **Apply to All Plugins** → **Confirm** to replace individual overrides across all 23 plugins. Choose **Apply** to keep them. This preset works without Prism. If you enabled colour matching in `/sprism`, changing its window theme also updates the native palette.

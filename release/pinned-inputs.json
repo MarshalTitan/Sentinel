@@ -6,119 +6,119 @@
   },
   "repositories": {
     "SRankSentinel": {
-      "tag": "v0.8.3.0",
-      "commit": "b4f4f7807652913ff2063ab37969d534f1fad7aa",
+      "tag": "v0.8.3.1",
+      "commit": "ed3a972277f65bf3aadf027443570474007c8436",
       "workflow": "build.yml",
-      "job": 157252939846
+      "job": 158695428222
     },
     "ClassySentinel": {
-      "tag": "v0.8.8.0",
-      "commit": "e9c44ebcc98807e6ada4ca77c5ae41f6f2463486",
+      "tag": "v0.8.8.1",
+      "commit": "84d485ddd64a0e3f6377984be7174ab538107928",
       "workflow": "build.yml",
-      "job": 157250463104
+      "job": 158694445481
     },
     "SentinelProfiles": {
-      "tag": "v0.2.3.0",
-      "commit": "1dd625ab6c289c04418b5031f5cd428ba1f27738",
+      "tag": "v0.2.3.1",
+      "commit": "4c1d5e31c8bacb464760ff3a358c7d46b2b9ad1d",
       "workflow": "build.yml",
-      "job": 157253464226
+      "job": 158694417371
     },
     "SentinelRelay": {
-      "tag": "v0.5.0.21",
-      "commit": "a1cdaa39ecd93b8a69e45f194683f825f6214256",
+      "tag": "v0.5.0.22",
+      "commit": "2b5768749e5739f1d7b818d95ccd28f33a3e0fba",
       "workflow": "build.yml",
-      "job": 157254228128
+      "job": 158694560457
     },
     "SentinelHUD": {
-      "tag": "v0.8.12.0",
-      "commit": "be0612034b87d6da97ca875f5af134a011f23b02",
+      "tag": "v0.8.13.0",
+      "commit": "0fc436b7e0c1f667df5e61a8cca8505236c83eb1",
       "workflow": "build.yml",
-      "job": 158178641371,
-      "coreCommit": "3e722cb14cd21d6bb6d54fc1a49f1d8255c5f775"
+      "job": 158693204699,
+      "coreCommit": "4af93f90859349a56dd2fbac2b6893be4e61e28f"
     },
     "SentinelHub": {
-      "tag": "v0.19.1.0",
-      "commit": "4b2788fa594dd5942dd63d373fdc35c3128baa25",
+      "tag": "v0.19.2.0",
+      "commit": "3ee06db12a8927df630bc65b8c3963ff1bc9fcb0",
       "workflow": "build.yml",
-      "job": 157956264026
+      "job": 158693121266
     },
     "SentinelRewind": {
-      "tag": "v0.4.0.3",
-      "commit": "5181fd9e67cd57c411f5d412bc5ac60542843a6e",
+      "tag": "v0.4.0.4",
+      "commit": "d0fef558c0610eb20563c369aef365800796ddf1",
       "workflow": "release.yml",
-      "job": 157263759815
+      "job": 158694646596
     },
     "SentinelDuo": {
-      "tag": "v0.4.0.1",
-      "commit": "1d11c9ba894f9ddee3bd6b735006eb92ba3384dc",
+      "tag": "v0.4.0.2",
+      "commit": "97edf27998043211b5584fa60f39d14735b5c6ef",
       "workflow": "release.yml",
-      "job": 157255920379
+      "job": 158694637623
     },
     "SentinelGoals": {
-      "tag": "v0.2.2.2",
-      "commit": "c96b9cdf0dbf3c321bda61b179023fc75852e148",
+      "tag": "v0.2.2.3",
+      "commit": "2c7e05967feb50a69f0fe479c30d3ffb867fc3ce",
       "workflow": "release.yml",
-      "job": 157261932229
+      "job": 158694700029
     },
     "SentinelInventory": {
-      "tag": "v0.2.0.0",
-      "commit": "422cab0b8cce24431f5d0e813dfb0737af1fa67d",
+      "tag": "v0.2.0.1",
+      "commit": "a361c040755ff51f00b2cdccd2ec3fdde4b8e579",
       "workflow": "release.yml",
-      "job": 157250038692
+      "job": 158694824314
     },
     "SentinelSpoils": {
-      "tag": "v0.2.0.1",
-      "commit": "312f65a710189c7bea05651af9f5517aff8e3d60",
+      "tag": "v0.2.0.2",
+      "commit": "bb0f0c08f76d0c6cf43941a24705cf73c819a0a2",
       "workflow": "release.yml",
-      "job": 157256488423
+      "job": 158694811139
     },
     "SentinelFarms": {
-      "tag": "v0.2.0.1",
-      "commit": "8effbdcdf9054e910c1f186c6d295bddff71da65",
+      "tag": "v0.2.0.2",
+      "commit": "59535b20c98742bfc4bfa2c453544e088f3c2f8d",
       "workflow": "release.yml",
-      "job": 157256183179
+      "job": 158694845057
     },
     "SentinelReset": {
-      "tag": "v0.2.1.1",
-      "commit": "e75dabee33acf4f17007e350bc3e9cd7b8a955fa",
+      "tag": "v0.2.1.2",
+      "commit": "9fa6b6903c3a0546629fd969d85c72acea6de081",
       "workflow": "release.yml",
-      "job": 157254295674
+      "job": 158694954498
     },
     "SentinelRoster": {
-      "tag": "v0.2.0.1",
-      "commit": "1e1fbe97b79afc11e2301fe43d4ce7dc41c90997",
+      "tag": "v0.2.0.2",
+      "commit": "cc8f1d11edd6ded0be5c6601bedc45c0c34b25c5",
       "workflow": "release.yml",
-      "job": 157256761459
+      "job": 158694941814
     },
     "SentinelGlamour": {
-      "tag": "v0.2.0.0",
-      "commit": "ec115be1694b50ef99ceec55327b3ed58ba9357b",
+      "tag": "v0.2.0.1",
+      "commit": "ada6f2eda3ea2af471b20f9cb8f4de4403da5b4d",
       "workflow": "release.yml",
-      "job": 157253989274
+      "job": 158694970409
     },
     "SentinelAtlas": {
-      "tag": "v0.1.1.1",
-      "commit": "cecedf5e00fab18c64e6a4e88bcd7c1c501d731c",
+      "tag": "v0.1.1.2",
+      "commit": "3938b603e1bd312881ec954e9afb26de2bcc84d4",
       "workflow": "release.yml",
-      "job": 157257858350
+      "job": 158695100110
     },
     "SentinelExchange": {
-      "tag": "v0.2.0.0",
-      "commit": "9f60d979381bb955c2a988ecac2d9244c5e983ed",
+      "tag": "v0.2.0.1",
+      "commit": "9306096b379f5524561f7d0129073c6c1794ddb4",
       "workflow": "release.yml",
-      "job": 157251273537
+      "job": 158695075644
     },
     "SentinelWorkshop": {
-      "tag": "v0.2.0.1",
-      "commit": "a18683df68ee7cc0083f85189b239e93868cc3a7",
+      "tag": "v0.2.0.2",
+      "commit": "2e49fd4829c21cd900e361c8d23b18dbd6285e17",
       "workflow": "release.yml",
-      "job": 157292881041
+      "job": 158695030307
     },
     "SentinelAzure": {
-      "tag": "v0.2.0.0",
-      "commit": "bad5da05cc1f83e8bf7ecba184ee2040dd6d8916",
+      "tag": "v0.2.0.1",
+      "commit": "3c6b0c8b800f3d4cdedf5a0d2f6563182074e89e",
       "workflow": "release.yml",
-      "job": 157249787248
+      "job": 158695146929
     },
     "SentinelCore": {
       "tag": "v0.9.2.0",
@@ -127,10 +127,10 @@
       "job": 158691481049
     },
     "SentinelPrism": {
-      "tag": "v0.1.4.0",
-      "commit": "6afa4e7b2ceef226615fedbde4ce72b69c602c27",
+      "tag": "v0.1.5.0",
+      "commit": "f9f3aefee65db8aafc8e6e65033842a4e476ba2c",
       "workflow": "release.yml",
-      "job": 158207520227
+      "job": 158693188404
     }
   }
 }

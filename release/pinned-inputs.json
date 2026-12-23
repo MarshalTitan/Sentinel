@@ -121,10 +121,10 @@
       "job": 157249787248
     },
     "SentinelCore": {
-      "tag": "v0.9.1.0",
-      "commit": "ed35f6b8522a94e9914b9aafd520d7c568542fdb",
+      "tag": "v0.9.2.0",
+      "commit": "4af93f90859349a56dd2fbac2b6893be4e61e28f",
       "workflow": "build.yml",
-      "job": 157952343745
+      "job": 158691481049
     },
     "SentinelPrism": {
       "tag": "v0.1.4.0",

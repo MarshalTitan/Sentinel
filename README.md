@@ -20,6 +20,8 @@ Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for a
 
 Update your installed Sentinel plugins in `/xlplugins`, then open `/shub liquid` to preview **Prism / Liquid Crystal**. Choose **Apply to All Plugins** → **Confirm** to replace individual overrides across all 23 plugins. Choose **Apply** to keep them. This preset works without Prism. If you enabled colour matching in `/sprism`, changing its window theme also updates the native palette.
 
+Update Sentinel Prism, Hub, Profiles, HUD and Goals in `/xlplugins`. Open `/shub prism` for native styling and `/shub coverage` to inspect scan results. Manage profiles and backups in `/shub looks` and the small achievement tracker in `/shub tracker`. To move just the small achievement display, enable **Share pins with Sentinel HUD** in Goals → Tracking. In **HUD → General → Sentinel Goals**, turn on **Show achievement tracker**, select **Edit position**, drag the tracker, then lock it. Use `/shud unlock` and `/shud lock` for the full layout. The larger **Pinned goals** window has its own visibility switch. Custom labels require separate permission.
+
 ## Choose a companion
 
 The catalog has 23 installable plugins. The fourteen companions below run independently. Install only the ones you want. Sentinel window themes and Prism's optional native game styling are separate settings.

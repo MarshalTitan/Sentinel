@@ -4,163 +4,163 @@
     "SRankSentinel": {
       "repository": "SRankSentinel",
       "branch": "main",
-      "version": "0.8.3.0",
-      "commit": "b4f4f7807652913ff2063ab37969d534f1fad7aa",
-      "sha256": "565fe07e42b24cb73b6322f48e6bb42d450b569e19e45deac736e92d06256a4a"
+      "version": "0.8.3.1",
+      "commit": "ed3a972277f65bf3aadf027443570474007c8436",
+      "sha256": "c3488465f4b14c56d0e3b4077a2b216a724f223bf8aa60ed41c56854888aff2b"
     },
     "ClassySentinel": {
       "repository": "ClassySentinel",
       "branch": "main",
-      "version": "0.8.8.0",
-      "commit": "e9c44ebcc98807e6ada4ca77c5ae41f6f2463486",
-      "sha256": "594b5c0d727b22a5663013e8f45cc8b4465e4835ee49024f88681eec74510066"
+      "version": "0.8.8.1",
+      "commit": "84d485ddd64a0e3f6377984be7174ab538107928",
+      "sha256": "07230af9f192fc6c08cbe66283fc2713bbabb417458716bf61fdbbd44cc66253"
     },
     "SentinelProfiles": {
       "repository": "SentinelProfiles",
       "branch": "main",
-      "version": "0.2.3.0",
-      "commit": "1dd625ab6c289c04418b5031f5cd428ba1f27738",
-      "sha256": "0cdea5a6aed948be0a10cfeaf5bc75f4b7c59667e46dd9238aa9a8bbf0b5a261"
+      "version": "0.2.3.1",
+      "commit": "4c1d5e31c8bacb464760ff3a358c7d46b2b9ad1d",
+      "sha256": "ae9b31846a8a39cee2d856757793e93de3d3af1035551ae69386515c63122d52"
     },
     "SentinelRelay": {
       "repository": "SentinelRelay",
       "branch": "release-0.5",
-      "version": "0.5.0.21",
-      "commit": "a1cdaa39ecd93b8a69e45f194683f825f6214256",
-      "sha256": "21d371c9c43650753f49f3fe1cf0051c7adfb8af6c0fe4dafac929a3f28c10b2"
+      "version": "0.5.0.22",
+      "commit": "2b5768749e5739f1d7b818d95ccd28f33a3e0fba",
+      "sha256": "62280ff3c777ac9dba3c2ef1a20ef2954b03be8eaf8142b26158b35fbca2a262"
     },
     "SentinelHUD": {
       "repository": "SentinelHUD",
       "branch": "main",
-      "version": "0.8.12.0",
-      "commit": "be0612034b87d6da97ca875f5af134a011f23b02",
-      "sha256": "a10944b435ef43ced7448db47d6c077f9e36445b97483e1ab488f297f480a633"
+      "version": "0.8.13.0",
+      "commit": "0fc436b7e0c1f667df5e61a8cca8505236c83eb1",
+      "sha256": "c081ecc0c8306e352ccaa707fd7248bf28678427a220ecffd799e58d86f3d7cf"
     },
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.19.1.0",
-      "commit": "4b2788fa594dd5942dd63d373fdc35c3128baa25",
-      "sha256": "d5d788ae320c655fdc579420c474471aaae3decd5ab124cbc2e4127b404b7d30"
+      "version": "0.19.2.0",
+      "commit": "3ee06db12a8927df630bc65b8c3963ff1bc9fcb0",
+      "sha256": "550d05d6497ea56b22e43a1253fa5428e8ec22d1496c80508876f114b11b6234"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
       "branch": "main",
-      "version": "0.1.0.25",
-      "commit": "0ca9f1044ec0ed76d044756827bbca05c5a54b5a",
-      "sha256": "d4d78c30c2f3dc484a35fd58f3b5dc141c329c787efe152ad308b232149e1f3e"
+      "version": "0.1.0.26",
+      "commit": "de725a288e449f5d7f5ea5e7a9c5a71fbf6f498d",
+      "sha256": "3dff929aa750ea2178d1db2ed481b4e471118149b2e49746d811f8263cf0d545"
     },
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.2.1.0",
-      "commit": "080c04c0f99772afaeefe75983c99d200024cf1e",
-      "sha256": "db66f333d24af26e0cd87e8b965fbbfad80356e09ed42ee6dfcc81d89cf9c653"
+      "version": "0.2.1.1",
+      "commit": "0386dd258bafc57f9e20654d6052d7e84b76594a",
+      "sha256": "67f190c039812544d898422e0766d16435d0e46b0dcbb076c388c07debdd6d1d"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
       "branch": "scheduler-releases",
-      "version": "0.1.2.2",
-      "commit": "cfdb3fcb8cdfb5439000e6cea978c6be5b1eeaab",
-      "sha256": "742266c602f20304055b3c7f880ff7d2a37379c612d509b1a66843f0273d7c0b"
+      "version": "0.1.2.3",
+      "commit": "2ea674c5feeaae581232983375364f375513a5d9",
+      "sha256": "3050ebbdfad77bf1b743aad4278dbb46c4d470aa957392cc7b8960958c98a1a6"
     },
     "SentinelRewind": {
       "repository": "SentinelRewind",
       "branch": "main",
-      "version": "0.4.0.3",
-      "commit": "5181fd9e67cd57c411f5d412bc5ac60542843a6e",
-      "sha256": "91dccd31de35d9889662b36463e45ed9eefc68113d7d7c1636b9f990da5d4e1e"
+      "version": "0.4.0.4",
+      "commit": "d0fef558c0610eb20563c369aef365800796ddf1",
+      "sha256": "f6fc77fea4263490d83a53c8917327c2493b7347d33f618147d7c5c539d1a395"
     },
     "SentinelDuo": {
       "repository": "SentinelDuo",
       "branch": "main",
-      "version": "0.4.0.1",
-      "commit": "1d11c9ba894f9ddee3bd6b735006eb92ba3384dc",
-      "sha256": "88d77016a529387e51c6e26fde2cc2e89613019910b5bca8e0d0443088ecfc84"
+      "version": "0.4.0.2",
+      "commit": "97edf27998043211b5584fa60f39d14735b5c6ef",
+      "sha256": "f440d62457ad1e8b679dba4a66daa2d5fe3841c70f8db6a3b31452d3bbff500e"
     },
     "SentinelGoals": {
       "repository": "SentinelGoals",
       "branch": "main",
-      "version": "0.2.2.2",
-      "commit": "c96b9cdf0dbf3c321bda61b179023fc75852e148",
-      "sha256": "7ae806cedadaeda675dd8585bd5d0f8163767d639503fde6b1d284da5a8e2fbc"
+      "version": "0.2.2.3",
+      "commit": "2c7e05967feb50a69f0fe479c30d3ffb867fc3ce",
+      "sha256": "48813a84dc4d72b4f12312a166c613b52b26c7f8c1728ebfecb497711c86cbf1"
     },
     "SentinelInventory": {
       "repository": "SentinelInventory",
       "branch": "main",
-      "version": "0.2.0.0",
-      "commit": "422cab0b8cce24431f5d0e813dfb0737af1fa67d",
-      "sha256": "b161b605c4ff745c65113814dddcf5dedaa4ccb6f7edcd0317ed7022c3c47703"
+      "version": "0.2.0.1",
+      "commit": "a361c040755ff51f00b2cdccd2ec3fdde4b8e579",
+      "sha256": "44aa07dc5105a89d753d973cd78702ce53f390ee9f9847fbd091431aead7402b"
     },
     "SentinelSpoils": {
       "repository": "SentinelSpoils",
       "branch": "main",
-      "version": "0.2.0.1",
-      "commit": "312f65a710189c7bea05651af9f5517aff8e3d60",
-      "sha256": "04d27b15c8f062c8fbd471e6cdf60df5834364330c80f2a3011dd1dc683ac321"
+      "version": "0.2.0.2",
+      "commit": "bb0f0c08f76d0c6cf43941a24705cf73c819a0a2",
+      "sha256": "4fec76ac1a5b515ccbcc1485a3eb505123c7f98d8f27d9e184cc5df5df121bf5"
     },
     "SentinelFarms": {
       "repository": "SentinelFarms",
       "branch": "main",
-      "version": "0.2.0.1",
-      "commit": "8effbdcdf9054e910c1f186c6d295bddff71da65",
-      "sha256": "081524171b71128f7d9d0b46e40168d01e6242e8d3bd84ca2efa9c5add8503e2"
+      "version": "0.2.0.2",
+      "commit": "59535b20c98742bfc4bfa2c453544e088f3c2f8d",
+      "sha256": "dc15007cf37e74c929263c5793108f57ffdc5879d6ce7400fc1b16792f121863"
     },
     "SentinelReset": {
       "repository": "SentinelReset",
       "branch": "main",
-      "version": "0.2.1.1",
-      "commit": "e75dabee33acf4f17007e350bc3e9cd7b8a955fa",
-      "sha256": "76217d02e62aa5d4eb6515dc3ea1184ac440b288ccd95c1f33d28aa5624155b1"
+      "version": "0.2.1.2",
+      "commit": "9fa6b6903c3a0546629fd969d85c72acea6de081",
+      "sha256": "1c92203a86a35bb016a2482a5a033613f7c166d9834420bb56f96d6728a640d1"
     },
     "SentinelRoster": {
       "repository": "SentinelRoster",
       "branch": "main",
-      "version": "0.2.0.1",
-      "commit": "1e1fbe97b79afc11e2301fe43d4ce7dc41c90997",
-      "sha256": "8c8f00f37ce5772d274e8e0d5a8a9b93c02b5a403ef7fb3fad78969b642153d3"
+      "version": "0.2.0.2",
+      "commit": "cc8f1d11edd6ded0be5c6601bedc45c0c34b25c5",
+      "sha256": "d9b9ccf6e20e59fa2a9cac57ba167fdf69d5b7f78d3def09d65735534dca7278"
     },
     "SentinelGlamour": {
       "repository": "SentinelGlamour",
       "branch": "main",
-      "version": "0.2.0.0",
-      "commit": "ec115be1694b50ef99ceec55327b3ed58ba9357b",
-      "sha256": "8f1b7cb6688b05ba49d059dc33e10da7845344e1ad65a5ea52f3ee3cac5b08bc"
+      "version": "0.2.0.1",
+      "commit": "ada6f2eda3ea2af471b20f9cb8f4de4403da5b4d",
+      "sha256": "c7fbdf1a654af1c88cccb6f04bd3a654d404e42a2a3efc7363371a9b2a76c202"
     },
     "SentinelAtlas": {
       "repository": "SentinelAtlas",
       "branch": "main",
-      "version": "0.1.1.1",
-      "commit": "cecedf5e00fab18c64e6a4e88bcd7c1c501d731c",
-      "sha256": "ad7536cb17ef9ad06ef58a8beaee0e4c941eae8318edf30de2752340dd8a07ec"
+      "version": "0.1.1.2",
+      "commit": "3938b603e1bd312881ec954e9afb26de2bcc84d4",
+      "sha256": "d88939fc9518e6441a0d36c20303700e9a3b2963b8602288b07cab25d636148a"
     },
     "SentinelExchange": {
       "repository": "SentinelExchange",
       "branch": "main",
-      "version": "0.2.0.0",
-      "commit": "9f60d979381bb955c2a988ecac2d9244c5e983ed",
-      "sha256": "ff369a97cf0ec404dc37e0835a290ac4fafca7fdd0428330a509500c856bbc88"
+      "version": "0.2.0.1",
+      "commit": "9306096b379f5524561f7d0129073c6c1794ddb4",
+      "sha256": "8a057a43e78ebed1be6b62623f32db9eae5b720dc9ea0f52077afc84d07d291b"
     },
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.2.0.1",
-      "commit": "a18683df68ee7cc0083f85189b239e93868cc3a7",
-      "sha256": "06092857bf10eb8aba3340f28396e11444174dff1c4c3c268f7eef3929dfb465"
+      "version": "0.2.0.2",
+      "commit": "2e49fd4829c21cd900e361c8d23b18dbd6285e17",
+      "sha256": "01491548075daaa19e0ddc77b9dce6cc78087c1e49ae1c5309565d0bd6f54b00"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",
       "branch": "main",
-      "version": "0.2.0.0",
-      "commit": "bad5da05cc1f83e8bf7ecba184ee2040dd6d8916",
-      "sha256": "d51d76b2e6a673992e5812ae0a467c4ea20a1554570faee4473307fcf0ba3162"
+      "version": "0.2.0.1",
+      "commit": "3c6b0c8b800f3d4cdedf5a0d2f6563182074e89e",
+      "sha256": "5a9ff87f92945a4d20ecb7b22c565a92e7ec5f4fe96ff70015e45247fa165685"
     },
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.1.4.0",
-      "commit": "6afa4e7b2ceef226615fedbde4ce72b69c602c27",
-      "sha256": "dfbae8a7ddf8dd7a815806718a53a80f7480276ddd2e2c97806848c287a9201a"
+      "version": "0.1.5.0",
+      "commit": "f9f3aefee65db8aafc8e6e65033842a4e476ba2c",
+      "sha256": "ee1ae92f97632bf17a50c930a7d87f763a5002ffb60965db1f76ea1941506f3a"
     }
   },
   "core": {

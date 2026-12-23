@@ -1,0 +1,258 @@
+name: Verify Liquid Crystal packages
+on:
+  push:
+    branches: [work/liquid-source-review]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        plugin: [SRankSentinel, ClassySentinel, SentinelProfiles, SentinelRelay, SentinelHUD, SentinelHub, SentinelRewind, SentinelDuo, SentinelGoals, SentinelInventory, SentinelSpoils, SentinelFarms, SentinelReset, SentinelRoster, SentinelGlamour, SentinelAtlas, SentinelExchange, SentinelWorkshop, SentinelAzure, SentinelPrism, SentinelCore]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.405
+            11.0.101
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild from the exact public tag in an isolated directory
+        run: python release/rebuild-public.py ${{ matrix.plugin }} --into D:\a\${{ matrix.plugin }} --build
+      - name: Compare released and rebuilt plugin binaries
+        if: matrix.plugin != 'SentinelCore'
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          name='${{ matrix.plugin }}'
+          registry = json.loads(Path("generator/source-registry.json").read_text())
+          pin=registry['plugins'][name]
+          url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
+          with urllib.request.urlopen(url,timeout=90) as response:
+              asset=response.read()
+          if hashlib.sha256(asset).hexdigest()!=pin['sha256']:
+              raise ValueError('Published ZIP digest changed')
+          root=Path('D:/a') / name / name
+          if name=='SentinelHUD':
+              root=root/'src'/name
+          local=(root/'bin/Release'/name/'latest.zip').read_bytes()
+          with zipfile.ZipFile(BytesIO(asset)) as release, zipfile.ZipFile(BytesIO(local)) as rebuild:
+              dll=release.read(name+'.dll')
+              if dll!=rebuild.read(name+'.dll'):
+                  raise ValueError('Rebuilt plugin DLL differs')
+              print('Byte-identical',name+'.dll',hashlib.sha256(dll).hexdigest())
+          if name in ('SentinelWorkshop', 'SentinelPrism'):
+              if asset!=local:
+                  raise ValueError(name + ' ZIP differs')
+              print('Byte-identical', name, 'ZIP', pin['sha256'])
+      - name: Compare all three Core libraries with the published NuGet packages
+        if: matrix.plugin == 'SentinelCore'
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          tag=json.loads(Path('release/pinned-inputs.json').read_text())['repositories']['SentinelCore']['tag']
+          packages=json.loads(Path('generator/source-registry.json').read_text())['core'][tag]['packages']
+          for filename,pin in packages.items():
+              url='https://github.com/MarshalTitan/SentinelCore/releases/download/'+tag+'/'+filename
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  raw=response.read()
+              if hashlib.sha256(raw).hexdigest()!=pin['sha256']:
+                  raise ValueError('Core digest changed')
+              with zipfile.ZipFile(BytesIO(raw)) as z:
+                  dll,=[p for p in z.namelist() if p.startswith('lib/') and p.endswith('.dll')]
+                  binary=z.read(dll)
+              folder=Path('D:/a/SentinelCore/SentinelCore/src') / Path(dll).stem / 'bin'
+              copies=list(folder.rglob(Path(dll).name))
+              if not copies or not any(p.read_bytes()==binary for p in copies):
+                  raise ValueError('Different or missing '+dll)
+              print('Byte-identical',dll)
+
+  projects:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: [SentinelTrain, SentinelLeves, SentinelScheduler]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: audit-inputs
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.403
+            10.0.405
+            11.0.101
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch the public tag and verify its commit before checkout
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $pin = (Get-Content audit-inputs/generator/source-registry.json -Raw | ConvertFrom-Json).plugins.'${{ matrix.plugin }}'
+          $dir = "D:\a\$($pin.repository)\$($pin.repository)"
+          "REBUILD_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append
+          git init -q $dir
+          git -C $dir remote add origin "https://github.com/MarshalTitan/$($pin.repository)"
+          git -C $dir fetch --depth=1 --no-tags origin "refs/tags/v$($pin.version)"
+          if ((git -C $dir rev-parse 'FETCH_HEAD^{commit}') -cne $pin.commit) { throw 'Release tag moved' }
+          git -C $dir checkout --detach $pin.commit
+      - name: Rebuild and compare both Leves projects
+        if: matrix.plugin == 'SentinelLeves'
+        working-directory: ${{ env.REBUILD_DIR }}
+        run: python build.py
+      - name: Rebuild Scheduler and run its startup simulation
+        if: matrix.plugin == 'SentinelScheduler'
+        working-directory: ${{ env.REBUILD_DIR }}
+        run: ./scripts/build.ps1
+      - name: Rebuild Train with its recorded ECommons revision
+        if: matrix.plugin == 'SentinelTrain'
+        working-directory: ${{ env.REBUILD_DIR }}
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:GITHUB_SHA = (Get-Content "$env:GITHUB_WORKSPACE/audit-inputs/generator/source-registry.json" -Raw | ConvertFrom-Json).plugins.SentinelTrain.commit
+          git submodule update --init --recursive
+          ./.github/scripts/Verify-Source.ps1
+          $archive = Join-Path $env:RUNNER_TEMP 'train-api.zip'
+          Invoke-WebRequest 'https://raw.githubusercontent.com/goatcorp/dalamud-distrib/a30a47dbb11dbab750bacf8d9a647801d1b9efad/latest.zip' -OutFile $archive
+          if ((git hash-object $archive) -ne 'bb7a2c5f52625b0e9c112064bad25fe7552daa06') { throw 'API archive mismatch' }
+          Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:APPDATA 'XIVLauncher/addon/Hooks/dev')
+          ./.github/scripts/Prepare-SentinelCore.ps1
+          dotnet restore SentinelTrain.sln --locked-mode
+          ./.github/scripts/Prepare-SentinelCore.ps1 -VerifyOnly -AssetsPath AutoHuntTrain/obj/project.assets.json
+          dotnet build SentinelTrain.sln -c Release --no-restore
+          dotnet test tests/CommunityFollowups/CommunityFollowups.csproj -c Release --no-build
+          foreach ($name in 'InstanceCalls', 'MarkLanding', 'RelayTemplate') {
+            dotnet run --project "tests/$name/$name.csproj" -c Release
+          }
+      - name: Verify the public ZIP and compare the rebuilt output
+        shell: python
+        run: |
+          from pathlib import Path
+          from io import BytesIO
+          import json, zipfile, urllib.request, hashlib
+          import os
+          src=Path(os.environ['REBUILD_DIR'])
+          name='${{ matrix.plugin }}'
+          pin=json.loads(Path("audit-inputs/generator/source-registry.json").read_text())["plugins"][name]
+          url='https://github.com/MarshalTitan/'+pin['repository']+'/releases/download/v'+pin['version']+'/'+name+'.zip'
+          with urllib.request.urlopen(url,timeout=90) as response:
+              asset=response.read()
+          if hashlib.sha256(asset).hexdigest()!=pin['sha256']:
+              raise ValueError("Published ZIP digest changed")
+          if name=='SentinelTrain':
+              with zipfile.ZipFile(BytesIO(asset)) as archive:
+                  expected=archive.read(name+'.dll')
+              dll,=(src/'AutoHuntTrain/bin/Release').rglob(name+'.dll')
+              actual=dll.read_bytes()
+              target='Train DLL'
+          else:
+              expected=asset
+              folder='.bin' if name=='SentinelLeves' else '.scratch'
+              actual=(src / folder / (name+'.zip')).read_bytes()
+              target=name+' ZIP'
+          if expected!=actual:
+              if name!='SentinelTrain':
+                  with zipfile.ZipFile(BytesIO(expected)) as a, zipfile.ZipFile(BytesIO(actual)) as b:
+                      print('Different members', [n for n in a.namelist() if a.read(n)!=b.read(n)])
+              raise ValueError(target+' differs from public release')
+          print('Byte-identical',target,hashlib.sha256(actual).hexdigest())
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run policy tests
+        run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check clean build preparation and source pin validation
+        run: python -B -m unittest discover -s release -p test_rebuild_public.py
+      - name: Check each public tag, dependency declaration and release ZIP without GitHub credentials
+        run: node generator/audit-public-source.mjs "$RUNNER_TEMP/public-source.json"
+      - name: Verify the published Core UI assembly in all 23 update packages
+        shell: python
+        run: |
+          import hashlib, io, json, pathlib, urllib.request, zipfile, time
+
+          def fetch(url, expected):
+              for step in range(3):
+                  try:
+                      with urllib.request.urlopen(url, timeout=60) as response:
+                          data = response.read()
+                      break
+                  except OSError:
+                      if step == 2: raise
+                      time.sleep(2 ** step)
+              if hashlib.sha256(data).hexdigest() != expected:
+                  raise ValueError("Digest mismatch for " + url)
+              return zipfile.ZipFile(io.BytesIO(data))
+
+          def load(path):
+              return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+
+          registry = load("generator/source-registry.json")
+          tag = load("release/pinned-inputs.json")["repositories"]["SentinelCore"]["tag"]
+          packages = registry["core"][tag]["packages"]
+          filename, = [n for n in packages if n.startswith("MarshalTitan.SentinelCore.UI.")]
+          base = "https://github.com/MarshalTitan/SentinelCore/releases/download/"
+          with fetch(base + tag + "/" + filename, packages[filename]["sha256"]) as nupkg:
+              path, = [x for x in nupkg.namelist() if x.startswith("lib/") and x.endswith("/SentinelCore.UI.dll")]
+              library = nupkg.read(path)
+          if "Prism / Liquid Crystal".encode("utf-16le") not in library:
+              raise ValueError("Preset missing in Core UI")
+          print(tag, "SentinelCore.UI.dll", hashlib.sha256(library).hexdigest())
+          verified = set()
+          for app in load("repo.json"):
+              name = app["InternalName"]
+              pin = registry["plugins"][name]
+              if app["AssemblyVersion"] != pin["version"] or app["DownloadLinkTesting"] != app["DownloadLinkInstall"]:
+                  raise ValueError("Unexpected version or separate test package for " + name)
+              with fetch(app["DownloadLinkInstall"], pin["sha256"]) as archive:
+                  if archive.read("SentinelCore.UI.dll") != library:
+                      raise ValueError("Different UI library in " + name)
+                  plugin = archive.read(name + ".dll")
+                  if b"SentinelCore.UI" not in plugin or not any(symbol in plugin for symbol in (b"Appearance", b"SentinelHost", b"ObsidianStyle")):
+                      raise ValueError("Missing Sentinel UI reference in " + name)
+                  print("Verified bundled UI and plugin reference", name, pin["version"])
+                  verified.add(name)
+          if verified != set(registry["plugins"]) or len(verified) != 23:
+              raise ValueError("Incomplete installer coverage")
+          print("All 23 installers include the reviewed Liquid Crystal library")
+      - name: Verify the child feeds and ensure no fallback entries
+        run: |
+          set -eu -o pipefail
+          node generator/generate-catalog.mjs --verify-assets --output "$RUNNER_TEMP/check.json" | tee "$RUNNER_TEMP/generated.log"
+          grep -F 'with 0 fallback warning(s)' "$RUNNER_TEMP/generated.log"
+          diff -u repo.json "$RUNNER_TEMP/check.json"
+      - name: Extract each public installer and verify its manifest in a new directory
+        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-source-audit
+          path: ${{ runner.temp }}/public-source.json
+          if-no-files-found: warn

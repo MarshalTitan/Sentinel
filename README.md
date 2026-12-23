@@ -18,6 +18,8 @@ reconciled.
 
 Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for any registered plugin, drag to reorder, choose sizes, and save layouts for different activities. Set up to twelve shortcuts per layout. Plugins keep their own settings and can operate without Hub. New releases must pass the [Hub compatibility checklist](RELEASE_PROCESS.md).
 
+Update your installed Sentinel plugins in `/xlplugins`, then open `/shub liquid` to preview **Prism / Liquid Crystal**. Choose **Apply to All Plugins** → **Confirm** to replace individual overrides across all 23 plugins. Choose **Apply** to keep them. This preset works without Prism. If you enabled colour matching in `/sprism`, changing its window theme also updates the native palette.
+
 ## Choose a companion
 
 The catalog has 23 installable plugins. The fourteen companions below run independently. Install only the ones you want. Sentinel window themes and Prism's optional native game styling are separate settings.

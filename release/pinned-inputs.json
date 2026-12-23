@@ -30,10 +30,10 @@
       "job": 157254228128
     },
     "SentinelHUD": {
-      "tag": "v0.8.11.0",
-      "commit": "69a2e2a7a8e18d094a296d6f9f6b438863124837",
+      "tag": "v0.8.12.0",
+      "commit": "be0612034b87d6da97ca875f5af134a011f23b02",
       "workflow": "build.yml",
-      "job": 157249813569,
+      "job": 158178641371,
       "coreCommit": "3e722cb14cd21d6bb6d54fc1a49f1d8255c5f775"
     },
     "SentinelHub": {
@@ -127,10 +127,10 @@
       "job": 157952343745
     },
     "SentinelPrism": {
-      "tag": "v0.1.2.0",
-      "commit": "ec3c692633a3a5ff5a016a8cbb5ad53d90e7ec41",
+      "tag": "v0.1.3.0",
+      "commit": "2dd371641333eb1aed10cd3b72cdc484aad81d7d",
       "workflow": "release.yml",
-      "job": 158011541132
+      "job": 158192628186
     }
   }
 }

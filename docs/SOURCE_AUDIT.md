@@ -2,12 +2,15 @@
 
 ## 22 December 2026 · Dalamud API 15
 
-The [single public catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) carries the following changes since the 21 December baseline. Use [source pins](../generator/source-registry.json) for the reviewed commits and package digests.
+The [single public catalog](https://raw.githubusercontent.com/MarshalTitan/Sentinel/main/repo.json) lists 23 installable plugins with the following changes since the 21 December baseline. Use [source pins](../generator/source-registry.json) for the reviewed commits and package digests.
 
 | Project and release | Verification |
 | --- | --- |
 | [SentinelCore 0.9.1.0](https://github.com/MarshalTitan/SentinelCore/tree/v0.9.1.0) · [build](https://github.com/MarshalTitan/SentinelCore/actions/runs/51145593811) · [NuGet](https://github.com/MarshalTitan/SentinelCore/releases/tag/v0.9.1.0) | All three library DLLs matched in the [public audit and Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/51147291787). The previous packages remain pinned for plugins which still depend on them. |
 | [SentinelHub 0.19.1.0](https://github.com/MarshalTitan/SentinelHub/tree/v0.19.1.0) · [build](https://github.com/MarshalTitan/SentinelHub/actions/runs/51146721071) · [ZIP](https://github.com/MarshalTitan/SentinelHub/releases/download/v0.19.1.0/SentinelHub.zip) | The plugin DLL matched in the [public audit and Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/51147291787). The bundled Hub directory includes the `/sprism` entry. |
+| [SentinelPrism 0.1.2.0](https://github.com/MarshalTitan/SentinelPrism/tree/v0.1.2.0) · [build](https://github.com/MarshalTitan/SentinelPrism/actions/runs/51162609286) · [ZIP](https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.1.2.0/SentinelPrism.zip) | The complete installer ZIP matched in the [public audit and Windows rebuild](https://github.com/MarshalTitan/Sentinel/actions/runs/51163089844). Open `/sprism` for Liquid Crystal. This release revises class icons, menus, window edges and controls. Native styling starts disabled. |
+
+The [installation simulation](https://github.com/MarshalTitan/Sentinel/actions/runs/51163089844) extracted each of the 23 installers into a fresh directory. The catalog matched the public feeds with zero fallback entries.
 
 These checks cover anonymous access, source identity, installer contents and rebuilt binaries. Native game behavior, performance, controller navigation and interaction with other UI modifications require supervised in-game verification.
 

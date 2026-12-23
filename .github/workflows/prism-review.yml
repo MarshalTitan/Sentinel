@@ -1,4 +1,4 @@
-name: Rebuild audited public sources
+name: Verify Prism and HUD installers
 on:
   push:
     branches: [work/prism-source-review]
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        plugin: [SentinelPrism]
+        plugin: [SentinelPrism, SentinelHUD]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,29 +55,6 @@ jobs:
               if asset!=local:
                   raise ValueError(name + ' ZIP differs')
               print('Byte-identical', name, 'ZIP', pin['sha256'])
-      - name: Compare all three Core libraries with the published NuGet packages
-        if: matrix.plugin == 'SentinelCore'
-        shell: python
-        run: |
-          from pathlib import Path
-          from io import BytesIO
-          import json, zipfile, urllib.request, hashlib
-          tag=json.loads(Path('release/pinned-inputs.json').read_text())['repositories']['SentinelCore']['tag']
-          packages=json.loads(Path('generator/source-registry.json').read_text())['core'][tag]['packages']
-          for filename,pin in packages.items():
-              url='https://github.com/MarshalTitan/SentinelCore/releases/download/'+tag+'/'+filename
-              with urllib.request.urlopen(url,timeout=90) as response:
-                  raw=response.read()
-              if hashlib.sha256(raw).hexdigest()!=pin['sha256']:
-                  raise ValueError('Core digest changed')
-              with zipfile.ZipFile(BytesIO(raw)) as z:
-                  dll,=[p for p in z.namelist() if p.startswith('lib/') and p.endswith('.dll')]
-                  binary=z.read(dll)
-              folder=Path('D:/a/SentinelCore/SentinelCore/src') / Path(dll).stem / 'bin'
-              copies=list(folder.rglob(Path(dll).name))
-              if not copies or not any(p.read_bytes()==binary for p in copies):
-                  raise ValueError('Different or missing '+dll)
-              print('Byte-identical',dll)
 
   audit:
     runs-on: ubuntu-latest
@@ -105,7 +82,9 @@ jobs:
           grep -F 'with 0 fallback warning(s)' "$RUNNER_TEMP/generated.log"
           diff -u repo.json "$RUNNER_TEMP/check.json"
       - name: Extract each public installer and verify its manifest in a new directory
-        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets -ExpectedInternalName SentinelPrism -ExpectedVersion 0.1.2.0
+        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -VerifyRemoteAssets -ExpectedInternalName SentinelPrism -ExpectedVersion 0.1.3.0
+      - name: Check the HUD version in the generated feed
+        run: pwsh -NoProfile -File ./.github/scripts/Test-Catalog.ps1 -CatalogPath "$RUNNER_TEMP/check.json" -ExpectedInternalName SentinelHUD -ExpectedVersion 0.8.12.0
       - uses: actions/upload-artifact@v4
         if: always()
         with:

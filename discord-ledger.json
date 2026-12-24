@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "cursor": "c075f6a5bbe7ebe711a3d524fa579ea526c5e6a2",
+  "baseline": {
+    "SRankSentinel": "0.8.3.1",
+    "ClassySentinel": "0.8.8.1",
+    "SentinelProfiles": "0.2.4.0",
+    "SentinelRelay": "0.5.0.22",
+    "SentinelHUD": "0.8.14.1",
+    "SentinelHub": "0.19.3.1",
+    "SentinelTrain": "0.1.0.26",
+    "SentinelLeves": "0.2.1.1",
+    "SentinelScheduler": "0.1.2.3",
+    "SentinelRewind": "0.4.0.4",
+    "SentinelDuo": "0.4.0.2",
+    "SentinelGoals": "0.2.3.0",
+    "SentinelInventory": "0.2.0.1",
+    "SentinelSpoils": "0.2.0.2",
+    "SentinelFarms": "0.2.0.2",
+    "SentinelReset": "0.2.1.2",
+    "SentinelRoster": "0.2.0.2",
+    "SentinelGlamour": "0.2.0.1",
+    "SentinelAtlas": "0.1.1.2",
+    "SentinelExchange": "0.2.0.1",
+    "SentinelWorkshop": "0.2.0.2",
+    "SentinelAzure": "0.2.0.1",
+    "SentinelPrism": "0.2.0.0"
+  },
+  "records": {}
+}

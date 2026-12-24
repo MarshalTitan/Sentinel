@@ -1,0 +1,96 @@
+name: Sentinel Discord changelogs
+run-name: Discord changelogs · ${{ inputs.mode || 'deliver' }}
+
+on:
+  workflow_run:
+    workflows: ["Update Sentinel Catalog", "Validate Catalog"]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Audit public packages, check webhook destinations, or deliver verified updates
+        type: choice
+        options: [audit, routes, deliver]
+        required: true
+        default: audit
+
+permissions: {}
+
+concurrency:
+  group: sentinel-discord-changelogs
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    if: >-
+      github.repository == 'MarshalTitan/Sentinel' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'main' &&
+        ((github.event.workflow_run.path == '.github/workflows/validate.yml' &&
+          contains(fromJSON('["push","workflow_dispatch"]'), github.event.workflow_run.event)) ||
+         (github.event.workflow_run.path == '.github/workflows/update-catalog.yml' &&
+          contains(fromJSON('["schedule","workflow_dispatch","repository_dispatch"]'), github.event.workflow_run.event)))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: sentinel-discord-live
+      deployment: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the trusted main snapshot with its publication history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check announcement safeguards
+        run: node --test discord/*.test.mjs
+      - name: Verify all 23 public releases without Discord access
+        if: inputs.mode == 'audit'
+        env:
+          MODE: audit
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node discord/run.mjs
+      - name: Verify destinations or deliver new releases
+        if: inputs.mode != 'audit'
+        env:
+          MODE: ${{ inputs.mode || 'deliver' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_LIVE: ${{ vars.DISCORD_LIVE }}
+          DISCORD_ROUTES: ${{ secrets.DISCORD_ROUTES }}
+          DISCORD_WEBHOOK_SRANK_SENTINEL: ${{ secrets.DISCORD_WEBHOOK_SRANK_SENTINEL }}
+          DISCORD_WEBHOOK_CLASSY_SENTINEL: ${{ secrets.DISCORD_WEBHOOK_CLASSY_SENTINEL }}
+          DISCORD_WEBHOOK_SENTINEL_PROFILES: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_PROFILES }}
+          DISCORD_WEBHOOK_SENTINEL_RELAY: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_RELAY }}
+          DISCORD_WEBHOOK_SENTINEL_HUD: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_HUD }}
+          DISCORD_WEBHOOK_SENTINEL_HUB: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_HUB }}
+          DISCORD_WEBHOOK_SENTINEL_TRAIN: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_TRAIN }}
+          DISCORD_WEBHOOK_SENTINEL_LEVES: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_LEVES }}
+          DISCORD_WEBHOOK_SENTINEL_SCHEDULER: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_SCHEDULER }}
+          DISCORD_WEBHOOK_SENTINEL_REWIND: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_REWIND }}
+          DISCORD_WEBHOOK_SENTINEL_DUO: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_DUO }}
+          DISCORD_WEBHOOK_SENTINEL_GOALS: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_GOALS }}
+          DISCORD_WEBHOOK_SENTINEL_INVENTORY: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_INVENTORY }}
+          DISCORD_WEBHOOK_SENTINEL_SPOILS: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_SPOILS }}
+          DISCORD_WEBHOOK_SENTINEL_FARMS: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_FARMS }}
+          DISCORD_WEBHOOK_SENTINEL_RESET: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_RESET }}
+          DISCORD_WEBHOOK_SENTINEL_ROSTER: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_ROSTER }}
+          DISCORD_WEBHOOK_SENTINEL_GLAMOUR: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_GLAMOUR }}
+          DISCORD_WEBHOOK_SENTINEL_ATLAS: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_ATLAS }}
+          DISCORD_WEBHOOK_SENTINEL_EXCHANGE: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_EXCHANGE }}
+          DISCORD_WEBHOOK_SENTINEL_WORKSHOP: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_WORKSHOP }}
+          DISCORD_WEBHOOK_SENTINEL_AZURE: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_AZURE }}
+          DISCORD_WEBHOOK_SENTINEL_PRISM: ${{ secrets.DISCORD_WEBHOOK_SENTINEL_PRISM }}
+        run: node discord/run.mjs

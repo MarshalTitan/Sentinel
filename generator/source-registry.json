@@ -214,6 +214,23 @@
           "sha512": "U1ZLsRXfSol4o4DQpfcSP11LUNAWVqguuLPAXFvNFsgqkIsvnE2aeCtz1wEO8jxCAvLTUmCSX0bRu8s4sROAWg=="
         }
       }
+    },
+    "v0.10.0.0": {
+      "commit": "cf1c4c4e34530d7f966ddf667f5970789634ab03",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.10.0.nupkg": {
+          "sha256": "6545ff67aa470135790df6727d72333613efe4ebc836a5da8b3d62094fb08e23",
+          "sha512": "8XN/g3bjxeaeGWMI+of5bOSfrRpxI2d9n1Obt8idyTYjgBc9JbYscF/bVQR4ETikR9RmwgxPWO2gk8Ahi6QfHQ=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.10.0.nupkg": {
+          "sha256": "9f086776c5a823e723bc9e4173b93f397c194abfd7bddc3a38123aa8d3045021",
+          "sha512": "WkZ6ssCN073kKhP30NVrL6J0bt+g15XVMz0Y2b84ne5Ybr11tEpsgujUDnM0ZZKnFEUXWAl4LZoqnF74JyoYbQ=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.10.0.nupkg": {
+          "sha256": "ca7a9550c0b0818e25d11e2735c5d99f38fda8752fb65c50e36fbdb0bbe58af8",
+          "sha512": "lDygvvInaqDP+6WJj5IzyE5tl+LWf1DbqM316iKtjjV0AeZnLG5c0lXVFcrvSn0GYJl3Q6cTtH2piLFHaPB8Jw=="
+        }
+      }
     }
   }
 }

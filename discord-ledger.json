@@ -74,7 +74,8 @@
     },
     "SentinelAtlas:0.1.2.0": {
       "commit": "d66d9fe7fa37fa2ece420c8fe5b26ef5c4890843",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-25T23:45:24.119Z"
     },
     "SentinelWorkshop:0.2.1.0": {
       "commit": "d66d9fe7fa37fa2ece420c8fe5b26ef5c4890843",

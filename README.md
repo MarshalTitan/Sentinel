@@ -14,6 +14,10 @@ Then open `/xlplugins`, search for the plugin, and choose **Install**. The URL, 
 `InternalName` values, and existing plugin configurations do not change when the catalog is
 reconciled.
 
+## Navigation
+
+Use [MappingTheRealm 2.0+ from Puni.sh](https://love.puni.sh/ment.json) for Sentinel movement. Update all installed movement plugins, keep Lifestream for specialized travel and open `/shub navigation` to test the current client. AutoDuty still needs a separate vnavmesh installation for its dungeon traversal. See the [migration guide, dependency table and in-game checklist](docs/MAPPING_THE_REALM.md).
+
 ## Sentinel Hub
 
 Open `/shub` and select **Dashboard → Customize** in Obsidian. Add cards for any registered plugin, drag to reorder, choose sizes, and save layouts for different activities. Set up to twelve shortcuts per layout. Plugins keep their own settings and can operate without Hub. New releases must pass the [Hub compatibility checklist](RELEASE_PROCESS.md).

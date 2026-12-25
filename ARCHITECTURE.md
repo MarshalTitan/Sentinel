@@ -107,7 +107,7 @@ Confirmed responsive-UI requirements from the 2026-10-06 acceptance report (part
 
 ## Navigation and combat
 
-**Implemented:** SRank owns hunt queue/travel/tag/recovery with its local vnavmesh and travel adapters. The former Frontline implementation is retained only as historical design evidence; it is not a supported consumer. Core 0.4 now contains tested common movement mechanics; SRank's opt-in PR is the first proving adapter.
+S Rank owns hunt selection, travel decisions, tagging and recovery. All active movement consumers use the [shared native MTR integration](docs/MAPPING_THE_REALM.md). Older Core 0.4 proving notes below describe the historical launch sequence.
 
 **Shared contract now implemented, consumer proof pending:** preserve one movement owner per operation, cancellation on STOP/disposal/context loss, stale-result rejection, bounded retry budgets, physical arrival evidence, and diagnostic reasons. Do not introduce a second controller that competes for the same path. Common mechanics were identified from SRank and the former Frontline implementation; domain tactics remain separate. Cross-plugin arbitration remains planned, not guaranteed. An old operation must never stop or replace its successor's route. SRank is the first proving consumer. The user's pass of existing SRank 0.7.54.0 is the comparison baseline, not fulfillment of this future gate. Core's isolated tests pass; SRank PR #25 preserves the existing path as default and restricts shared movement to an explicit session-only ordinary-approach test. No migration of retired PvPSentinel is planned.
 
@@ -143,7 +143,7 @@ The commit-pinned [distribution action](.github/actions/distribute/action.yml) i
 
 [SRank PR #25](https://github.com/MarshalTitan/SRankSentinel/pull/25) uses `/sranknavtest on` while idle. Off/reload restores the legacy default. Only ordinary long approach uses Core; visible-entity/scan-range handoff releases its lease before existing parking/landing/tag/kill/return policy. SS and approximate-coordinate recovery remain outside this proving slice. Failed proving disables Sentinel while retaining the hunt; it never silently counts a legacy fallback as a shared-path pass.
 
-Core owns one operation per adapter on the framework thread. Task completions return data only; old handles cannot stop a successor. An unconfirmed Stop prevents ownership transfer. This is consumer-local ownership, not a cross-plugin lock; another plugin must not command vnavmesh during the supervised test.
+Core 0.10 adds a per-process navigation lease shared across plugin load contexts. The owner initiates native movement, cancels its own routes and verifies arrival. A separate activity lease still protects specialist handoffs.
 
 Readiness combines a consumer-assigned zone epoch, loading state, stable IsReady and negative BuildProgress. Missing/unknown IPC fails closed. Upstream exposes no mesh-territory ID, so the adapter's observed-readiness inference must be validated during real zoning. Shared landing projection is a bounded primitive; it does not choose hunt parking or change facing.
 
@@ -173,7 +173,7 @@ Planned Landing and death handoffs also require follower stop confirmation. A fa
 
 Hub is an optional independent API-15 plugin, `SentinelHub`, command `/shub`. It bundles exact Core/UI 0.4.1 packages; it does not install a Core service or change other consumers' pins. Hub owns its local configuration, inventory/status projections, fixed quick-open router, typed bounded fault journal and `sentinel.hub.v1` export. Its engines are independent of rendering; the Utilities registry contains inactive plans only in 0.1.
 
-Public `InstalledPlugins` observations and source-verified settings commands are sufficient for the MVP. Read-only vnavmesh/Lifestream/RSR/Splatoon probes are isolated per dependency. Discovery failure invalidates observations; unload is rechecked before a settings command. No consumer config reading, private reflection, plugin enabling, profile application, movement, actions or chat transmission is present. Profiles selection/drift and Relay connection remain unknown rather than inferred.
+Public `InstalledPlugins` observations and source-verified settings commands are sufficient for the MVP. Read-only MappingTheRealm/Lifestream/RSR/Splatoon probes are isolated per dependency. Discovery failure invalidates observations; unload is rechecked before a settings command. No consumer config reading, private reflection, plugin enabling, profile application, movement, actions or chat transmission is present. Profiles selection/drift and Relay connection remain unknown rather than inferred.
 
 Core remains the canonical owner of palette, styles, application shell, rail, cards, switches, status pills and ambient motion. Hub uses a stable window identity, retains expanded size separately from Modern collapse, supports Classic, and has a 480×500 logical minimum audited against Core and all eight rail destinations. Native rendering and input checks are automated; actual saved placement and controller behavior require in-game acceptance.
 

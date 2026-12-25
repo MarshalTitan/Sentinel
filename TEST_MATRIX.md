@@ -1,3 +1,5 @@
+> For current navigation, use the [MTR client checklist](docs/MAPPING_THE_REALM.md). The earlier provider and proving procedures below document historical releases.
+
 # Test Matrix
 
 ## Shared themes · 21 December 2026

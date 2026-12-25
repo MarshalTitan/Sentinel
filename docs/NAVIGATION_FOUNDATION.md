@@ -1,3 +1,5 @@
+> For current navigation, use the [MTR client checklist](MAPPING_THE_REALM.md). The earlier provider and proving procedures below document historical releases.
+
 # Phase 3 — shared navigation and diagnostics evidence
 
 > HISTORICAL RECORD: inventory, artifacts and procedures describe the audit date only. Retired projects are no longer supported or offered; [current retirement status](RETIREMENTS.md) supersedes their former publication instructions.

@@ -1,3 +1,4 @@
+import { verifyNavigationRelease } from "./navigation-release.mjs";
 import { verifyPlanningRelease } from "./planning-release.mjs";
 import { verifyHubPackage } from "./hub.mjs";
 import { inflateRawSync } from "node:zlib";
@@ -318,6 +319,8 @@ export function inspectPluginZip(bytes, entry, packageInfo, icon) {
     if (!files.has("SentinelCore.dll")) throw new Error("Missing bundled SentinelCore");
     verifyHubPackage(entry, manifest, extractZipEntry(bytes, files.get(entry.InternalName + ".dll")),
       extractZipEntry(bytes, files.get("SentinelCore.dll")));
+    verifyNavigationRelease(entry.InternalName, packageInfo.version, name =>
+      files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);
     verifyPlanningRelease(entry.InternalName, packageInfo.version, bytes, name =>
       files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);
     const rule = shields[entry.InternalName];

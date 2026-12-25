@@ -30,7 +30,7 @@ Core source is [0d59460cc592f1589600e11e4e9e04478667b629](https://github.com/Mar
 
 - Expansion Hunting, Data Center Hunting and Tagging remember collapse state. Existing configurations default to expanded. Recovery has no disclosure and sits outside the scrolling settings child at the bottom; existing safety actions and settings remain available.
 - The two distance cards collapse independently. Sliders, bounds, values, saving and distance calculations are preserved.
-- Normal Tagging contains vnavmesh, Lifestream, HuntAlerts and Sonar once. Movement and World travel are required; at least one configured alert provider is needed. Combat plugins are optional and visually neutral when that mode is off.
+- Normal Tagging contains MappingTheRealm, Lifestream, HuntAlerts and Sonar once. Movement and World travel are required; at least one configured alert provider is needed. Combat plugins are optional and visually neutral when that mode is off.
 - Full Combat Assist reuses those four integrations and shows BossMod plus the two rotation alternatives. The selected-mode summary uses existing read-only readiness signals; opening groups cannot enable plugins, change modes or acquire leases. The existing RSR handoff remains NOT READY because its IPC cannot verify job readiness and exclusive rotation control. This UI work does not change that integration or claim RSR is ready from installation alone.
 - The History graph retains its two colours, seven-day grouping, proportions, legend, hover targets, metrics and reports/tagged/confirmed footer. Only outer corners are rounded; stack seams stay flat and gap-free. Spawn Reports remembers its disclosure state without deleting or changing records.
 

@@ -12,10 +12,10 @@
       "job": 158695428222
     },
     "ClassySentinel": {
-      "tag": "v0.8.9.0",
-      "commit": "35b21b24c0aa0abfeb2b70f05aff97510559289e",
+      "tag": "v0.8.9.1",
+      "commit": "6cae6a88bc6b1d59672b7b027ec526b27416a75b",
       "workflow": "build.yml",
-      "job": 160148072328
+      "job": 160337157226
     },
     "SentinelProfiles": {
       "tag": "v0.2.4.0",

@@ -29,7 +29,7 @@
   "records": {
     "ClassySentinel:0.8.9.0": {
       "commit": "79e4bd5a12bf80336da41d5c2d1d69241d82044d",
-      "status": "queued"
+      "status": "pending"
     }
   }
 }

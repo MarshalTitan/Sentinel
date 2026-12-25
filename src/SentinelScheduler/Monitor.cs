@@ -57,6 +57,14 @@ internal sealed partial class Monitor(
             Receipt = "A Sentinel workflow is active. Wait for a safe pause before confirming.";
             return;
         }
+        if (!movement.Acquire())
+        {
+            providerLease.Release();
+            movement.Release();
+            Receipt = $"Waiting for {SentinelCore.Navigation.MtrLease.Owner} to finish moving. No command sent.";
+            signals.Emit(SignalKind.Rejected);
+            return;
+        }
         pendingUntil = Now.AddSeconds(30);
         // Consume even an ambiguous failure. Replaying /apsg finish would undo the toggle.
         supervision.Sent(confirmed, Now);
@@ -66,7 +74,7 @@ internal sealed partial class Monitor(
             if (!accepted)
             {
                 pendingUntil = default;
-                providerLease.Release();
+                ReleaseProvider();
             }
             signals.Emit(accepted ? SignalKind.Validated : SignalKind.Rejected, (int)confirmed.Step);
             Receipt = accepted

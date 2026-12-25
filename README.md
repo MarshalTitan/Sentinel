@@ -50,3 +50,9 @@ Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://githu
 Use **Dashboard → Open weekly calendar**. Schedule a one-time, daily or weekly reminder in local time. Lower priority numbers resolve equal requested starts. Drag an activity onto a day or onto another start time to swap them. Each template keeps one outstanding occurrence. Completing it schedules the next occurrence and skips expired repeats. The calendar keeps up to 128 entries per character. Start a timer manually and choose Complete for a measured duration. Estimates use the last ten measurements of that activity and row from a rolling history of 512 samples.
 
 The revised times reserve known fishing preparation and recalculate when an activity takes longer. Calendar entries are advisory and never dispatch gameplay actions or abandon a duty. The separate opt-in coordination rules under Priorities still apply to your selected workflows. Optional local reminders run only during monitoring. Use the Duo button for an accepted, ready plan with consent. Only the duration and a generic reminder are stored. Hub can submit an approved plan through Sentinel.SentinelScheduler.Plan.v1. No partner identifiers, activity notes or commands are accepted. Calendars are local to this character. Relogging cancels live timing and keeps the unfinished appointments.
+
+## Navigation handoffs
+
+Scheduler checks the current client's navigation owner before starting or resuming work. Confirmed fishing and Frontline handoffs reserve movement through acknowledgement and release it on idle, rejection, logout or unload. Pausing another Sentinel workflow is still available at its safe boundary.
+
+Scheduler does not initiate routes or require MappingTheRealm. Keep the dependencies of your selected activity provider. Existing queues and preferences are preserved.

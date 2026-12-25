@@ -3,6 +3,7 @@ using SentinelCore;
 using SentinelCore.Diagnostics;
 using SentinelCore.Ipc;
 using SentinelCore.UI;
+using SentinelCore.Navigation;
 using SentinelScheduler.Core;
 
 namespace SentinelScheduler;
@@ -20,7 +21,19 @@ internal sealed partial class Monitor
     private DateTimeOffset began;
     private int trainSeconds = -1;
     public string CoordinationStatus { get; private set; } = "Monitoring stopped";
-    public void Release() => providerLease.Dispose();
+    // External providers have no caller-scoped cancellation. Keep their reservation
+    // through acknowledgement, even if monitoring is paused. Never send a global stop.
+    private readonly MtrLease movement = new("SentinelScheduler", 40);
+    private void ReleaseProvider()
+    {
+        movement.Release();
+        providerLease.Release();
+    }
+    public void Release()
+    {
+        providerLease.Dispose();
+        movement.Dispose();
+    }
 
     private void ResetCoordination()
     {
@@ -43,7 +56,7 @@ internal sealed partial class Monitor
         {
             providerObserved = false;
             pendingUntil = default;
-            providerLease.Release();
+            ReleaseProvider();
         }
     }
 
@@ -89,6 +102,12 @@ internal sealed partial class Monitor
             trainSeconds, train?.Phase is "Running" or "Stopping");
         CoordinationStatus = decision.Status;
         if (decision.Action == "") return;
+        var owner = MtrLease.Owner;
+        if (decision.Action is "Start" or "Resume" && owner.Length > 0 && owner != decision.Id)
+        {
+            CoordinationStatus = $"Waiting for {owner} to release navigation.";
+            return;
+        }
         var accepted = WorkflowPort.Request(pi, decision.Id, decision.Action);
         coordinator.Record(decision, accepted);
         nextRequest = Now.AddSeconds(accepted ? 2 : 15);

@@ -49,7 +49,8 @@
     },
     "SentinelRewind:0.5.0.0": {
       "commit": "e4d54c0266bbe99b148f100837487703c3e7321b",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-25T23:37:31.890Z"
     },
     "SentinelExchange:0.2.0.2": {
       "commit": "e4d54c0266bbe99b148f100837487703c3e7321b",

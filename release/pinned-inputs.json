@@ -6,10 +6,10 @@
   },
   "repositories": {
     "SRankSentinel": {
-      "tag": "v0.8.3.1",
-      "commit": "ed3a972277f65bf3aadf027443570474007c8436",
+      "tag": "v0.8.4.0",
+      "commit": "fd1047d7f3e0f827e38444e278dd5be9ebb43d6e",
       "workflow": "build.yml",
-      "job": 158695428222
+      "job": 160348059716
     },
     "ClassySentinel": {
       "tag": "v0.8.9.1",
@@ -37,16 +37,16 @@
       "coreCommit": "4af93f90859349a56dd2fbac2b6893be4e61e28f"
     },
     "SentinelHub": {
-      "tag": "v0.19.3.1",
-      "commit": "d296cdfe8f58c5e2088c7e772a69b7b427077a94",
+      "tag": "v0.20.0.0",
+      "commit": "751669411d51b5d1e84c7d0ad6fd53aaad7c2390",
       "workflow": "build.yml",
-      "job": 159031654487
+      "job": 160348281103
     },
     "SentinelRewind": {
-      "tag": "v0.4.0.4",
-      "commit": "d0fef558c0610eb20563c369aef365800796ddf1",
+      "tag": "v0.5.0.0",
+      "commit": "9659f49f5195ec6bf1d2b172bf73fc71e82aa675",
       "workflow": "release.yml",
-      "job": 158694646596
+      "job": 160347682190
     },
     "SentinelDuo": {
       "tag": "v0.4.0.2",
@@ -97,16 +97,16 @@
       "job": 158694970409
     },
     "SentinelAtlas": {
-      "tag": "v0.1.1.2",
-      "commit": "3938b603e1bd312881ec954e9afb26de2bcc84d4",
+      "tag": "v0.1.2.0",
+      "commit": "a1ebaf194911b34bebf091dd09209b9407e537ba",
       "workflow": "release.yml",
-      "job": 158695100110
+      "job": 160348326686
     },
     "SentinelExchange": {
-      "tag": "v0.2.0.1",
-      "commit": "9306096b379f5524561f7d0129073c6c1794ddb4",
+      "tag": "v0.2.0.2",
+      "commit": "84905d4dde30eb5fb26c67f85f4a783fe2d1e249",
       "workflow": "release.yml",
-      "job": 158695075644
+      "job": 160347879013
     },
     "SentinelWorkshop": {
       "tag": "v0.2.0.2",
@@ -115,10 +115,10 @@
       "job": 158695030307
     },
     "SentinelAzure": {
-      "tag": "v0.2.0.1",
-      "commit": "3c6b0c8b800f3d4cdedf5a0d2f6563182074e89e",
+      "tag": "v0.2.1.0",
+      "commit": "027b85c5e45cd6a6cef1d2d651ea4acee62f4a37",
       "workflow": "release.yml",
-      "job": 158695146929
+      "job": 160348308544
     },
     "SentinelCore": {
       "tag": "v0.10.0.0",

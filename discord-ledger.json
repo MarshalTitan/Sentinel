@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "cursor": "0450da5607f4c2e0a13194c568fc534716f1af8b",
+  "cursor": "e3e6a7eea2c14dee5c6fa6f1d869d7ab8c0fdd26",
   "baseline": {
     "SRankSentinel": "0.8.3.1",
     "ClassySentinel": "0.8.8.1",
@@ -26,5 +26,10 @@
     "SentinelAzure": "0.2.0.1",
     "SentinelPrism": "0.2.0.0"
   },
-  "records": {}
+  "records": {
+    "ClassySentinel:0.8.9.0": {
+      "commit": "79e4bd5a12bf80336da41d5c2d1d69241d82044d",
+      "status": "queued"
+    }
+  }
 }

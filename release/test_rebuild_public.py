@@ -136,6 +136,13 @@ class ReplayTests(unittest.TestCase):
             tool.prepare_api(self.root, env)
         return Path(env["DALAMUD_HOME"])
 
+    def test_navigation_reference_for_native_builds(self):
+        for project in ["SentinelCore", "SentinelWorkshop", "SRankSentinel", "SentinelAtlas",
+                        "SentinelAzure", "SentinelRewind", "SentinelExchange"]:
+            self.assertEqual(tool.api_pin(project), tool.PINS["navigationApi"])
+        for project in ["SentinelProfiles", "SentinelRelay", "SentinelHub", "ClassySentinel"]:
+            self.assertEqual(tool.api_pin(project), tool.PINS["api15"])
+
     def test_verified_reference_fixture(self):
         self.assertEqual((self.archive("Dalamud.dll") / "Dalamud.dll").read_bytes(), b"fixture")
 

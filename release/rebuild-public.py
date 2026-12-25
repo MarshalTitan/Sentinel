@@ -79,8 +79,12 @@ def download(url, dest, expected):
             raise ValueError(f"Digest mismatch for {dest.name}")
 
 
-def prepare_api(root, env):
-    api = PINS["api15"]
+def api_pin(name):
+    return PINS[REPOS.get(name, {}).get("api", "api15")]
+
+
+def prepare_api(root, env, name=None):
+    api = api_pin(name)
     archive = root / "api15.zip"
     download(f"https://raw.githubusercontent.com/goatcorp/dalamud-distrib/{api['commit']}/latest.zip",
              archive, api["sha256"])
@@ -179,7 +183,7 @@ def prepare(name, root, api=False, build=False):
     src = root / name
     checkout(name, src, env)
     if api or build:
-        prepare_api(root, env)
+        prepare_api(root, env, name)
     if build:
         if subprocess.check_output(["dotnet", "--version"], cwd=src, env=env, text=True).strip() != sdk:
             raise ValueError(f"Expected SDK {sdk}")

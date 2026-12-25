@@ -14,7 +14,7 @@ python release/rebuild-public.py SentinelGoals
 python release/rebuild-public.py SentinelGoals --into goals-source --api
 ```
 
-Use a **new** directory for each run. The SDK pin sits beside the clean repository checkout. HUD's Core checkout must match its tagged gitlink and the corresponding `coreCommit` in the build inputs. The shared library build uses its own current release pin. The helper checks the SHA-256 of [Dalamud API 15.0.4.3](https://github.com/goatcorp/dalamud-distrib/commit/def51a4c46309bc091803ca4b83df5154387699c) before extraction.
+Use a **new** directory for each run. The SDK pin sits beside the clean repository checkout. HUD's Core checkout must match its tagged gitlink and the corresponding `coreCommit` in the build inputs. The shared library build uses its own current release pin. The helper verifies the archive SHA-256 before extraction. Core, S Rank, Workshop, Atlas, Azure, Exchange and Rewind use [Dalamud API 15.0.5.0](https://github.com/goatcorp/dalamud-distrib/commit/ab5a79e4759de309924415f2c11ebb7a3f870793) for these releases. Other tags retain [Dalamud API 15.0.4.3](https://github.com/goatcorp/dalamud-distrib/commit/def51a4c46309bc091803ca4b83df5154387699c).
 
 ## Build and test
 

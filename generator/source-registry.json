@@ -11,9 +11,9 @@
     "ClassySentinel": {
       "repository": "ClassySentinel",
       "branch": "main",
-      "version": "0.8.8.1",
-      "commit": "84d485ddd64a0e3f6377984be7174ab538107928",
-      "sha256": "07230af9f192fc6c08cbe66283fc2713bbabb417458716bf61fdbbd44cc66253"
+      "version": "0.8.9.0",
+      "commit": "35b21b24c0aa0abfeb2b70f05aff97510559289e",
+      "sha256": "3f0269730e75719e493d305bf2f61f926941be55d0b6b0568c17db04f2538168"
     },
     "SentinelProfiles": {
       "repository": "SentinelProfiles",

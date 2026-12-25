@@ -34,6 +34,9 @@ class ReplayTests(unittest.TestCase):
                 if name != "SentinelCore":
                     self.assertIn("--locked-mode", steps)
                     self.assertRegex(steps, r"Validate-Package|package\.py check")
+        classy = tool.recipe("ClassySentinel")
+        self.assertLess(classy.index("dotnet build ClassySentinel.csproj -c Release --no-restore"),
+                        classy.index("dotnet run --project tests/ClassySentinel.UiTests/ClassySentinel.UiTests.csproj -c Release"))
         self.assertIn("python Crafting/build.py", tool.recipe("SentinelWorkshop"))
         self.assertIn("-- --ui", "\n".join(tool.recipe("SentinelInventory")))
         self.assertIn("relay/tests/Loopback", "\n".join(tool.recipe("SentinelDuo")))

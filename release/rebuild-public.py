@@ -143,6 +143,7 @@ def recipe(name):
         "SentinelHub": ["tests/SentinelHub.Tests.csproj"]
     }
     ui = {"SRankSentinel": "SRankSentinel.UiTests", "SentinelHUD": "tests/SentinelHUD.UI.Tests",
+          "ClassySentinel": "tests/ClassySentinel.UiTests",
           "SentinelHub": "tests/UiTests/SentinelHub.UiTests.csproj"}
 
     def run_test(path):

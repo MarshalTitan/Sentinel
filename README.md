@@ -2,7 +2,7 @@
 
 This repository is the permanent public catalog for independently versioned Sentinel plugins.
 
-[Source audit and current packages](docs/SOURCE_AUDIT.md) · [Rebuild from a public tag](docs/REBUILD_PUBLIC.md) · [Public source and build policy](docs/PUBLIC_SOURCE.md) · [Release versions](RELEASE_PROCESS.md) · [Installer artwork](docs/OBSIDIAN_ICONS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
+[Leves, leveling and Workshop setup](docs/LEVES_AND_WORKSHOP.md) · [Source audit and current packages](docs/SOURCE_AUDIT.md) · [Rebuild from a public tag](docs/REBUILD_PUBLIC.md) · [Public source and build policy](docs/PUBLIC_SOURCE.md) · [Release versions](RELEASE_PROCESS.md) · [Installer artwork](docs/OBSIDIAN_ICONS.md) · [Shared design](docs/NAVIGATION_POLISH.md) · [In-game checks](TEST_MATRIX.md)
 
 Add this URL under **Dalamud Settings → Experimental → Custom Plugin Repositories**:
 

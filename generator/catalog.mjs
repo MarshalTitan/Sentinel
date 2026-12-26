@@ -1,3 +1,4 @@
+import { verifyLeveRelease } from "./leve-release.mjs";
 import { verifyNavigationRelease } from "./navigation-release.mjs";
 import { verifyPlanningRelease } from "./planning-release.mjs";
 import { verifyHubPackage } from "./hub.mjs";
@@ -320,6 +321,8 @@ export function inspectPluginZip(bytes, entry, packageInfo, icon) {
     verifyHubPackage(entry, manifest, extractZipEntry(bytes, files.get(entry.InternalName + ".dll")),
       extractZipEntry(bytes, files.get("SentinelCore.dll")));
     verifyNavigationRelease(entry.InternalName, packageInfo.version, name =>
+      files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);
+    verifyLeveRelease(entry.InternalName, packageInfo.version, name =>
       files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);
     verifyPlanningRelease(entry.InternalName, packageInfo.version, bytes, name =>
       files.has(name) ? extractZipEntry(bytes, files.get(name)) : undefined);

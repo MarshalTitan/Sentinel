@@ -327,4 +327,28 @@ Check("only interrupted workflows may resume after the scheduled start window",p
     Decide(paused,reserved:true).Action=="" && Decide(paused).Action=="Resume");
 coordination.Clear();
 Check("a monitoring reset cannot resume a manually paused queue",Decide(paused).Action=="");
+var supervisor=leves with {Phase="Waiting",CanStart=false,CanPause=true,Dependency=craft.Id};
+var worker=running with {Dependency=leves.Id};
+List<ActivitySlot> pair=[supervisor,worker with {CanPause=false}];
+var linkedOwner=Coordination.LinkBatch(pair,craft.Id);
+Check("linked production respects Workshop synthesis boundary",linkedOwner==leves.Id && pair.Count==1 &&
+    Decide(pair.Single(),reserved:true,owner:linkedOwner).Action=="");
+pair=[supervisor,worker];
+linkedOwner=Coordination.LinkBatch(pair,craft.Id);
+var suspendLinked=Decide(pair.Single(),reserved:true,owner:linkedOwner);
+Check("pause only the linked Leves supervisor",suspendLinked.Action=="Pause" && suspendLinked.Id==leves.Id);
+coordination.Record(suspendLinked,true);
+pair=[supervisor with {Phase="Paused",CanResume=true,CanPause=false},worker with {Phase="Paused",CanPause=false}];
+linkedOwner=Coordination.LinkBatch(pair,"");
+Check("linked resume returns through the Leves receipt",Decide(pair.Single(),owner:linkedOwner) is {Id:"SentinelLeves",Action:"Resume"});
+pair=[worker];
+Check("unselected Leves order cannot be interrupted through Workshop",Coordination.LinkBatch(pair,craft.Id)==craft.Id && pair.Count==0);
+pair=[supervisor,running];
+Check("independent Workshop orders retain ownership",Coordination.LinkBatch(pair,craft.Id)==craft.Id && pair.Count==2);
+var grant=now.AddMinutes(17);
+Check("cap forecast handles partial and complete grants",Agenda.AllowanceCap(97,grant.ToUnixTimeSeconds(),now)==grant &&
+    Agenda.AllowanceCap(96,grant.ToUnixTimeSeconds(),now)==grant.AddHours(12) &&
+    Agenda.AllowanceCap(100,0,now)==now);
+Check("no forecast from unknown or stale allowances",Agenda.AllowanceCap(-1,grant.ToUnixTimeSeconds(),now)==null &&
+    Agenda.AllowanceCap(50,0,now)==null && Agenda.AllowanceCap(80,long.MaxValue,now)==null);
 Console.WriteLine($"Passed {checks} deterministic scheduling checks. No live duties were started.");

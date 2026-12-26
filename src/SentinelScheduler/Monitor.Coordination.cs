@@ -88,18 +88,24 @@ internal sealed partial class Monitor
         slots.Clear();
         foreach (var (id, name) in CoordinationSettings.Supported)
         {
-            if (!options.Priorities.TryGetValue(id, out var priority) || WorkflowPort.Read(pi, id) is not { } state) continue;
+            bool enabled = options.Priorities.TryGetValue(id, out var priority);
+            // A selected Leves queue may be waiting for its own Workshop batch.
+            // Read the child only to enforce its pause boundaries, never to start it.
+            bool checkBatch = id == "SentinelWorkshop" && slots.Any(s => s.Id == "SentinelLeves" && s.Dependency == id);
+            if (!enabled && !checkBatch) continue;
+            if (WorkflowPort.Read(pi, id) is not { } state || (!enabled && state.Dependency != "SentinelLeves")) continue;
             var due = options.CalendarOnly && state.Phase == "Idle" ? agenda?.DueQueue(id, Now) : null;
             slots.Add(new(id, name, due?.Priority ?? Math.Clamp(priority, 1, 5), state.Phase, state.CanStart,
                 state.CanPause, state.CanResume, id == "SentinelWorkshop" &&
-                state.Step.StartsWith("Repair", StringComparison.OrdinalIgnoreCase), due));
+                state.Step.StartsWith("Repair", StringComparison.OrdinalIgnoreCase), due, state.Dependency));
         }
         var train = options.ReserveForTrain ? WorkflowPort.Read(pi, "SentinelTrain") : null;
         trainSeconds = train?.Phase == "Waiting" ? train.RemainingSeconds : -1;
         var safe = Client == ClientActivity.Clear && client.Ready(false)
             && (!Fishing.Enabled || Fishing.Activity == ProviderActivity.Idle);
         if (Now < nextRequest) return;
-        var decision = coordinator.Choose(options, slots, safe, SentinelActivityLease.CurrentOwner,
+        string controller = Coordination.LinkBatch(slots, SentinelActivityLease.CurrentOwner);
+        var decision = coordinator.Choose(options, slots, safe, controller,
             Plan.Selected != null, (Plan.PvpCutoff - Now)?.TotalMinutes ?? double.MaxValue,
             trainSeconds, train?.Phase is "Running" or "Stopping");
         CoordinationStatus = decision.Status;

@@ -111,6 +111,16 @@ public sealed class Agenda
     public static bool Queue(string id) => id is "SentinelLeves" or "SentinelWorkshop";
     public static bool Eligible(Appointment a) => a.Activity.RowId == 0 && Queue(a.Activity.Plugin);
 
+    // The game grants three allowances every twelve hours. A missing clock
+    // reading cannot establish a deadline and must never authorize a start.
+    public static DateTimeOffset? AllowanceCap(int balance,long next,DateTimeOffset now)
+    {
+        if (balance is < 0 or > 100) return null;
+        if (balance == 100) return now;
+        if (next <= now.ToUnixTimeSeconds() || next > now.AddHours(12).ToUnixTimeSeconds()) return null;
+        return DateTimeOffset.FromUnixTimeSeconds(next).AddHours(12*((99-balance)/3));
+    }
+
     public Appointment? DueQueue(string plugin, DateTimeOffset now) =>
         Items.Where(i => i.Launch && Eligible(i) && i.Activity.Plugin == plugin &&
             i.Due <= now && now < i.Due.AddMinutes(i.Activity.Minutes) &&

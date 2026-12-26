@@ -13,6 +13,35 @@ public sealed partial class Plugin
     private ICallGateProvider<string,bool>? planPort;
     private ICallGateProvider<string,bool>? drawHubPort;
     private ulong owner;
+    private DateTimeOffset nextAllowanceCheck;
+    private bool capAnnounced;
+
+    private void CheckAllowances(DateTimeOffset now,Agenda book)
+    {
+        if (now < nextAllowanceCheck) return;
+        nextAllowanceCheck=now.AddSeconds(30);
+        window.AllowanceTip="";
+        try
+        {
+            var port=pluginInterface.GetIpcSubscriber<string>("Sentinel.SentinelLeves.Live.v1");
+            if (!port.HasFunction || port.InvokeFunc() is not {Length:>1 and <=32768} json) return;
+            using var doc=JsonDocument.Parse(json);
+            var data=doc.RootElement;
+            if (!data.TryGetProperty("Allowances",out var count) || !count.TryGetInt32(out int balance) ||
+                !data.TryGetProperty("NextAllowance",out var next) || !next.TryGetInt64(out long tick) ||
+                Agenda.AllowanceCap(balance,tick,now) is not {} cap) return;
+            string deadline=balance>=100?"At the allowance cap.":$"Estimated cap {cap.ToLocalTime():ddd MMM dd HH:mm}.";
+            bool soon=cap<=now.AddHours(12);
+            window.AllowanceTip=$"Leves · {balance}/100. {deadline}"+(soon?" Review your queue and reserve before the next grant.":"");
+            if (!soon) capAnnounced=false;
+            else if (!capAnnounced && book.Alerts && monitor.Mode==MonitorMode.Monitoring)
+            {
+                capAnnounced=true;
+                announce(window.AllowanceTip);
+            }
+        }
+        catch { /* Leves is optional. Never infer a balance when its data is unavailable. */ }
+    }
     private string? calendarPath;
     private readonly HashSet<(Guid,long)> announced=[];
     private readonly PlanningPort planning;
@@ -104,7 +133,7 @@ public sealed partial class Plugin
     {
         if(owner!=character)
         {
-            owner=character;calendarPath=null;announced.Clear();window.SetCalendar(null);
+            owner=character;calendarPath=null;nextAllowanceCheck=default;capAnnounced=false;announced.Clear();window.SetCalendar(null);
             if(character==0)return;
             try
             {
@@ -120,6 +149,9 @@ public sealed partial class Plugin
             window.RequestDuo=false;
             window.CalendarError=AddDuo()?"Added a private Duo reminder.":"Check availability, mutual plan approval and duplicates.";
         }
+        if (configuration.Coordination.Priorities.ContainsKey("SentinelLeves") || book.Items.Any(a=>a.Activity.Plugin=="SentinelLeves"))
+            CheckAllowances(now,book);
+        else window.AllowanceTip="";
         if (book.AdvanceQueues(now,window.Timer)) SaveCalendar();
         window.Recalculate(now);
         if (!book.Alerts || monitor.Mode!=MonitorMode.Monitoring) return;
@@ -141,7 +173,7 @@ internal sealed partial class SchedulerWindow
     internal Action? Report;
     internal Slot[] Slots=[];
     internal bool CalendarChanged;
-    internal string CalendarError="";
+    internal string CalendarError="", AllowanceTip="";
     private Guid dragging, timing;
     internal Guid Timer => timing;
     internal bool CalendarBusy => timing!=Guid.Empty || dragging!=Guid.Empty;
@@ -170,7 +202,7 @@ internal sealed partial class SchedulerWindow
     private bool week=true;
     internal void SetCalendar(Agenda? book)
     {
-        RequestDuo=false;dragging=timing=default;CalendarError="";Slots=[];Book=book;CalendarChanged=true;
+        RequestDuo=false;dragging=timing=default;CalendarError=AllowanceTip="";Slots=[];Book=book;CalendarChanged=true;
     }
     internal void Recalculate(DateTimeOffset now)
     {
@@ -188,6 +220,7 @@ internal sealed partial class SchedulerWindow
         if(CalendarError.Length>0) ImGui.TextWrapped(CalendarError);
         if(Book is not {} book){ImGui.TextWrapped("Log in to see your calendar.");return;}
         if(CalendarChanged)Recalculate(monitor.Now);
+        if(AllowanceTip.Length>0) ImGui.TextWrapped(AllowanceTip);
         ImGui.TextWrapped("Local time · drag an activity to a day or another start time. Calendar entries default to reminders. Fishing buffers stay protected. Duties continue until you finish.");
         ImGui.TextWrapped("Future repeats are estimates until the previous reminder is completed. They reserve time in the preview and do not send alerts.");
         var options=config.Coordination;

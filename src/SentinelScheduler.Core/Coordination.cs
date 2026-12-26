@@ -21,7 +21,7 @@ public sealed class CoordinationSettings
 }
 
 public sealed record ActivitySlot(string Id, string Name, int Priority, string Phase,
-    bool CanStart, bool CanPause, bool CanResume, bool RepairHold = false, Appointment? Scheduled = null);
+    bool CanStart, bool CanPause, bool CanResume, bool RepairHold = false, Appointment? Scheduled = null, string Dependency = "");
 public sealed record Dispatch(string Status, string Id = "", string Action = "");
 
 // Only a successful pause grants permission to resume. Nothing is persisted across
@@ -50,6 +50,28 @@ public sealed class Coordination
             following = null;
         }
         if (decision.Action is "Start" or "Resume") following = decision.Id;
+    }
+
+    // Leves owns the batch receipt. Pausing Workshop directly would bypass
+    // Leves' continuation and could leave its queue waiting on a suspended order.
+    // This projection changes only the local decision. Never modify either lease.
+    public static string LinkBatch(List<ActivitySlot> slots, string owner)
+    {
+        const string parent = "SentinelLeves", child = "SentinelWorkshop";
+        var worker = slots.Find(s => s.Id == child && s.Dependency == parent);
+        if (worker == null) return owner;
+        slots.Remove(worker);
+        int index = slots.FindIndex(s => s.Id == parent && s.Dependency == child);
+        if (index < 0) return owner;
+        var supervisor = slots[index];
+        bool active = worker.Phase is "Running" or "Waiting";
+        slots[index] = supervisor with {
+            CanPause = supervisor.CanPause && active && worker.CanPause,
+            CanResume = supervisor.CanResume && worker.Phase is "Paused" or "Idle",
+            RepairHold = worker.RepairHold || worker.Phase == "Stopping",
+            Phase = active && supervisor.Phase == "Waiting" ? "Running" : supervisor.Phase
+        };
+        return owner == child && active ? parent : owner;
     }
 
     public Dispatch Choose(CoordinationSettings options, IReadOnlyList<ActivitySlot> slots,

@@ -4,9 +4,9 @@
     "SRankSentinel": {
       "repository": "SRankSentinel",
       "branch": "main",
-      "version": "0.8.4.0",
-      "commit": "fd1047d7f3e0f827e38444e278dd5be9ebb43d6e",
-      "sha256": "e27a0614206846555ea0b017b3b45de27025120eb296800220454ae8c5937a8f"
+      "version": "0.8.4.1",
+      "commit": "a2a746442aa073d6180efe91a89eadca6ee592ad",
+      "sha256": "bb15cd9d4a01f7d725670cb66d31ab8e6f135dc572a84fb16e68c96fa711d82d"
     },
     "ClassySentinel": {
       "repository": "ClassySentinel",
@@ -39,23 +39,23 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.20.0.0",
-      "commit": "751669411d51b5d1e84c7d0ad6fd53aaad7c2390",
-      "sha256": "fbe1552638e97a22049fbbd9ef19b48e520044f356c24b859fb8d2eac411d475"
+      "version": "0.20.0.1",
+      "commit": "2674b927e4b71e357d319fbffce2b0fc6c81d5a4",
+      "sha256": "08e21e94dad8bc50ff5fa4e06aad7db82916d1b8199da05ff94ad4f92dcacc91"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
       "branch": "main",
-      "version": "0.1.1.0",
-      "commit": "911fc7a572dc47eb05b38731e38df0b649ece4c3",
-      "sha256": "6cc4051d7805e0e78a4d6c51d357172a1e313d0a92cefcb14a2b12435a9084a8"
+      "version": "0.1.1.1",
+      "commit": "ec497a32c5e7d2f15efd4e9d1127d5c54554a8b2",
+      "sha256": "b8c49e55fa821db2550d2b8273e2a57b120364b90eb2056277f5cd4aecffaaf7"
     },
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.2.2.0",
-      "commit": "e922da411802b6926967f4baaaba8999deb32b0e",
-      "sha256": "5c2acded71ff13c3fb55b0fdeaf9092e5d0b83d0e3ab3fb837832a7e28504aaf"
+      "version": "0.2.2.1",
+      "commit": "c41d8a482c876c01f77af4dc09652e9477323de9",
+      "sha256": "f3044db8fc39f2dd7706e6d4044942803ec27b77e1486fc3a10c2f3c498db120"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
@@ -67,9 +67,9 @@
     "SentinelRewind": {
       "repository": "SentinelRewind",
       "branch": "main",
-      "version": "0.5.0.0",
-      "commit": "9659f49f5195ec6bf1d2b172bf73fc71e82aa675",
-      "sha256": "91cb626c110c6ed910c0d99f7178b70c16a8a9f1489f2518f8c7ceee10a3ff80"
+      "version": "0.5.0.1",
+      "commit": "33b9c34d756b389aff8748e4d9d71fd2cdbe9bcd",
+      "sha256": "559df23eccc122e6fa900815999c3e268007c610160b0fb2bc3075ae96ef3c32"
     },
     "SentinelDuo": {
       "repository": "SentinelDuo",
@@ -130,30 +130,30 @@
     "SentinelAtlas": {
       "repository": "SentinelAtlas",
       "branch": "main",
-      "version": "0.1.2.0",
-      "commit": "a1ebaf194911b34bebf091dd09209b9407e537ba",
-      "sha256": "e8fb276fa3e450d1dab9dcd6896d9f15f38bd03af25d2dc57395a986e991168d"
+      "version": "0.1.2.1",
+      "commit": "ce8317383676873d5ac7521a6b73090bf73a7965",
+      "sha256": "a105d9c15efb06312c4d6c2a5bc00d2b60fc1fb545aeea7a61df90827f75fef7"
     },
     "SentinelExchange": {
       "repository": "SentinelExchange",
       "branch": "main",
-      "version": "0.2.0.2",
-      "commit": "84905d4dde30eb5fb26c67f85f4a783fe2d1e249",
-      "sha256": "cd7a6047fc18c02c021610d4449defe9977f4aaf28e4bf5e0d82c91ae2171c81"
+      "version": "0.2.0.3",
+      "commit": "4c4bac2e12702a68e9f8371c9265e5563e974834",
+      "sha256": "b3e65e32456bc1db0fc816ec624078bbd3b46cab49a7ee55a35c7b415b0c6dd5"
     },
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.2.1.0",
-      "commit": "837b7b7990c1aac4a5a8b2f70ac3c29f19064251",
-      "sha256": "84812f2f03a47852e59e9747c0040e1c416637ba5ec275ea227535cd2970bddd"
+      "version": "0.2.1.1",
+      "commit": "d634ea54f54f9b0e1504fd07b3abff76c649b33d",
+      "sha256": "4379a3f6579dba8e01ac91d103b3daa346c2bb10957506b62104c054ceb9704b"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",
       "branch": "main",
-      "version": "0.2.1.0",
-      "commit": "027b85c5e45cd6a6cef1d2d651ea4acee62f4a37",
-      "sha256": "42a3686d7da91dfe0f79c7f5359d77721a405111418efbb8130450f0714ee25a"
+      "version": "0.2.1.1",
+      "commit": "60b79110d6af44dc4ef67c85b0b8e92e5913bc1a",
+      "sha256": "f53c0beb381a3f2ab2c94a9e707d3f3602cc8e0cc543da91fb5df15f3100f751"
     },
     "SentinelPrism": {
       "repository": "SentinelPrism",

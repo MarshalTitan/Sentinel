@@ -94,7 +94,8 @@
     },
     "SentinelHub:0.20.0.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-26T02:15:39.628Z"
     },
     "SentinelTrain:0.1.1.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",

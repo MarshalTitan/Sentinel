@@ -1,3 +1,4 @@
+using Agenda = SentinelScheduler.Core.Agenda;
 using Dalamud.Plugin;
 using SentinelCore;
 using SentinelCore.Diagnostics;

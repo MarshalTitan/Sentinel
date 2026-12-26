@@ -93,6 +93,7 @@ foreach (var location in new FileInfo?[] { new(install), null })
         throw new Exception("Expected the window IPC to return unavailable before the first observation.");
     if (location != null && (draw == null || draw("calendar") || draw("priorities") || draw("unexpected")))
         throw new Exception("Hub controls should be registered but unavailable before login.");
+    if (location != null) HubFrameChecks.Run(window,context,saved);
     plugin.Dispose();
     if (draw != null) throw new Exception("Hub IPC leaked after shutdown.");
     if (readWindow != null) throw new Exception("Window IPC leaked after shutdown.");

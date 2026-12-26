@@ -131,6 +131,26 @@
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
       "status": "sent",
       "sentAt": "2026-12-26T02:15:53.486Z"
+    },
+    "SentinelHub:0.21.0.0": {
+      "commit": "30278575f272d3925ae8591919e2c364661036e3",
+      "status": "queued"
+    },
+    "SentinelScheduler:0.1.4.0": {
+      "commit": "30278575f272d3925ae8591919e2c364661036e3",
+      "status": "queued"
+    },
+    "SentinelRewind:0.6.0.0": {
+      "commit": "30278575f272d3925ae8591919e2c364661036e3",
+      "status": "queued"
+    },
+    "SentinelGoals:0.2.4.0": {
+      "commit": "30278575f272d3925ae8591919e2c364661036e3",
+      "status": "queued"
+    },
+    "SentinelWorkshop:0.3.0.0": {
+      "commit": "30278575f272d3925ae8591919e2c364661036e3",
+      "status": "queued"
     }
   }
 }

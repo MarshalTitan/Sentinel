@@ -129,7 +129,8 @@
     },
     "SentinelAzure:0.2.1.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-26T02:15:53.486Z"
     }
   }
 }

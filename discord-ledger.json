@@ -94,7 +94,7 @@
     },
     "SentinelHub:0.20.0.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelTrain:0.1.1.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",

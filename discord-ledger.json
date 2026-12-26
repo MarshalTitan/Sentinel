@@ -89,7 +89,7 @@
     },
     "SRankSentinel:0.8.4.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelHub:0.20.0.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",

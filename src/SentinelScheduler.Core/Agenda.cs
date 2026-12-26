@@ -4,7 +4,12 @@ using System.Text.Json.Serialization;
 namespace SentinelScheduler.Core;
 
 public sealed record Approved(string Plugin, int Minutes, uint RowId = 0);
-public sealed record Appointment(Guid Id, Approved Activity, DateTimeOffset Due, int Interval = 0, int Priority = 3);
+public sealed record Appointment(Guid Id, Approved Activity, DateTimeOffset Due, int Interval = 0, int Priority = 3)
+{
+    // Only locally edited appointments can opt in. Plan imports accept Approved[] only.
+    public bool Launch { get; init; }
+    public long Attempted { get; init; }
+}
 public sealed record Slot(Appointment Item, DateTimeOffset Requested, DateTimeOffset Starts, DateTimeOffset Ends, bool Reserved, int Gap)
 {
     public bool Preview { get; init; }
@@ -101,6 +106,44 @@ public sealed class Agenda
         }
         if (next <= now) next = Shift(next,item.Interval);
         return item with { Due = next };
+    }
+
+    public static bool Queue(string id) => id is "SentinelLeves" or "SentinelWorkshop";
+    public static bool Eligible(Appointment a) => a.Activity.RowId == 0 && Queue(a.Activity.Plugin);
+
+    public Appointment? DueQueue(string plugin, DateTimeOffset now) =>
+        Items.Where(i => i.Launch && Eligible(i) && i.Activity.Plugin == plugin &&
+            i.Due <= now && now < i.Due.AddMinutes(i.Activity.Minutes) &&
+            i.Attempted < i.Due.ToUnixTimeSeconds())
+        .OrderBy(i => i.Priority).ThenBy(i => i.Due).FirstOrDefault();
+
+    // Do not manufacture a completion sample. Missed launch windows expire even
+    // during logout, while reminder-only entries keep their outstanding occurrence.
+    public bool AdvanceQueues(DateTimeOffset now, Guid timer)
+    {
+        bool changed = false;
+        for (int i = 0; i < Items.Count; ++i)
+        {
+            var a = Items[i];
+            if (!a.Launch || a.Interval == 0 || a.Id == timer || !Eligible(a) ||
+                a.Due.AddMinutes(a.Activity.Minutes) > now) continue;
+            Items[i] = Next(a, now.AddMinutes(-a.Activity.Minutes));
+            changed = true;
+        }
+        return changed;
+    }
+
+    // Persist BEFORE asking an optional IPC provider. A declined request or lost
+    // reply consumes this occurrence. A write failure must never trigger a start.
+    public bool Reserve(Appointment a, DateTimeOffset now, Func<bool> persist)
+    {
+        int index = Items.IndexOf(a);
+        if (index < 0 || DueQueue(a.Activity.Plugin, now) != a) return false;
+        Items[index] = a with { Attempted = a.Due.ToUnixTimeSeconds() };
+        try { if (persist()) return true; }
+        catch (Exception) { }
+        Items[index] = a;
+        return false;
     }
 
     private IEnumerable<(Appointment Item, bool Preview)> Occurrences(DateTimeOffset now, bool previewWeek)

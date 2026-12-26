@@ -4,6 +4,7 @@ public sealed class CoordinationSettings
 {
     // An empty allowlist is the default for both upgrades and fresh installs.
     public bool Enabled { get; set; }
+    public bool CalendarOnly { get; set; }
     public bool AllowInterruptions { get; set; }
     public bool ResumeInterrupted { get; set; } = true;
     public bool ReserveForTrain { get; set; } = true;
@@ -20,11 +21,11 @@ public sealed class CoordinationSettings
 }
 
 public sealed record ActivitySlot(string Id, string Name, int Priority, string Phase,
-    bool CanStart, bool CanPause, bool CanResume, bool RepairHold = false);
+    bool CanStart, bool CanPause, bool CanResume, bool RepairHold = false, Appointment? Scheduled = null);
 public sealed record Dispatch(string Status, string Id = "", string Action = "");
 
 // Only a successful pause grants permission to resume. Nothing is persisted across
-// monitor sessions or characters, and a started queue cannot be restarted on completion.
+// monitor sessions or characters, and a new start needs an unused session or a fresh scheduled slot.
 public sealed class Coordination
 {
     private readonly HashSet<string> used = [];
@@ -73,7 +74,10 @@ public sealed class Coordination
         var gap = PlanningSettings.ClampMinutes(options.MinimumGapMinutes);
         bool shortGap = minutesUntilFishing < gap ||
             (options.ReserveForTrain && trainSeconds >= 0 && trainSeconds < lead + gap * 60);
-        var next = slots.Where(s => (s.CanStart && s.Phase == "Idle" && !used.Contains(s.Id))
+        var next = slots.Where(s => (s.CanStart && s.Phase == "Idle" &&
+                (options.CalendarOnly && Agenda.Queue(s.Id)
+                    ? s.Scheduled is { Launch: true } a && Agenda.Eligible(a) && a.Activity.Plugin == s.Id
+                    : !used.Contains(s.Id)))
                 || (s.CanResume && s.Phase == "Paused" && options.ResumeInterrupted && interrupted.Contains(s.Id)))
             .OrderBy(s => s.Priority).ThenBy(s => interrupted.Contains(s.Id) ? 0 : 1).FirstOrDefault();
         if (work != null)

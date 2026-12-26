@@ -24,6 +24,7 @@ foreach (var location in new FileInfo?[] { new(install), null })
 {
     var messages = new List<string>();
     Func<int>? readWindow = null;
+    Func<string,bool>? draw = null;
     var configType = asm.GetType("SentinelScheduler.Configuration", true)!;
     var saved = Activator.CreateInstance(configType)!;
     var theme = configType.GetProperty("Theme")!;
@@ -55,6 +56,13 @@ foreach (var location in new FileInfo?[] { new(install), null })
                 if (method.Name == "UnregisterFunc") readWindow = null;
                 return null;
             }),
+        "GetIpcProvider" when location != null && Equals(a![0], "Sentinel.SentinelScheduler.DrawHub.v1")
+            => HostProxy.Create(m.ReturnType, (method, argv) =>
+            {
+                if (method.Name == "RegisterFunc") draw = (Func<string,bool>)argv![0]!;
+                if (method.Name == "UnregisterFunc") draw = null;
+                return null;
+            }),
         "GetIpcProvider" => throw new InvalidOperationException("IPC unavailable in the fallback fixture"),
         "GetIpcSubscriber" => HostProxy.Create(m.ReturnType,(method,argv) => throw new InvalidOperationException("No published plugin status in this fixture")),
         _ => null
@@ -83,7 +91,10 @@ foreach (var location in new FileInfo?[] { new(install), null })
         throw new Exception("Startup changed the theme or saved text scale.");
     if (location != null && readWindow?.Invoke() != -1)
         throw new Exception("Expected the window IPC to return unavailable before the first observation.");
+    if (location != null && (draw == null || draw("calendar") || draw("priorities") || draw("unexpected")))
+        throw new Exception("Hub controls should be registered but unavailable before login.");
     plugin.Dispose();
+    if (draw != null) throw new Exception("Hub IPC leaked after shutdown.");
     if (readWindow != null) throw new Exception("Window IPC leaked after shutdown.");
     if (!messages.SequenceEqual(new[]{"AddHandler /sscheduler","framework subscribed","framework released","RemoveHandler /sscheduler"}))
         throw new Exception("Unexpected startup/shutdown events: " + string.Join(", ", messages));

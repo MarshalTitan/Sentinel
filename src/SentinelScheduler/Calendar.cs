@@ -11,6 +11,7 @@ namespace SentinelScheduler;
 public sealed partial class Plugin
 {
     private ICallGateProvider<string,bool>? planPort;
+    private ICallGateProvider<string,bool>? drawHubPort;
     private ulong owner;
     private string? calendarPath;
     private readonly HashSet<(Guid,long)> announced=[];
@@ -66,6 +67,13 @@ public sealed partial class Plugin
     {
         try
         {
+            var draw = pluginInterface.GetIpcProvider<string,bool>("Sentinel.SentinelScheduler.DrawHub.v1");
+            draw.RegisterFunc(section => Local() && window.DrawHub(section));
+            drawHubPort = draw;
+        }
+        catch {signals.Emit(SignalKind.DependencyFailed);}
+        try
+        {
             planPort=pluginInterface.GetIpcProvider<string,bool>("Sentinel.SentinelScheduler.Plan.v1");
             planPort.RegisterFunc(json=>
             {
@@ -112,6 +120,7 @@ public sealed partial class Plugin
             window.RequestDuo=false;
             window.CalendarError=AddDuo()?"Added a private Duo reminder.":"Check availability, mutual plan approval and duplicates.";
         }
+        if (book.AdvanceQueues(now,window.Timer)) SaveCalendar();
         window.Recalculate(now);
         if (!book.Alerts || monitor.Mode!=MonitorMode.Monitoring) return;
         foreach(var row in window.Slots)
@@ -134,6 +143,28 @@ internal sealed partial class SchedulerWindow
     internal bool CalendarChanged;
     internal string CalendarError="";
     private Guid dragging, timing;
+    internal Guid Timer => timing;
+    internal bool CalendarBusy => timing!=Guid.Empty || dragging!=Guid.Empty;
+    private bool inHub, priorities;
+    internal unsafe bool DrawHub(string section)
+    {
+        if (inHub || Book == null || section is not ("" or "calendar" or "priorities")) return false;
+        var context=ImGui.GetCurrentContext();
+        if(context.Handle==null || context.CurrentWindowStack.Size<2) return false;
+        inHub=true;
+        try
+        {
+            if(section.Length>0) priorities=section=="priorities";
+            Value("Scheduler",monitor.Mode.ToString());
+            MonitorControls(monitor.Mode,monitor.Mode==MonitorMode.Monitoring);
+            if(ImGui.SmallButton(priorities?"Calendar":"Priorities")) priorities=!priorities;
+            ImGui.Separator();
+            if(priorities) DrawPriorities();
+            else CalendarPage();
+            return true;
+        }
+        finally {inHub=false;}
+    }
     private DateTimeOffset beganAt;
     private int plugin,minute,hour=18,duration=30,repeat,priority=3,day;
     private bool week=true;
@@ -157,8 +188,12 @@ internal sealed partial class SchedulerWindow
         if(CalendarError.Length>0) ImGui.TextWrapped(CalendarError);
         if(Book is not {} book){ImGui.TextWrapped("Log in to see your calendar.");return;}
         if(CalendarChanged)Recalculate(monitor.Now);
-        ImGui.TextWrapped("Local time · drag an activity to a day or another start time. Calendar entries are reminders only. Fishing buffers stay protected. Duties continue until you finish.");
+        ImGui.TextWrapped("Local time · drag an activity to a day or another start time. Calendar entries default to reminders. Fishing buffers stay protected. Duties continue until you finish.");
         ImGui.TextWrapped("Future repeats are estimates until the previous reminder is completed. They reserve time in the preview and do not send alerts.");
+        var options=config.Coordination;
+        ImGui.TextWrapped(options.Enabled && options.CalendarOnly
+            ? "Queue starts use the requested time and duration, even when the preview moves. A marked slot requests the current plugin queue once while monitoring. Expired windows are skipped. A decline consumes that slot."
+            : "For timed starts, enable coordination, require calendar slots and select Leves or Workshop in Priorities. Mark individual calendar entries here.");
         ImGui.SetNextItemWidth(220*UiScale);
         ImGui.Combo("Activity",ref plugin,Agenda.Plugins,Agenda.Plugins.Length);
         string id=Agenda.Plugins[plugin];
@@ -197,7 +232,7 @@ internal sealed partial class SchedulerWindow
             ImGui.Button($"{date:ddd MMM dd} · drop here##day{d}",new(-1,0));
             if(drop && grabbed!=null && ImGui.IsItemHovered())
             {
-                book.Items[book.Items.IndexOf(grabbed)]=grabbed with {Due=Agenda.Shift(grabbed.Due,(date-grabbed.Due.LocalDateTime.Date).Days)};
+                book.Items[book.Items.IndexOf(grabbed)]=grabbed with {Launch=false,Due=Agenda.Shift(grabbed.Due,(date-grabbed.Due.LocalDateTime.Date).Days)};
                 Edited();dragging=default;return;
             }
             foreach(var fish in monitor.Plan.Schedule.Where(x=>x.IsPending && x.PrepareAt.LocalDateTime.Date==date))
@@ -224,11 +259,34 @@ internal sealed partial class SchedulerWindow
                     if(ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left) && !active)dragging=a.Id;
                     if(drop && grabbed!=null && !active && grabbed.Id!=a.Id && ImGui.IsItemHovered())
                     {
-                        book.Items[book.Items.IndexOf(grabbed)]=grabbed with {Due=a.Due};
-                        book.Items[book.Items.IndexOf(a)]=a with {Due=grabbed.Due};
+                        book.Items[book.Items.IndexOf(grabbed)]=grabbed with {Launch=false,Due=a.Due};
+                        book.Items[book.Items.IndexOf(a)]=a with {Launch=false,Due=grabbed.Due};
                         Edited();dragging=default;return;
                     }
                     ImGui.TextWrapped($"{a.Activity.Minutes} min · priority {a.Priority} · {(a.Interval==7?"weekly":a.Interval==1?"daily":"once")} · estimated end {slot.Ends.ToLocalTime():ddd HH:mm}");
+                    if (Agenda.Eligible(a))
+                    {
+                        bool opted=options.Enabled && options.CalendarOnly && options.Priorities.ContainsKey(a.Activity.Plugin);
+                        bool launch=a.Launch;
+                        if ((opted || launch) && ImGui.Checkbox("Start configured queue for this slot and repeats",ref launch))
+                        {
+                            int index=book.Items.IndexOf(a);
+                            if (index<0) return;
+                            book.Items[index]=a with { Launch=launch };
+                            if (SaveBook?.Invoke()!=true)
+                            {
+                                book.Items[index]=a;
+                                CalendarError="Unable to save. Queue permission unchanged.";
+                            }
+                            else CalendarError="";
+                            CalendarChanged=true;
+                            return;
+                        }
+                        if (a.Launch) ImGui.TextWrapped(!opted ? "Timed starts are off in Priorities."
+                            : a.Attempted>=a.Due.ToUnixTimeSeconds() ? "Request recorded for this slot. Check the provider for its result."
+                            : monitor.Now>=a.Due.AddMinutes(a.Activity.Minutes) ? "Start window expired."
+                            : "Waiting for the requested time, monitoring and a safe handoff.");
+                    }
                     if (slot.CrossesDay) ImGui.TextWrapped("This activity no longer fits on its requested day.");
                     if(slot.Moved || slot.Reserved)
                         ImGui.TextWrapped($"Conflict · {(slot.Reserved?"fishing buffer":"delay or overlap")} · revised start {slot.Starts.ToLocalTime():ddd HH:mm}");

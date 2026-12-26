@@ -61,7 +61,7 @@ internal sealed partial class Monitor
     }
 
     // Called from the framework tick only, never from UI drawing or a reciprocal IPC callback.
-    public void Coordinate(IDalamudPluginInterface pi, ulong character)
+    public void Coordinate(IDalamudPluginInterface pi, ulong character, Agenda? agenda, Func<bool> save)
     {
         if (session != 0 && (character != session || Client == ClientActivity.Offline))
         {
@@ -88,9 +88,10 @@ internal sealed partial class Monitor
         foreach (var (id, name) in CoordinationSettings.Supported)
         {
             if (!options.Priorities.TryGetValue(id, out var priority) || WorkflowPort.Read(pi, id) is not { } state) continue;
-            slots.Add(new(id, name, Math.Clamp(priority, 1, 5), state.Phase, state.CanStart,
+            var due = options.CalendarOnly && state.Phase == "Idle" ? agenda?.DueQueue(id, Now) : null;
+            slots.Add(new(id, name, due?.Priority ?? Math.Clamp(priority, 1, 5), state.Phase, state.CanStart,
                 state.CanPause, state.CanResume, id == "SentinelWorkshop" &&
-                state.Step.StartsWith("Repair", StringComparison.OrdinalIgnoreCase)));
+                state.Step.StartsWith("Repair", StringComparison.OrdinalIgnoreCase), due));
         }
         var train = options.ReserveForTrain ? WorkflowPort.Read(pi, "SentinelTrain") : null;
         trainSeconds = train?.Phase == "Waiting" ? train.RemainingSeconds : -1;
@@ -107,6 +108,16 @@ internal sealed partial class Monitor
         {
             CoordinationStatus = $"Waiting for {owner} to release navigation.";
             return;
+        }
+        if (decision.Action == "Start" && options.CalendarOnly && Agenda.Queue(decision.Id))
+        {
+            var appointment = slots.FirstOrDefault(s => s.Id == decision.Id)?.Scheduled;
+            if (agenda == null || appointment == null || !agenda.Reserve(appointment, Now, save))
+            {
+                CoordinationStatus = "Calendar unavailable. No request sent.";
+                nextRequest = Now.AddSeconds(15);
+                return;
+            }
         }
         var accepted = WorkflowPort.Request(pi, decision.Id, decision.Action);
         coordinator.Record(decision, accepted);

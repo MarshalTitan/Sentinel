@@ -279,4 +279,52 @@ Check("overrun conflicts with fishing without interrupting timer",delayed[0].Res
     delayed[0].Ends>tomorrow);
 calendar.Finish(daily,tomorrow.AddMinutes(1),null);
 Check("skip elapsed templates after delay",calendar.Items.Single().Due==Agenda.Shift(morning,2));
+var approvedQueue = new Appointment(Guid.NewGuid(),new(leves.Id,15),morning,1);
+var recurring = new Agenda {Items=[approvedQueue]};
+Check("reminders never launch by default", recurring.DueQueue(leves.Id,morning)==null);
+Check("imported plans cannot grant launch permissions",!recurring.Import("""[{"Plugin":"SentinelLeves","Minutes":5,"Launch":true}]""",morning));
+Check("only existing queues can be armed",!Agenda.Eligible(approvedQueue with {Activity=new(leves.Id,10,7)}) &&
+    !Agenda.Eligible(daily) && Agenda.Eligible(approvedQueue with {Activity=new(craft.Id,10)}));
+var armed = approvedQueue with { Launch=true };
+recurring.Items=[armed];
+Check("only current windows can start",recurring.DueQueue(leves.Id,morning.AddSeconds(-1))==null &&
+    recurring.DueQueue(leves.Id,morning)==armed && recurring.DueQueue(leves.Id,morning.AddMinutes(15))==null &&
+    recurring.DueQueue(craft.Id,morning)==null);
+choices.CalendarOnly=true;
+coordination.Clear();
+Check("calendar mode requires an armed slot",Decide(leves).Action=="" && Decide(craft).Action=="" &&
+    Decide(craft with {Scheduled=armed}).Action=="" && Decide(leves with {Scheduled=approvedQueue}).Action=="");
+var currentLaunch=leves with {Scheduled=armed};
+Check("scheduled starts honor fishing, navigation, unsafe client and train gaps",
+    Decide(currentLaunch,reserved:true).Action=="" && Decide(currentLaunch,owner:"SentinelAzure").Action=="" &&
+    Decide(currentLaunch,safe:false).Action=="" && Decide(currentLaunch,train:60).Action=="" &&
+    Decide(currentLaunch with {CanStart=false}).Action=="");
+Check("scheduled Leves can pause Workshop at a safe boundary",coordination.Choose(choices,[running,currentLaunch],true,craft.Id,false,90,-1,false).Action=="Pause");
+var fired=Decide(currentLaunch);
+Check("scheduled Leves starts when idle",fired.Action=="Start");
+Check("failed reservation prevents launch",!recurring.Reserve(armed,morning,()=>false) &&
+    !recurring.Reserve(armed,morning,()=>throw new IOException()) && recurring.DueQueue(leves.Id,morning)==armed);
+string serialized="";
+Check("persist attempt before dispatch",recurring.Reserve(armed,morning,()=>{serialized=JsonSerializer.Serialize(recurring);return true;}));
+coordination.Record(fired,false);
+recurring=JsonSerializer.Deserialize<Agenda>(serialized)!;
+Check("declined queue is not replayed after reload",recurring.DueQueue(leves.Id,morning)==null &&
+    !recurring.Reserve(armed,morning,()=>true) && Decide(leves).Action=="");
+Check("no synthetic completion while advancing",!recurring.AdvanceQueues(tomorrow,armed.Id) &&
+    recurring.AdvanceQueues(tomorrow,Guid.Empty) && recurring.Completed.Count==0);
+Check("fresh repeat can legitimately start",recurring.DueQueue(leves.Id,tomorrow) is {} tomorrowSlot &&
+    Decide(leves with {Scheduled=tomorrowSlot}).Action=="Start");
+var skipped=Agenda.Shift(morning,70);
+recurring.Items=[armed with {Interval=7},weekly];
+Check("long overdue armed repeats skip expired slots without advancing reminders",recurring.AdvanceQueues(skipped.AddMinutes(10),Guid.Empty) &&
+    recurring.DueQueue(leves.Id,skipped.AddMinutes(10))?.Due==skipped && recurring.Items.Contains(weekly));
+Check("the next weekly occurrence keeps local wall time",recurring.AdvanceQueues(skipped.AddMinutes(15),Guid.Empty) &&
+    recurring.Items[0].Due==Agenda.Shift(skipped,7));
+coordination.Clear();
+var productionPause=Decide(running,reserved:true);
+coordination.Record(productionPause,true);
+Check("only interrupted workflows may resume after the scheduled start window",productionPause.Action=="Pause" &&
+    Decide(paused,reserved:true).Action=="" && Decide(paused).Action=="Resume");
+coordination.Clear();
+Check("a monitoring reset cannot resume a manually paused queue",Decide(paused).Action=="");
 Console.WriteLine($"Passed {checks} deterministic scheduling checks. No live duties were started.");

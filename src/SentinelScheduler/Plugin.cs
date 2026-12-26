@@ -87,6 +87,7 @@ public sealed partial class Plugin : IDalamudPlugin
         try { windowProvider?.UnregisterFunc(); }
         catch { /* Dalamud may have already closed the gate. */ }
         try { summary?.UnregisterFunc(); } catch { }
+        try {drawHubPort?.UnregisterFunc();}catch{}
         try {planPort?.UnregisterFunc();}catch{}
         planning.Dispose();
         port.Dispose();
@@ -136,7 +137,12 @@ public sealed partial class Plugin : IDalamudPlugin
         nextTick = now.AddSeconds(1);
         monitor.Tick(now);
         var current = monitor.Client == ClientActivity.Offline ? 0 : player.ContentId;
-        monitor.Coordinate(pluginInterface,current);
         CalendarTick(current,now);
+        monitor.Coordinate(pluginInterface,current,Local() && !window.CalendarBusy ? window.Book : null,() =>
+        {
+            if (!SaveCalendar()) return false;
+            window.CalendarChanged = true;
+            return true;
+        });
     }
 }

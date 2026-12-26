@@ -3,6 +3,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <PlatformTarget>x64</PlatformTarget>
     <Version>0.1.3.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -12,7 +13,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../SentinelScheduler.Core/SentinelScheduler.Core.csproj" />
-    <PackageReference Include="MarshalTitan.SentinelCore.UI" Version="[0.10.0]" />
+    <PackageReference Include="MarshalTitan.SentinelCore.UI" Version="[0.10.0.1]" />
     <Reference Include="Dalamud;Dalamud.Common;Dalamud.Bindings.ImGui;Lumina;Lumina.Excel">
       <HintPath>$(DalamudLibPath)/%(Identity).dll</HintPath>
       <Private>false</Private>

@@ -225,6 +225,18 @@ internal sealed partial class SchedulerWindow : Window, IDisposable
         }
     }
 
+    private void MonitorControls(MonitorMode active, bool ready)
+    {
+        ButtonWithState("Start Scheduler", active == MonitorMode.Disabled, () => monitor.SetMode(MonitorMode.Monitoring));
+        WrapButton(active == MonitorMode.Paused ? "Resume Scheduler" : "Pause Scheduler");
+        if (active == MonitorMode.Paused)
+            ButtonWithState("Resume Scheduler", true, () => monitor.SetMode(MonitorMode.Monitoring));
+        else
+            ButtonWithState("Pause Scheduler", ready, () => monitor.SetMode(MonitorMode.Paused));
+        WrapButton("Stop Scheduler");
+        ButtonWithState("Stop Scheduler", active != MonitorMode.Disabled, () => monitor.SetMode(MonitorMode.Disabled));
+    }
+
     private void DrawDashboard()
     {
         var plan = monitor.Plan;
@@ -238,14 +250,7 @@ internal sealed partial class SchedulerWindow : Window, IDisposable
             ready ? SentinelCardTone.Enabled : SentinelCardTone.Neutral, UiScale, plan.Reason);
         if (config.Coordination.Enabled)
             Value("Sentinel workflows", monitor.CoordinationStatus);
-        ButtonWithState("Start Scheduler", active == MonitorMode.Disabled, () => monitor.SetMode(MonitorMode.Monitoring));
-        WrapButton(active == MonitorMode.Paused ? "Resume Scheduler" : "Pause Scheduler");
-        if (active == MonitorMode.Paused)
-            ButtonWithState("Resume Scheduler", true, () => monitor.SetMode(MonitorMode.Monitoring));
-        else
-            ButtonWithState("Pause Scheduler", ready, () => monitor.SetMode(MonitorMode.Paused));
-        WrapButton("Stop Scheduler");
-        ButtonWithState("Stop Scheduler", active != MonitorMode.Disabled, () => monitor.SetMode(MonitorMode.Disabled));
+        MonitorControls(active,ready);
         if (ImGui.Button("Reevaluate Schedule"))
             monitor.Refresh();
         WrapButton("Skip Next Activity");
@@ -455,7 +460,10 @@ internal sealed partial class SchedulerWindow : Window, IDisposable
         var options = config.Coordination;
         Toggle("Coordinate Sentinel queues while monitoring", options.Enabled, v => options.Enabled = v);
         if (!options.Enabled) return;
-        ImGui.TextWrapped("Choose existing queues to run once per monitoring session. Lower numbers go first. Configure the order, hunt or achievement objective in its own plugin. Restart Scheduler to rearm completed or declined queues.");
+        Toggle("Require calendar slots for Leves and Workshop", options.CalendarOnly, v => options.CalendarOnly = v);
+        ImGui.TextWrapped(options.CalendarOnly
+            ? "Mark eligible entries in Calendar to request the configured queue once per slot. Other selected queues run once per monitoring session. Lower numbers take priority."
+            : "Selected queues may start as soon as monitoring is active, once per session. Lower numbers take priority. Enable calendar slots before selecting Leves or Workshop for timed starts.");
         foreach (var (id, name) in CoordinationSettings.Supported)
         {
             var enabled = options.Priorities.TryGetValue(id, out var priority);

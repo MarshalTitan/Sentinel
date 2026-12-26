@@ -164,7 +164,8 @@
     },
     "SentinelWorkshop:0.3.0.1": {
       "commit": "44372e2b6bac043b9cbbeeaed3b7b1a8905e7479",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-26T05:34:56.634Z"
     }
   }
 }

@@ -1,5 +1,7 @@
-# Sentinel Scheduler 0.1.3.0
+# Sentinel Scheduler 0.1.4.0
 
-Scheduler checks the current client's navigation owner before starting or resuming work. Confirmed fishing and Frontline handoffs reserve movement through acknowledgement and release it on idle, rejection, logout or unload. Pausing another Sentinel workflow is still available at its safe boundary.
+Leves and Workshop now support optional one-time, daily and weekly queue starts from Scheduler or Sentinel Hub. Existing appointments stay reminders until you explicitly mark them.
 
-Scheduler does not initiate routes or require MappingTheRealm. Keep the dependencies of your selected activity provider. Existing queues and preferences are preserved.
+In **Priorities**, enable coordination, require calendar slots, then choose Leves or Workshop. Open **Calendar**, schedule that plugin and mark the entry to request its current queue. Start monitoring after reviewing permissions. Each request consumes its slot, even when declined. Missed windows expire.
+
+Scheduler shows the allowance forecast when Leves can verify the balance. A linked Workshop batch respects safe pause boundaries and resumes through its Leves supervisor. Movement ownership, active duties and fishing preparation still protect handoffs.

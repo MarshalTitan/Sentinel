@@ -4,12 +4,22 @@ Install from the [Marshal Titan catalog](https://raw.githubusercontent.com/Marsh
 
 The public `scheduler-releases` branch of [MarshalTitan/Sentinel](https://github.com/MarshalTitan/Sentinel/tree/scheduler-releases) is the development project for Scheduler. Use it for all future changes. The old development history stays separate to protect contributor contact details. Existing release URLs and settings are unchanged.
 
+## Leves and Workshop · 0.1.4.0
+
+Configure the batch, spending limits, materials, gathering, crafting and delivery in the owning plugin. Avoid arming the same queue in both its own recurring launcher and Scheduler. Review the character and queue before starting.
+
+1. Open **Priorities**. Enable coordination, turn on **Require calendar slots for Leves and Workshop** and select the participating queues. Without this option, the existing once-per-monitoring-session behavior remains in effect.
+2. Open **Calendar** or **/shub batches**. Choose the plugin, time, duration, repetition and priority. Schedule the entry, then mark **Start configured queue for this slot and repeats**. Imported plans start as reminders. Dragging a marked entry disarms it.
+3. Start Scheduler. The slot is a launch window in local time. A protected fishing or train window, an active timer, another owner or unsafe conditions can postpone or prevent the start. A request uses the current provider queue and its own permission checks. It neither creates an order nor purchases items directly. A failed calendar save blocks the request. A decline or lost reply consumes the occurrence. Missed starts never accumulate.
+4. To resume after fishing, enable both interruption and continuation in **Priorities**. Scheduler waits for Workshop to reach a safe pause boundary. A linked production and delivery queue pauses and resumes through Leves, which verifies its existing order. A manual pause never grants resume permission.
+5. For allowance forecasts, add a Leves appointment or select Leves under **Priorities**. The calendar estimates time to cap from the current client's balance and next grant. Local chat reminders can warn when the cap is within one grant. A warning does not start a queue.
+
 ## Build from source
 
 Use a clean Windows clone with Git, PowerShell 7.4+, Python 3.11+, .NET SDK 11.0.101 and the .NET 10 runtime and targeting pack from SDK 10.0.405. The build verifies a pinned Dalamud API 15 reference archive and two specific SentinelCore packages without using an installed game or user profile. The solution is `SentinelScheduler.slnx`.
 
 ```powershell
-git clone --branch v0.1.2.2 --single-branch https://github.com/MarshalTitan/Sentinel.git Scheduler
+git clone --branch v0.1.4.0 --single-branch https://github.com/MarshalTitan/Sentinel.git Scheduler
 cd Scheduler
 ./scripts/build.ps1
 ```
@@ -49,7 +59,7 @@ Forecast conditions and weather logic use the [FFX|V Fish Tracker](https://githu
 
 Use **Dashboard → Open weekly calendar**. Schedule a one-time, daily or weekly reminder in local time. Lower priority numbers resolve equal requested starts. Drag an activity onto a day or onto another start time to swap them. Each template keeps one outstanding occurrence. Completing it schedules the next occurrence and skips expired repeats. The calendar keeps up to 128 entries per character. Start a timer manually and choose Complete for a measured duration. Estimates use the last ten measurements of that activity and row from a rolling history of 512 samples.
 
-The revised times reserve known fishing preparation and recalculate when an activity takes longer. Calendar entries are advisory and never dispatch gameplay actions or abandon a duty. The separate opt-in coordination rules under Priorities still apply to your selected workflows. Optional local reminders run only during monitoring. Use the Duo button for an accepted, ready plan with consent. Only the duration and a generic reminder are stored. Hub can submit an approved plan through Sentinel.SentinelScheduler.Plan.v1. No partner identifiers, activity notes or commands are accepted. Calendars are local to this character. Relogging cancels live timing and keeps the unfinished appointments.
+The revised times reserve known fishing preparation and recalculate when an activity takes longer. Unmarked entries remain advisory. Starting a queue never abandons a duty. The separate opt-in coordination rules under Priorities still apply to your selected workflows. Optional local reminders run only during monitoring. Use the Duo button for an accepted, ready plan with consent. Only the duration and a generic reminder are stored. Hub can submit an approved plan through Sentinel.SentinelScheduler.Plan.v1. No partner identifiers, activity notes or commands are accepted. Calendars are local to this character. Relogging cancels live timing and keeps the unfinished appointments.
 
 ## Navigation handoffs
 

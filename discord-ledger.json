@@ -89,7 +89,8 @@
     },
     "SRankSentinel:0.8.4.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-26T02:15:36.218Z"
     },
     "SentinelHub:0.20.0.1": {
       "commit": "dcac879936c358f8aff814708f20822805d8a6e2",

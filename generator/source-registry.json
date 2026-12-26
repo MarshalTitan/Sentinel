@@ -39,9 +39,9 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.20.0.1",
-      "commit": "2674b927e4b71e357d319fbffce2b0fc6c81d5a4",
-      "sha256": "08e21e94dad8bc50ff5fa4e06aad7db82916d1b8199da05ff94ad4f92dcacc91"
+      "version": "0.21.0.0",
+      "commit": "3061acfba7f71288ffbd4c9ab709532fc2e5649c",
+      "sha256": "ba6797c7574cb18d5b33aa769fdb09832ec40e998d9292bc148709dd81462892"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
@@ -60,16 +60,16 @@
     "SentinelScheduler": {
       "repository": "Sentinel",
       "branch": "scheduler-releases",
-      "version": "0.1.3.0",
-      "commit": "e15795c68a194b9cc5f0ee58e85a02331655a963",
-      "sha256": "2c2811c673b343cfd2cafcf79c8d175e83778350060973ebaa4cda1f197af943"
+      "version": "0.1.4.0",
+      "commit": "752810cf4fdb6b3030677188fe6b7ba2d364cc8e",
+      "sha256": "a10714d643a66266229a02b4e0608dc2cade14b02c8fc317fe1e0cbb15ea3034"
     },
     "SentinelRewind": {
       "repository": "SentinelRewind",
       "branch": "main",
-      "version": "0.5.0.1",
-      "commit": "33b9c34d756b389aff8748e4d9d71fd2cdbe9bcd",
-      "sha256": "559df23eccc122e6fa900815999c3e268007c610160b0fb2bc3075ae96ef3c32"
+      "version": "0.6.0.0",
+      "commit": "1fbd8eadffeb6406cbda09f030456117a2c2440e",
+      "sha256": "f14d74e8166d8abea4863a45a3250f9fd9537fc83756457e7045f4055a4db2e7"
     },
     "SentinelDuo": {
       "repository": "SentinelDuo",
@@ -81,9 +81,9 @@
     "SentinelGoals": {
       "repository": "SentinelGoals",
       "branch": "main",
-      "version": "0.2.3.0",
-      "commit": "4e28ea30e216fc583c53bffcbf4f36aa8f91ffff",
-      "sha256": "98968525d4b7f8fe230b0e3586279c4f0a923739575397c759120bab243730c3"
+      "version": "0.2.4.0",
+      "commit": "d68c2806c4611ff3a87727f5419ac14130fc8e14",
+      "sha256": "b7f8c9c3c0aa3e2a09c28aee22358c7faeb24bfb805eb12bad665f791232ce96"
     },
     "SentinelInventory": {
       "repository": "SentinelInventory",
@@ -144,9 +144,9 @@
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.2.1.1",
-      "commit": "d634ea54f54f9b0e1504fd07b3abff76c649b33d",
-      "sha256": "4379a3f6579dba8e01ac91d103b3daa346c2bb10957506b62104c054ceb9704b"
+      "version": "0.3.0.0",
+      "commit": "ee0a1e56fc72ee668f4d0ab7de29f6fec33d465c",
+      "sha256": "475e1427d81c993cab4c06149b391478ec6f1cb04c83e6b60e912cf0345d0918"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",

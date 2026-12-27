@@ -27,7 +27,7 @@ public sealed class Agenda
     public static readonly string[] Plugins = ["SentinelHub","SentinelGoals","SentinelReset","SentinelLeves","SentinelWorkshop",
         "SentinelInventory","SentinelExchange","SentinelAzure","SentinelAtlas","SentinelFarms","SentinelGlamour","SentinelSpoils",
         "SentinelTrain","SRankSentinel","SentinelDuo","SentinelScheduler","SentinelRoster","SentinelRewind","SentinelHUD",
-        "SentinelRelay","ClassySentinel","SentinelProfiles"];
+        "SentinelRelay","ClassySentinel","SentinelProfiles","SentinelPrism"];
     private static readonly JsonSerializerOptions Options = new() { MaxDepth = 6, UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow };
     private static bool Valid(Approved? item) => item is { Minutes: >= 1 and <= 1440 } && Plugins.Contains(item.Plugin);
     public void Clean()

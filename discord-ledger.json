@@ -299,7 +299,7 @@
     },
     "SentinelHub:0.23.0.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelPrism:0.2.2.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",

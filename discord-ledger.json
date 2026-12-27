@@ -184,7 +184,7 @@
     },
     "SentinelRelay:0.5.0.23": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelHUD:0.8.14.2": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",

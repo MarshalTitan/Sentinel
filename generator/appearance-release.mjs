@@ -19,6 +19,11 @@ export function verifyAppearanceRelease(id, version, read) {
       !ui.includes(text('https://love.puni.sh/ment.json')) ||
       parts.some(part => part.includes(text('Copy MTR source'))))
     throw Error(id + ' requires the shared appearance and dependency components');
+  const hosts = ['SentinelPrism', 'SentinelHUD', 'SentinelHub', 'SentinelProfiles'];
+  if (hosts.includes(id) && (!app.includes('HudStudio') || !ui.includes(text('.HudStudio.v1')) ||
+      !['HudStudio', 'HudDecision', 'HudLook', 'ReportHud', 'ReportPrism'].every(key => ui.includes(key)) ||
+      parts.some(part => part.includes(text('Reserved for Sentinel HUD')))))
+    throw Error(id + ' requires the shared HUD studio contract and editable appearance controls');
   if (id === 'SentinelHub' && (!app.includes('SyncEditor') || !app.includes(text('work-vendors')) ||
         !app.includes(text('counter-sync')) || !app.includes(text('prism-diagnostics'))))
     throw Error('Missing Hub controls');

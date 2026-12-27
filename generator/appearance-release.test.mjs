@@ -6,8 +6,9 @@ const versions = JSON.parse(readFileSync(new URL('./appearance-release.json',imp
 const registry = JSON.parse(readFileSync(new URL('./plugins.json',import.meta.url)));
 const label = s => Buffer.from(s, 'utf16le');
 const ui = Buffer.concat([Buffer.from('get_CompactNavigation get_BackgroundOpacity get_InterfaceScale get_AbsoluteText LookField Delivery MtrDependency'),
+  Buffer.from('HudStudio HudDecision HudLook ReportHud ReportPrism'), label('.HudStudio.v1'),
   label('Copy Puni.sh repository'), label('https://love.puni.sh/ment.json')]);
-const app = Buffer.concat([Buffer.from('SyncEditor'),label('work-vendors counter-sync prism-diagnostics')]);
+const app = Buffer.concat([Buffer.from('SyncEditor HudStudio'),label('work-vendors counter-sync prism-diagnostics')]);
 const read = path => path==='SentinelCore.UI.dll' ? ui : app;
 test('Every reviewed appearance update needs the shared renderer and the current MTR actions', () => {
   for(const [id,version] of Object.entries(versions)) {
@@ -21,4 +22,14 @@ test('Every reviewed appearance update needs the shared renderer and the current
 test('Hub and Leves require the reviewed views in the shipped DLLs', () => {
   assert.throws(()=>verifyAppearanceRelease('SentinelHub',versions.SentinelHub,p=>p==='SentinelHub.dll'?ui:read(p)));
   assert.throws(()=>verifyAppearanceRelease('SentinelLeves',versions.SentinelLeves,p=>p.endsWith('World.dll')?undefined:read(p)));
+});
+
+test('All four studio hosts must ship compatible Core and reference the editor contract', () => {
+  for (const id of ['SentinelPrism','SentinelHUD','SentinelHub','SentinelProfiles']) {
+    for (const [path, body] of [
+      [id+'.dll', Buffer.from('unwired')],
+      [id+'.dll', Buffer.concat([app,label('Reserved for Sentinel HUD')])],
+      ['SentinelCore.UI.dll', Buffer.from(ui.toString('latin1').replace('HudDecision','old'), 'latin1')]
+    ]) assert.throws(() => verifyAppearanceRelease(id,versions[id],p => p===path ? body : read(p)), /studio contract/);
+  }
 });

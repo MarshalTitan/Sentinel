@@ -289,7 +289,7 @@
     },
     "SentinelProfiles:0.2.5.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelHUD:0.8.15.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",

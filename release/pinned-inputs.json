@@ -6,138 +6,140 @@
   },
   "repositories": {
     "SRankSentinel": {
-      "tag": "v0.8.4.1",
-      "commit": "a2a746442aa073d6180efe91a89eadca6ee592ad",
+      "tag": "v0.8.4.2",
+      "commit": "86115d76a16b3abc6d92805d54023318bd224cd6",
       "workflow": "build.yml",
-      "job": 160402567535,
+      "job": 160942588975,
       "api": "navigationApi"
     },
     "ClassySentinel": {
-      "tag": "v0.8.9.1",
-      "commit": "6cae6a88bc6b1d59672b7b027ec526b27416a75b",
+      "tag": "v0.8.9.2",
+      "commit": "eaeeae940e0ddd699ad96f14cb2d5a8ef3ce5487",
       "workflow": "build.yml",
-      "job": 160337157226
+      "job": 160942580955
     },
     "SentinelProfiles": {
-      "tag": "v0.2.4.0",
-      "commit": "2af10166cea05162e49a012665c90682534b749a",
+      "tag": "v0.2.4.1",
+      "commit": "52e1323bbf2552b497be95a34e005c6fec9dc5b7",
       "workflow": "build.yml",
-      "job": 159022775077
+      "job": 160942574518
     },
     "SentinelRelay": {
-      "tag": "v0.5.0.22",
-      "commit": "2b5768749e5739f1d7b818d95ccd28f33a3e0fba",
+      "tag": "v0.5.0.23",
+      "commit": "b5d2d5bfa355a6393bb66fd8b45a24c597d70a2b",
       "workflow": "build.yml",
-      "job": 158694560457
+      "job": 160942627578
     },
     "SentinelHUD": {
-      "tag": "v0.8.14.1",
-      "commit": "c1aee3b85c460836e29ceb69a6da319d2016b8eb",
+      "tag": "v0.8.14.2",
+      "commit": "deda186d44b1bbb0dee4f1e269b40ede36b331a4",
       "workflow": "build.yml",
-      "job": 159029003094,
-      "coreCommit": "4af93f90859349a56dd2fbac2b6893be4e61e28f"
+      "job": 160943165319,
+      "coreCommit": "f3fb773594b7fc285ab0138f5239d8daa5992f3b"
     },
     "SentinelHub": {
-      "tag": "v0.21.0.0",
-      "commit": "3061acfba7f71288ffbd4c9ab709532fc2e5649c",
+      "tag": "v0.22.0.0",
+      "commit": "547e791e812eb3a2ff553b6d0740ccedae060390",
       "workflow": "build.yml",
-      "job": 160464470912
+      "job": 160943674520
     },
     "SentinelRewind": {
-      "tag": "v0.6.0.0",
-      "commit": "1fbd8eadffeb6406cbda09f030456117a2c2440e",
+      "tag": "v0.6.0.1",
+      "commit": "352f4a94e109abd69a6691056a079e4c8d7b85af",
       "workflow": "release.yml",
-      "job": 160466278614,
+      "job": 160942675323,
       "api": "navigationApi"
     },
     "SentinelDuo": {
-      "tag": "v0.4.0.2",
-      "commit": "97edf27998043211b5584fa60f39d14735b5c6ef",
+      "tag": "v0.4.0.3",
+      "commit": "393e79fc3be5e33eeb2a8ca6ab97db0f0a60a0ac",
       "workflow": "release.yml",
-      "job": 158694637623
+      "job": 160942685403
     },
     "SentinelGoals": {
-      "tag": "v0.2.4.0",
-      "commit": "d68c2806c4611ff3a87727f5419ac14130fc8e14",
+      "tag": "v0.3.0.0",
+      "commit": "62ec137470aa2b590652e9af3bd249a8468c944d",
       "workflow": "release.yml",
-      "job": 160467889698
+      "job": 160942225034,
+      "api": "navigationApi"
     },
     "SentinelInventory": {
-      "tag": "v0.2.0.1",
-      "commit": "a361c040755ff51f00b2cdccd2ec3fdde4b8e579",
+      "tag": "v0.2.0.2",
+      "commit": "07a8b5f14bb9ef7308f3ff149ef98b0c5af74ee0",
       "workflow": "release.yml",
-      "job": 158694824314
+      "job": 160942745814
     },
     "SentinelSpoils": {
-      "tag": "v0.2.0.2",
-      "commit": "bb0f0c08f76d0c6cf43941a24705cf73c819a0a2",
+      "tag": "v0.2.0.3",
+      "commit": "9d2213eb9ac95ba12ddc2c3e7b74e008c315daae",
       "workflow": "release.yml",
-      "job": 158694811139
+      "job": 160942732088
     },
     "SentinelFarms": {
-      "tag": "v0.2.0.2",
-      "commit": "59535b20c98742bfc4bfa2c453544e088f3c2f8d",
+      "tag": "v0.2.0.3",
+      "commit": "c65e6ec3c02c8247d0dd64a3f13674a5e9471b5f",
       "workflow": "release.yml",
-      "job": 158694845057
+      "job": 160942741622
     },
     "SentinelReset": {
-      "tag": "v0.2.1.2",
-      "commit": "9fa6b6903c3a0546629fd969d85c72acea6de081",
+      "tag": "v0.2.1.3",
+      "commit": "baf36d09a9d4354c1f7034aaf01bdefa6a5d6cc8",
       "workflow": "release.yml",
-      "job": 158694954498
+      "job": 160942800248
     },
     "SentinelRoster": {
-      "tag": "v0.2.0.2",
-      "commit": "cc8f1d11edd6ded0be5c6601bedc45c0c34b25c5",
+      "tag": "v0.2.0.3",
+      "commit": "373008f9fb710d87dae616510898bcaf9c975b60",
       "workflow": "release.yml",
-      "job": 158694941814
+      "job": 160942792273
     },
     "SentinelGlamour": {
-      "tag": "v0.2.0.1",
-      "commit": "ada6f2eda3ea2af471b20f9cb8f4de4403da5b4d",
+      "tag": "v0.2.0.2",
+      "commit": "8b5bf7a412e2390a004cd401e0fffe520a84d504",
       "workflow": "release.yml",
-      "job": 158694970409
+      "job": 160942785627
     },
     "SentinelAtlas": {
-      "tag": "v0.1.2.1",
-      "commit": "ce8317383676873d5ac7521a6b73090bf73a7965",
+      "tag": "v0.1.2.2",
+      "commit": "ee56c313705259d5b6c2e738ba0717538aa710ef",
       "workflow": "release.yml",
-      "job": 160402571925,
+      "job": 160942831694,
       "api": "navigationApi"
     },
     "SentinelExchange": {
-      "tag": "v0.2.0.3",
-      "commit": "4c4bac2e12702a68e9f8371c9265e5563e974834",
+      "tag": "v0.3.0.0",
+      "commit": "d7a6ea48745d564888848339da90c6249c97e785",
       "workflow": "release.yml",
-      "job": 160402579753,
+      "job": 160943655765,
       "api": "navigationApi"
     },
     "SentinelWorkshop": {
-      "tag": "v0.3.0.1",
-      "commit": "4925cd9f395261c255f38f7065568bbf4560235c",
+      "tag": "v0.4.0.1",
+      "commit": "3aad9b86e244d9e77e5cf69d907a533cc57f213f",
       "workflow": "release.yml",
-      "job": 160470444356,
+      "job": 160944491458,
       "api": "navigationApi"
     },
     "SentinelAzure": {
-      "tag": "v0.2.1.1",
-      "commit": "60b79110d6af44dc4ef67c85b0b8e92e5913bc1a",
+      "tag": "v0.2.1.2",
+      "commit": "ad1c4e9b239b3bd587f0b5e7fcca3af905701df0",
       "workflow": "release.yml",
-      "job": 160402572582,
+      "job": 160942839111,
       "api": "navigationApi"
     },
     "SentinelCore": {
-      "tag": "v0.10.0.1",
-      "commit": "c56c39c82b9934ae983ec82c8bcc7084f031da73",
+      "tag": "v0.11.0.1",
+      "commit": "f3fb773594b7fc285ab0138f5239d8daa5992f3b",
       "workflow": "build.yml",
-      "job": 160401966637,
+      "job": 160941267500,
       "api": "navigationApi"
     },
     "SentinelPrism": {
-      "tag": "v0.2.0.0",
-      "commit": "645bc4bb36766f66d0609886e9bb63e06069a967",
+      "tag": "v0.2.1.0",
+      "commit": "ba213dfc69cb8bd07f0d955842c77d661b469317",
       "workflow": "release.yml",
-      "job": 159033000261
+      "job": 160944496526,
+      "api": "navigationApi"
     }
   },
   "navigationApi": {

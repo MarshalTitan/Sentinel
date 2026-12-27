@@ -1,0 +1,26 @@
+import { readFileSync } from 'node:fs';
+
+const versions = JSON.parse(readFileSync(new URL('./appearance-release.json', import.meta.url)));
+const text = value => Buffer.from(value, 'utf16le');
+
+// Scope these additional checks to the coordinated release, so a future plugin
+// can change the wire protocol without changing the historical evidence.
+export function verifyAppearanceRelease(id, version, read) {
+  if (!Object.hasOwn(versions,id) || version !== versions[id]) return false;
+  const core = read('SentinelCore.dll');
+  const ui = read('SentinelCore.UI.dll');
+  const app = read(id + '.dll');
+  const parts = [core, ui, app];
+  if (id === 'SentinelLeves') parts.push(read('SentinelLeves.World.dll'));
+  if (!parts.every(Buffer.isBuffer) ||
+      !['get_CompactNavigation', 'get_BackgroundOpacity', 'get_InterfaceScale', 'get_AbsoluteText',
+        'LookField','Delivery','MtrDependency'].every(symbol => ui.includes(symbol)) ||
+      !ui.includes(text('Copy Puni.sh repository')) ||
+      !ui.includes(text('https://love.puni.sh/ment.json')) ||
+      parts.some(part => part.includes(text('Copy MTR source'))))
+    throw Error(id + ' requires the shared appearance and dependency components');
+  if (id === 'SentinelHub' && (!app.includes('SyncEditor') || !app.includes(text('work-vendors')) ||
+        !app.includes(text('counter-sync')) || !app.includes(text('prism-diagnostics'))))
+    throw Error('Missing Hub controls');
+  return true;
+}

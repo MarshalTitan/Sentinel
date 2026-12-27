@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "cursor": "dcac879936c358f8aff814708f20822805d8a6e2",
+  "cursor": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
   "baseline": {
     "SRankSentinel": "0.8.3.1",
     "ClassySentinel": "0.8.8.1",
@@ -286,6 +286,22 @@
       "commit": "f12fc2c70ed415bbb243ee7ebfcc7f71fa12b025",
       "status": "sent",
       "sentAt": "2026-12-27T04:53:20.428Z"
+    },
+    "SentinelProfiles:0.2.5.0": {
+      "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
+      "status": "queued"
+    },
+    "SentinelHUD:0.8.15.0": {
+      "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
+      "status": "queued"
+    },
+    "SentinelHub:0.23.0.0": {
+      "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
+      "status": "queued"
+    },
+    "SentinelPrism:0.2.2.0": {
+      "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
+      "status": "queued"
     }
   }
 }

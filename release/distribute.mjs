@@ -23,7 +23,7 @@ async function request(url, options = {}) {
 async function json(url, options) { return (await request(url, options)).json(); }
 const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
 const endpoint = 'https://api.github.com/repos/' + repository + '/contents/repo.json';
-const raw = repo => 'https://raw.githubusercontent.com/' + repo + '/main/repo.json?sentinel=' + Date.now();
+const raw = repo => 'https://raw.githubusercontent.com/' + repo + '/main/repo.json';
 let expected;
 if (publish) {
   if (!sourceToken) throw new Error('Child GITHUB_TOKEN with contents:write is required');

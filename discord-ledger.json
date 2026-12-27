@@ -179,7 +179,8 @@
     },
     "SentinelProfiles:0.2.4.1": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-27T03:49:24.763Z"
     },
     "SentinelRelay:0.5.0.23": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",

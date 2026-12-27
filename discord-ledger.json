@@ -299,7 +299,8 @@
     },
     "SentinelHub:0.23.0.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-27T05:27:27.907Z"
     },
     "SentinelPrism:0.2.2.0": {
       "commit": "b8decaa11e7eefd3edc9def9be19e68fa3982dfb",

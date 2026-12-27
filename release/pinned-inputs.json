@@ -57,10 +57,10 @@
       "job": 160942685403
     },
     "SentinelGoals": {
-      "tag": "v0.3.0.0",
-      "commit": "62ec137470aa2b590652e9af3bd249a8468c944d",
+      "tag": "v0.3.1.0",
+      "commit": "b1a4ad03ecd7941c4749325fa5bfacbf73ed7ad4",
       "workflow": "release.yml",
-      "job": 160942225034,
+      "job": 160965272021,
       "api": "navigationApi"
     },
     "SentinelInventory": {

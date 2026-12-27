@@ -44,7 +44,7 @@ The catalog has 23 installable plugins. The fourteen companions below run indepe
 | [Sentinel Reset](https://github.com/MarshalTitan/SentinelReset) | `/sreset` | Check **History** for the activities counted this cycle. Pin tasks and open `/sreset overlay` for the floating tracker. |
 | [Sentinel Rewind](https://github.com/MarshalTitan/SentinelRewind) | `/srewind` | After an incident, use `/srewind capture 5`. Review the last five minutes before exporting a ZIP. |
 | [Sentinel Duo](https://github.com/MarshalTitan/SentinelDuo) | `/sduo` | Use `/sduo add` to exchange a private invite. Choose which information each friend can see. You can also use manual snapshots. |
-| [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Open `/sgoals achievements` to browse achievements. Select **Add to Goals** and check the first reading. |
+| [Sentinel Goals](https://github.com/MarshalTitan/SentinelGoals) | `/sgoals` | Goals refreshes obtainable incomplete counters after login. Use `/shub sync` or **Achievements → Sync options** in Goals to check progress, pause or refresh. |
 | [Sentinel Inventory](https://github.com/MarshalTitan/SentinelInventory) | `/sinventory` | Search for an item and check the location and observation time. Use **Supplies** to set minimum quantities. |
 
 In `/shub`, choose **Dashboard → Customize** to add the new cards and Quick Launch shortcuts. Rewind captures stay local, Duo sharing starts off and Inventory offers read-only suggestions. Review [data and sharing limits](SENTINEL_ECOSYSTEM.md), [current versions](RELEASE_PROCESS.md) and the [two-player checklist](TEST_MATRIX.md).

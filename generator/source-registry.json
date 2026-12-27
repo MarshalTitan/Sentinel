@@ -81,9 +81,9 @@
     "SentinelGoals": {
       "repository": "SentinelGoals",
       "branch": "main",
-      "version": "0.3.0.0",
-      "commit": "62ec137470aa2b590652e9af3bd249a8468c944d",
-      "sha256": "d41215bff9ea22b1a40b373ec63b9967f150e36b460d7e7c6964d7c17ba469b2"
+      "version": "0.3.1.0",
+      "commit": "b1a4ad03ecd7941c4749325fa5bfacbf73ed7ad4",
+      "sha256": "1781bad6bf56b386e8e70a2b442ff95df6ebc180b69c587ea18d54818930051d"
     },
     "SentinelInventory": {
       "repository": "SentinelInventory",

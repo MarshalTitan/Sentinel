@@ -44,8 +44,8 @@
     "sha256": "f440d62457ad1e8b679dba4a66daa2d5fe3841c70f8db6a3b31452d3bbff500e"
   },
   "SentinelGoals": {
-    "version": "0.2.4.0",
-    "sha256": "b7f8c9c3c0aa3e2a09c28aee22358c7faeb24bfb805eb12bad665f791232ce96"
+    "version": "0.3.0.0",
+    "sha256": "d41215bff9ea22b1a40b373ec63b9967f150e36b460d7e7c6964d7c17ba469b2"
   },
   "SentinelInventory": {
     "version": "0.2.0.1",

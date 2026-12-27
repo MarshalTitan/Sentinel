@@ -269,7 +269,8 @@
     },
     "SentinelWorkshop:0.4.0.1": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-27T03:50:16.336Z"
     },
     "SentinelAzure:0.2.1.2": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",

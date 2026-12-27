@@ -224,7 +224,8 @@
     },
     "SentinelGoals:0.3.0.0": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-27T03:49:50.622Z"
     },
     "SentinelInventory:0.2.0.2": {
       "commit": "459a95eb0aa14d7acb1d94e617737a7cd69e9ab6",

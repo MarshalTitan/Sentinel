@@ -344,7 +344,8 @@
     },
     "ClassySentinel:0.8.10.1": {
       "commit": "14766b9809628d1f37fb3c8f9b9df1e38319f208",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-30T04:39:45.447Z"
     },
     "SentinelHUD:0.8.15.2": {
       "commit": "14766b9809628d1f37fb3c8f9b9df1e38319f208",

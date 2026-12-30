@@ -329,7 +329,8 @@
     },
     "SentinelHUD:0.8.15.1": {
       "commit": "68819124e7181cd4cf6638fe35c34767e3dd8c2d",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-30T03:10:43.580Z"
     },
     "SentinelHub:0.23.1.1": {
       "commit": "68819124e7181cd4cf6638fe35c34767e3dd8c2d",

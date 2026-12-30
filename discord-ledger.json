@@ -314,7 +314,7 @@
     },
     "SentinelProfiles:0.2.5.1": {
       "commit": "cffb7d6a88226500a1334018d542957e317a7946",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelHub:0.23.1.0": {
       "commit": "aece1ce03b23745d51012a34d6fa095cfe5b0193",

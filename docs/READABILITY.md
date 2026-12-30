@@ -1,4 +1,13 @@
-# Native captions, achievement bars and Class Swap
+# Player gauges, native readability and Class Swap
+
+## HUD 0.8.15.1, Prism 0.2.3.1 and Hub 0.23.1.1
+
+Use **HUD → Player → Player bar diagnostics** to check HP, MP, cast and XP separately. The same information is in the HUD module inspector in **Hub → Appearance → HUD elements** and **Prism → HUD Elements**. The selected renderer identifies which plugin manages the component. Live diagnostics report whether a bar drew, is covered by native windows, is waiting for data or follows a visibility rule.
+
+- In **Curved / Arc**, enable the separate player cast bar. Unlock the layout for placement previews. During normal play the cast bar needs an active cast and XP needs an eligible job with a valid total.
+- **Respect Native Windows** clips only covered artwork and input. Player gauge replacements leave the game’s own visibility settings untouched. Disabling a replacement leaves its native gauge available if enabled in the game.
+- For the Mogpendium, enable native styling, **Vendors and exchanges**, **Inner backgrounds** and **Automatic text contrast** in Prism. The parchment header retains dark text. Themed chat controls use inset artwork in the original buttons.
+- Run `/sprism contrast` or select **Hub → Appearance → UI Coverage → Text contrast risks**. Scan the game layouts, then generate the report. The report estimates potential issues with the current finish. Dynamic text and transparency still need visual inspection.
 
 ## Prism 0.2.3.0 and Hub 0.23.1.0
 

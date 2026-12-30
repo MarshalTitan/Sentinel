@@ -8,7 +8,7 @@ const label = s => Buffer.from(s, 'utf16le');
 const ui = Buffer.concat([Buffer.from('get_CompactNavigation get_BackgroundOpacity get_InterfaceScale get_AbsoluteText LookField Delivery MtrDependency'),
   Buffer.from('HudStudio HudDecision HudLook ReportHud ReportPrism'), label('.HudStudio.v1'),
   label('Copy Puni.sh repository'), label('https://love.puni.sh/ment.json')]);
-const app = Buffer.concat([Buffer.from('SyncEditor HudStudio'),label('work-vendors counter-sync prism-diagnostics'),
+const app = Buffer.concat([Buffer.from('SyncEditor HudStudio PlayerGaugeFallback FinishVitals ChatCell PanelLabels'), label('Text contrast risks'),label('work-vendors counter-sync prism-diagnostics'),
   label('Sentinel.ClassySentinel.SwapAppearance.v1 ReadableText StrongText contrast Automatic text contrast')]);
 const read = path => path==='SentinelCore.UI.dll' ? ui : app;
 test('Every reviewed appearance update needs the shared renderer and the current MTR actions', () => {
@@ -48,5 +48,21 @@ test('The published plugins share Class Swap and contrast contracts', () => {
     missing[offset] = 0;
     for (const id of ids)
       assert.throws(() => verifyAppearanceRelease(id,versions[id],p => p===id+'.dll' ? missing : read(p)), /Class Swap|contrast/);
+  }
+});
+
+test('The player gauge fallback, chat artwork and contrast report ship in their owners', () => {
+  for (const [id,token] of [
+    ['SentinelHUD',Buffer.from('PlayerGaugeFallback')],
+    ['SentinelHUD',Buffer.from('FinishVitals')],
+    ['SentinelPrism',Buffer.from('ChatCell')],
+    ['SentinelPrism',Buffer.from('PanelLabels')],
+    ['SentinelHub',label('Text contrast risks')]
+  ]) {
+    const missing = Buffer.from(app);
+    const offset = missing.indexOf(token);
+    assert.ok(offset >= 0);
+    missing[offset] = 0;
+    assert.throws(() => verifyAppearanceRelease(id,versions[id],p => p===id+'.dll' ? missing : read(p)), /requires/);
   }
 });

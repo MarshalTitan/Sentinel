@@ -33,5 +33,11 @@ export function verifyAppearanceRelease(id, version, read) {
     throw Error(id + ' requires contrast preference validation');
   if (id === 'SentinelPrism' && (!app.includes(text('contrast')) || !app.includes(text('Automatic text contrast'))))
     throw Error(id + ' requires the embedded contrast editor');
+  if (id === 'SentinelHUD' && (!app.includes('PlayerGaugeFallback') || !app.includes('FinishVitals')))
+    throw Error(id + ' requires player gauge fallback and visibility diagnostics');
+  if (id === 'SentinelPrism' && (!app.includes('ChatCell') || !app.includes('PanelLabels')))
+    throw Error(id + ' requires chat controls and panel contrast');
+  if (id === 'SentinelHub' && !app.includes(text('Text contrast risks')))
+    throw Error(id + ' requires the contrast report selector');
   return true;
 }

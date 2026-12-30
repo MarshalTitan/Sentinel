@@ -319,7 +319,7 @@
     },
     "SentinelHub:0.23.1.0": {
       "commit": "aece1ce03b23745d51012a34d6fa095cfe5b0193",
-      "status": "queued"
+      "status": "pending"
     }
   }
 }

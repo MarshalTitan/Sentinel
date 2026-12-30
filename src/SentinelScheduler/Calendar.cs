@@ -183,6 +183,7 @@ internal sealed partial class SchedulerWindow
         if (inHub || Book == null || section is not ("" or "calendar" or "priorities")) return false;
         var context=ImGui.GetCurrentContext();
         if(context.Handle==null || context.CurrentWindowStack.Size<2) return false;
+        using var hostTheme = EmbeddedTheme.Inherit();
         inHub=true;
         try
         {
@@ -252,7 +253,7 @@ internal sealed partial class SchedulerWindow
         if(ImGui.SmallButton("Add ready Duo plan"))
             {RequestDuo=true;CalendarError="Checking current Duo approval…";}
         var alert=book.Alerts;var lead=book.Lead;
-        if(ImGui.Checkbox("Local chat reminders while monitoring",ref alert)){book.Alerts=alert;Edited();}
+        if(ObsidianStyle.Checkbox("Local chat reminders while monitoring",ref alert)){book.Alerts=alert;Edited();}
         if(ImGui.SliderInt("Prepare minutes",ref lead,0,120)){book.Lead=lead;Edited();}
         ImGui.Separator();
         if(ImGui.SmallButton(week?"Show selected day":"Show seven days"))week=!week;
@@ -301,7 +302,7 @@ internal sealed partial class SchedulerWindow
                     {
                         bool opted=options.Enabled && options.CalendarOnly && options.Priorities.ContainsKey(a.Activity.Plugin);
                         bool launch=a.Launch;
-                        if ((opted || launch) && ImGui.Checkbox("Start configured queue for this slot and repeats",ref launch))
+                        if ((opted || launch) && ObsidianStyle.Checkbox("Start configured queue for this slot and repeats",ref launch))
                         {
                             int index=book.Items.IndexOf(a);
                             if (index<0) return;

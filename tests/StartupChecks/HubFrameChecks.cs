@@ -23,6 +23,11 @@ internal static class HubFrameChecks
         var core=context.LoadFromAssemblyName(new AssemblyName("SentinelCore.UI"));
         var themes=(System.Collections.IEnumerable)core.GetType("SentinelCore.UI.ThemeSpec",true)!.GetProperty("BuiltIns")!.GetValue(null)!;
         var preview=core.GetType("SentinelCore.UI.Appearance",true)!.GetMethod("Preview")!;
+        var publish=core.GetType("SentinelCore.UI.EmbeddedTheme",true)!.GetMethod("Publish")!;
+        var active=core.GetType("SentinelCore.UI.ObsidianStyle",true)!.GetProperty("Active")!;
+        var probe=Activator.CreateInstance(core.GetType("SentinelCore.UI.ThemeSpec",true)!)!;
+        const uint marker=0xe34de3;
+        probe.GetType().GetProperty("Toggle")!.SetValue(probe,marker);
         int frames=0;
         var ctx=ImGui.CreateContext();
         try
@@ -34,9 +39,13 @@ internal static class HubFrameChecks
             io.Fonts.AddFontDefault();
             if(!io.Fonts.Build())throw new Exception("Failed to build scheduler font atlas");
             if(draw("calendar"))throw new Exception("Accepted draw outside a child");
-            foreach(var theme in themes)
+            foreach(var theme in themes.Cast<object>().Prepend(probe))
             {
-                using var appearance=(IDisposable)preview.Invoke(null,[theme])!;
+                // End the host preview before entering the provider to model separate assemblies.
+                IDisposable frame;
+                using((IDisposable)preview.Invoke(null,[theme])!)
+                    frame=(IDisposable)publish.Invoke(null,[2,true])!;
+                using var publication=frame;
                 foreach(var width in new[]{420,1100})
                 foreach(var section in new[]{"calendar","","priorities",""})
                 {
@@ -44,7 +53,16 @@ internal static class HubFrameChecks
                     ImGui.SetNextWindowSize(new(width,870));
                     ImGui.Begin("Hub");
                     ImGui.BeginChild("Embedded");
+                    var list=ImGui.GetWindowDrawList();
+                    int start=list.VtxBuffer.Size;
                     if(!draw(section) || draw("unknown"))throw new Exception("Unexpected scheduler draw result");
+                    if((bool)active.GetValue(null)!)throw new Exception("Leaked Hub style");
+                    if(ReferenceEquals(theme,probe) && width==1100 && section=="priorities")
+                    {
+                        bool painted=false;
+                        for(int i=start;i<list.VtxBuffer.Size;i++)painted|=(list.VtxBuffer[i].Col&0xffffff)==marker;
+                        if(!painted)throw new Exception("Scheduler priorities lost the Hub switch palette");
+                    }
                     ImGui.EndChild();
                     ImGui.End();
                     ImGui.Render();

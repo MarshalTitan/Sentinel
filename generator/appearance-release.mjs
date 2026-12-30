@@ -27,5 +27,11 @@ export function verifyAppearanceRelease(id, version, read) {
   if (id === 'SentinelHub' && (!app.includes('SyncEditor') || !app.includes(text('work-vendors')) ||
         !app.includes(text('counter-sync')) || !app.includes(text('prism-diagnostics'))))
     throw Error('Missing Hub controls');
+  if (['ClassySentinel','SentinelHub'].includes(id) && !app.includes(text('Sentinel.ClassySentinel.SwapAppearance.v1')))
+    throw Error(id + ' requires the Class Swap editor contract');
+  if (['SentinelHub','SentinelProfiles'].includes(id) && !['ReadableText','StrongText'].every(key => app.includes(text(key))))
+    throw Error(id + ' requires contrast preference validation');
+  if (id === 'SentinelPrism' && (!app.includes(text('contrast')) || !app.includes(text('Automatic text contrast'))))
+    throw Error(id + ' requires the embedded contrast editor');
   return true;
 }

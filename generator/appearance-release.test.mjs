@@ -8,7 +8,8 @@ const label = s => Buffer.from(s, 'utf16le');
 const ui = Buffer.concat([Buffer.from('get_CompactNavigation get_BackgroundOpacity get_InterfaceScale get_AbsoluteText LookField Delivery MtrDependency'),
   Buffer.from('HudStudio HudDecision HudLook ReportHud ReportPrism'), label('.HudStudio.v1'),
   label('Copy Puni.sh repository'), label('https://love.puni.sh/ment.json')]);
-const app = Buffer.concat([Buffer.from('SyncEditor HudStudio'),label('work-vendors counter-sync prism-diagnostics')]);
+const app = Buffer.concat([Buffer.from('SyncEditor HudStudio'),label('work-vendors counter-sync prism-diagnostics'),
+  label('Sentinel.ClassySentinel.SwapAppearance.v1 ReadableText StrongText contrast Automatic text contrast')]);
 const read = path => path==='SentinelCore.UI.dll' ? ui : app;
 test('Every reviewed appearance update needs the shared renderer and the current MTR actions', () => {
   for(const [id,version] of Object.entries(versions)) {
@@ -31,5 +32,21 @@ test('All four studio hosts must ship compatible Core and reference the editor c
       [id+'.dll', Buffer.concat([app,label('Reserved for Sentinel HUD')])],
       ['SentinelCore.UI.dll', Buffer.from(ui.toString('latin1').replace('HudDecision','old'), 'latin1')]
     ]) assert.throws(() => verifyAppearanceRelease(id,versions[id],p => p===path ? body : read(p)), /studio contract/);
+  }
+});
+
+test('The published plugins share Class Swap and contrast contracts', () => {
+  for (const [ids,token] of [
+    [['ClassySentinel','SentinelHub'],'Sentinel.ClassySentinel.SwapAppearance.v1'],
+    [['SentinelHub','SentinelProfiles'],'ReadableText'],
+    [['SentinelHub','SentinelProfiles'],'StrongText'],
+    [['SentinelPrism'],'Automatic text contrast']
+  ]) {
+    const missing = Buffer.from(app);
+    const offset = missing.indexOf(label(token));
+    assert.ok(offset >= 0);
+    missing[offset] = 0;
+    for (const id of ids)
+      assert.throws(() => verifyAppearanceRelease(id,versions[id],p => p===id+'.dll' ? missing : read(p)), /Class Swap|contrast/);
   }
 });

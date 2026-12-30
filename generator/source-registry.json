@@ -11,16 +11,16 @@
     "ClassySentinel": {
       "repository": "ClassySentinel",
       "branch": "main",
-      "version": "0.8.9.2",
-      "commit": "eaeeae940e0ddd699ad96f14cb2d5a8ef3ce5487",
-      "sha256": "348d25b28789424ca493d2045bbb1d811c6187e610b7588c6bf7bbb469b324d9"
+      "version": "0.8.10.0",
+      "commit": "7bd92835bae9a3a21552b2392f987322c6d8fa88",
+      "sha256": "d5078f182f3ffea2f9958a309bc69340feada44d3b1d0e8b704b7c1ac8a586e1"
     },
     "SentinelProfiles": {
       "repository": "SentinelProfiles",
       "branch": "main",
-      "version": "0.2.5.0",
-      "commit": "ca6bfa70400f2028ff38d1f081ce92b61a46a978",
-      "sha256": "149cc2cbffdfa64deb9e9be3336d3bdbd5e35cfe545d3c701c221725c8a8d046"
+      "version": "0.2.5.1",
+      "commit": "ed08cdf1b1ca248c0b8beda56d2a73414561a703",
+      "sha256": "f2bb6ab7cee303e940a7ba0c2010b783ee0a9c114b66612485d221dc9b673ef7"
     },
     "SentinelRelay": {
       "repository": "SentinelRelay",
@@ -39,9 +39,9 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.23.0.0",
-      "commit": "73bcb0ac9948a903045866a851c8682aff848e3d",
-      "sha256": "b06cc4522886f8ab61cf77cadd652944dbb35e989c92b8df13f529796180dc1f"
+      "version": "0.23.1.0",
+      "commit": "a6895c8856ab10c33079c3564422ae15a36f9cb1",
+      "sha256": "a89c79188e41763dbf811b0e891f3bbadca42c02f9880a8322a2f71f218f08df"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.2.2.0",
-      "commit": "f47bb33314c40fb695cb57dc0ff0ccd22a51c7c0",
-      "sha256": "2822ebc55d8e5e459f0770550b0aef52563da40f5b5508d1899935b9692f0edd"
+      "version": "0.2.3.0",
+      "commit": "cc5c2e7d793db342568d0761e2a635302ffdd5e7",
+      "sha256": "e1dd9926c3be1c75725adaf306986abf303cf1e220ee9e873e42ddcce4ab2906"
     }
   },
   "core": {

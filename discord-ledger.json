@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "cursor": "aece1ce03b23745d51012a34d6fa095cfe5b0193",
+  "cursor": "9e0a182ba790633fa49297a013c39b056970113a",
   "baseline": {
     "SRankSentinel": "0.8.3.1",
     "ClassySentinel": "0.8.8.1",
@@ -321,6 +321,10 @@
       "commit": "aece1ce03b23745d51012a34d6fa095cfe5b0193",
       "status": "sent",
       "sentAt": "2026-12-30T01:40:24.838Z"
+    },
+    "SentinelPrism:0.2.3.0": {
+      "commit": "9e0a182ba790633fa49297a013c39b056970113a",
+      "status": "queued"
     }
   }
 }

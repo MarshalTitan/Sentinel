@@ -53,9 +53,9 @@
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.3.1.1",
-      "commit": "0f12eb261c4d0c7357dc5d9cf298c41ae09f134e",
-      "sha256": "299a7d9558c322d49586548b4f6221b914a39c6a7d223546dac724609576c287"
+      "version": "0.3.1.2",
+      "commit": "47debd7a59b654e8f293394ba656cab5bb21c733",
+      "sha256": "8889d40abaf984a84c5e39be060d2fb0844da2a706239b1077e1e483e7e36b35"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",

@@ -28,8 +28,8 @@
     "sha256": "7d8a5b2a7577a5d182aed1349d225a72f0423c593b80ed7406ab6d75a5ffab95"
   },
   "SentinelLeves": {
-    "version": "0.3.1.0",
-    "sha256": "59a0381ed91cb34be361368ef34a1695b817d880180aa64960166e6655898c09"
+    "version": "0.3.1.1",
+    "sha256": "299a7d9558c322d49586548b4f6221b914a39c6a7d223546dac724609576c287"
   },
   "SentinelScheduler": {
     "version": "0.1.4.1",

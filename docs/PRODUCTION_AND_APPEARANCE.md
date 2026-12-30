@@ -17,6 +17,8 @@ Update the Sentinel plugins you use together in `/xlplugins`. Each package conta
 
 ## Shared appearance and native windows
 
+[Embedded settings](HUD_STUDIO.md#settings-inside-another-window) follow the active host. This includes the HUD inspector in Prism and Hub, Prism contrast settings, Class Swap, Workshop, Exchange, Leves, Scheduler and Goals controls in Hub. Update both the host and the plugin that provides each panel in Dalamud. Existing local overrides remain available in the standalone windows.
+
 In **Hub → Appearance → Synchronize settings**, select **Preview 85% / compact / 80%**. Review the affected overrides and choose **Apply fields to all**. This changes body text, Compact Navigation and background opacity. Compact spacing and the theme are independent. Use the delivery list to check loaded plugins and the selected-plugin controls for exceptions. A disabled plugin takes synchronized settings when it loads.
 
 Prism's native styling requires separate approval. Use **Prism controls** and **Prism diagnostics** in Hub. Check the activity and progress groups for Recommendations and achievement notices. Chat remains opt-in under **HUD Elements → Chat**. Turn off **Match native colours to this window** to configure the native palette independently. Unrecognized artwork and controls retain their native appearance.

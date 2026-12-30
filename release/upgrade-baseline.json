@@ -4,8 +4,8 @@
     "sha256": "bb15cd9d4a01f7d725670cb66d31ab8e6f135dc572a84fb16e68c96fa711d82d"
   },
   "ClassySentinel": {
-    "version": "0.8.9.2",
-    "sha256": "348d25b28789424ca493d2045bbb1d811c6187e610b7588c6bf7bbb469b324d9"
+    "version": "0.8.10.0",
+    "sha256": "d5078f182f3ffea2f9958a309bc69340feada44d3b1d0e8b704b7c1ac8a586e1"
   },
   "SentinelProfiles": {
     "version": "0.2.5.0",
@@ -16,24 +16,24 @@
     "sha256": "62280ff3c777ac9dba3c2ef1a20ef2954b03be8eaf8142b26158b35fbca2a262"
   },
   "SentinelHUD": {
-    "version": "0.8.15.0",
-    "sha256": "cd8d8acc2a56301de60dd3f227d7523baa0ce6663afd8430de9c6bdfeaf40d01"
+    "version": "0.8.15.1",
+    "sha256": "6ee4d9309497a6a1aab439ed058e6683a09ac698751d4bce9d471ee0e2d982fb"
   },
   "SentinelHub": {
-    "version": "0.23.1.0",
-    "sha256": "a89c79188e41763dbf811b0e891f3bbadca42c02f9880a8322a2f71f218f08df"
+    "version": "0.23.1.1",
+    "sha256": "2f7fbcacf062d2bf74fa1333429dbb53f19c277c9a4a0f31ef0e4f67b514aec4"
   },
   "SentinelTrain": {
-    "version": "0.1.1.1",
-    "sha256": "b8c49e55fa821db2550d2b8273e2a57b120364b90eb2056277f5cd4aecffaaf7"
+    "version": "0.1.1.2",
+    "sha256": "7d8a5b2a7577a5d182aed1349d225a72f0423c593b80ed7406ab6d75a5ffab95"
   },
   "SentinelLeves": {
-    "version": "0.3.0.0",
-    "sha256": "1708681cfcc42662d5b7a2336b949c71dbe735361683c515cef3f4f8bbf8ded4"
+    "version": "0.3.1.0",
+    "sha256": "59a0381ed91cb34be361368ef34a1695b817d880180aa64960166e6655898c09"
   },
   "SentinelScheduler": {
-    "version": "0.1.4.0",
-    "sha256": "a10714d643a66266229a02b4e0608dc2cade14b02c8fc317fe1e0cbb15ea3034"
+    "version": "0.1.4.1",
+    "sha256": "a19aefb93d68eeeb149f306e17211eb18bb76240fd5a57b4d0aabff4d30d59c7"
   },
   "SentinelRewind": {
     "version": "0.6.0.0",
@@ -44,8 +44,8 @@
     "sha256": "f440d62457ad1e8b679dba4a66daa2d5fe3841c70f8db6a3b31452d3bbff500e"
   },
   "SentinelGoals": {
-    "version": "0.3.0.0",
-    "sha256": "d41215bff9ea22b1a40b373ec63b9967f150e36b460d7e7c6964d7c17ba469b2"
+    "version": "0.3.1.0",
+    "sha256": "1781bad6bf56b386e8e70a2b442ff95df6ebc180b69c587ea18d54818930051d"
   },
   "SentinelInventory": {
     "version": "0.2.0.1",
@@ -76,19 +76,19 @@
     "sha256": "a105d9c15efb06312c4d6c2a5bc00d2b60fc1fb545aeea7a61df90827f75fef7"
   },
   "SentinelExchange": {
-    "version": "0.2.0.3",
-    "sha256": "b3e65e32456bc1db0fc816ec624078bbd3b46cab49a7ee55a35c7b415b0c6dd5"
+    "version": "0.3.0.0",
+    "sha256": "93beb6b267f50c82c4b7ba6eab0ad1a8614e44ce790688bd3be4186249cd0dbe"
   },
   "SentinelWorkshop": {
-    "version": "0.3.0.1",
-    "sha256": "f027b1684d9b12121bb9f3321d0c91170cbf6dbcc46baea35552f25a8ef9c191"
+    "version": "0.4.0.1",
+    "sha256": "f220e3d826a582eb478a4c2b31985a440a9486cacc108187d4f384a1580793a7"
   },
   "SentinelAzure": {
     "version": "0.2.1.1",
     "sha256": "f53c0beb381a3f2ab2c94a9e707d3f3602cc8e0cc543da91fb5df15f3100f751"
   },
   "SentinelPrism": {
-    "version": "0.2.3.0",
-    "sha256": "e1dd9926c3be1c75725adaf306986abf303cf1e220ee9e873e42ddcce4ab2906"
+    "version": "0.2.3.1",
+    "sha256": "4d7f8bd2321a6a594fb9ab054a8a6a45626a473239a4bdc62a2deaace812b589"
   }
 }

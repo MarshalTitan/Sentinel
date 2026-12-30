@@ -1,13 +1,19 @@
 # Shared HUD appearance
 
-The December 27 release connects four independent plugins through SentinelCore 0.12.0.1. Update the ones you use in Dalamud. No new plugin or repository is required.
+Embedded controls use the theme of the window showing them. Update HUD, Prism and Hub together for the shared styling in SentinelCore 0.12.0.2. Profiles continues to manage saved layouts independently. Update the ones you use in Dalamud. No new plugin or repository is required.
 
 | Plugin | Version | Where to start |
 | --- | --- | --- |
-| [Prism](https://github.com/MarshalTitan/SentinelPrism/releases/tag/v0.2.2.0) | 0.2.2.0 | `/sprism hud` or **HUD Elements** |
-| [HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.15.0) | 0.8.15.0 | `/shud` → **Appearance** → **Shared HUD studio** |
-| [Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.23.0.0) | 0.23.0.0 | `/shub hud` or **Appearance** → **HUD elements** |
-| [Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.5.0) | 0.2.5.0 | **Associated layouts** → **HUD elements and rendering** |
+| [Prism](https://github.com/MarshalTitan/SentinelPrism/releases/tag/v0.2.3.2) | 0.2.3.2 | `/sprism hud` or **HUD Elements** |
+| [HUD](https://github.com/MarshalTitan/SentinelHUD/releases/tag/v0.8.15.2) | 0.8.15.2 | `/shud` → **Appearance** → **Shared HUD studio** |
+| [Hub](https://github.com/MarshalTitan/SentinelHub/releases/tag/v0.23.1.2) | 0.23.1.2 | `/shub hud` or **Appearance** → **HUD elements** |
+| [Profiles](https://github.com/MarshalTitan/SentinelProfiles/releases/tag/v0.2.5.1) | 0.2.5.1 | **Associated layouts** → **HUD elements and rendering** |
+
+## Settings inside another window
+
+With Modern 3 / Obsidian selected in Prism, the HUD inspector uses Obsidian rows, switches and headings immediately, even when HUD has never been opened. Selecting Modern 2 in Prism restores that style there. A separate HUD window keeps its own choice. Opening Prism inside Hub uses Hub’s settings for the entire nested panel.
+
+Choose **Hub → Appearance → Synchronize** to share a theme, accents, text size, background opacity or navigation style across plugins. Select the host when assigning individual overrides. Class Swap previews and native game colours keep their own values. The shared draw operation saves nothing. Editing a setting still goes through the plugin that owns it.
 
 ## A first edit
 

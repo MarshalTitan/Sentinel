@@ -38,6 +38,7 @@ internal sealed partial class Monitor
 
     private void ResetCoordination()
     {
+        ResetMovement();
         session = 0;
         requireRestart = false;
         coordinator.Clear();
@@ -66,6 +67,7 @@ internal sealed partial class Monitor
     {
         if (session != 0 && (character != session || Client == ClientActivity.Offline))
         {
+            ResetMovement();
             coordinator.Clear();
             requireRestart = true;
         }
@@ -75,6 +77,7 @@ internal sealed partial class Monitor
         if (!options.Enabled)
         {
             trainSeconds = -1;
+            if (MovementStatus != "No route observed") ResetMovement();
             CoordinationStatus = "Coordination off";
             return;
         }
@@ -85,6 +88,7 @@ internal sealed partial class Monitor
             return;
         }
         session = character;
+        ObserveMovement(pi, agenda);
         slots.Clear();
         foreach (var (id, name) in CoordinationSettings.Supported)
         {
@@ -107,13 +111,13 @@ internal sealed partial class Monitor
         string controller = Coordination.LinkBatch(slots, SentinelActivityLease.CurrentOwner);
         var decision = coordinator.Choose(options, slots, safe, controller,
             Plan.Selected != null, (Plan.PvpCutoff - Now)?.TotalMinutes ?? double.MaxValue,
-            trainSeconds, train?.Phase is "Running" or "Stopping");
+            trainSeconds, train?.Phase is "Running" or "Stopping", id => TravelSeconds(agenda, id), Now < quietUntil);
         CoordinationStatus = decision.Status;
         if (decision.Action == "") return;
         var owner = MtrLease.Owner;
-        if (decision.Action is "Start" or "Resume" && owner.Length > 0 && owner != decision.Id)
+        if (RouteObservation.Blocked(decision.Action, owner, Now < quietUntil))
         {
-            CoordinationStatus = $"Waiting for {owner} to release navigation.";
+            CoordinationStatus = owner.Length > 0 ? $"Waiting for {owner} to release navigation." : MovementStatus;
             return;
         }
         if (decision.Action == "Start" && options.CalendarOnly && Agenda.Queue(decision.Id))

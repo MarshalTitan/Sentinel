@@ -13,13 +13,13 @@ if (!(Test-Path '.scratch/api.zip')) {
 if ((git hash-object .scratch/api.zip) -ne 'bb7a2c5f52625b0e9c112064bad25fe7552daa06') { throw 'Unexpected reference archive.' }
 Expand-Archive .scratch/api.zip -DestinationPath $refs -Force
 $hashes = @{
-  'MarshalTitan.SentinelCore' = 'b5c70b2c63e67f37adca40cbbd35ea7653e6d0c4a90f9c09197ca5c274e90c50'
-  'MarshalTitan.SentinelCore.UI' = 'd555c5423981de64c287724c4b0d326377d6744bdae5af5c06cca931a7f04840'
+  'MarshalTitan.SentinelCore' = '14c4ec5a58723c12fbd42d5a6f861fc111713692a0ca2602f1bc79c1998d26d3'
+  'MarshalTitan.SentinelCore.UI' = 'd825667b1de8ea3339cfdde3973d0aea14df69dfaa2587b5ca5e2419e64c17aa'
 }
 foreach ($name in $hashes.Keys) {
-  $file = "$name.0.12.0.2.nupkg"
+  $file = "$name.0.13.0.1.nupkg"
   if (!(Test-Path ".scratch/packages/$file")) {
-    Invoke-WebRequest -MaximumRetryCount 4 -RetryIntervalSec 6 -Uri "https://github.com/MarshalTitan/SentinelCore/releases/download/v0.12.0.2/$file" -OutFile ".scratch/packages/$file"
+    Invoke-WebRequest -MaximumRetryCount 4 -RetryIntervalSec 6 -Uri "https://github.com/MarshalTitan/SentinelCore/releases/download/v0.13.0.1/$file" -OutFile ".scratch/packages/$file"
   }
   if ((Get-FileHash ".scratch/packages/$file").Hash -ne $hashes[$name]) { throw "Hash mismatch for $name" }
 }

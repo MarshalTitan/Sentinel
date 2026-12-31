@@ -224,6 +224,51 @@ Check("resume interrupted queue", Decide(paused).Action == "Resume");
 coordination.Clear();
 Check("character boundary clears permission", Decide(paused).Action == "");
 Check("fishing interrupts at safe boundary", Decide(running, reserved: true).Action == "Pause");
+{
+    var travelBook = new Agenda();
+    var routeHistory = travelBook.Travel;
+    var observation = new RouteObservation();
+    Check("only launches wait for a navigation lease", RouteObservation.Blocked("Start", craft.Id, false)
+        && RouteObservation.Blocked("Resume", leves.Id, false) && !RouteObservation.Blocked("Pause", craft.Id, true));
+    Check("player motion guards unleased starts", RouteObservation.Blocked("Start", "", true)
+        && !RouteObservation.Blocked("Start", "", false));
+    Check("active route does not count as an arrival", observation.Observe(craft.Id, 1, true, null, now) == 0);
+    Check("measure fresh matching arrival", observation.Observe(craft.Id, 1, false, now.AddSeconds(1.5), now.AddSeconds(2)) == 2);
+    Check("one arrival counts once", observation.Observe(craft.Id, 1, false, now.AddSeconds(1.5), now.AddSeconds(3)) == 0);
+    observation.Observe(craft.Id, 2, true, now, now);
+    Check("cancel without fresh arrival", observation.Observe(craft.Id, 2, false, now, now.AddSeconds(2)) == 0);
+    observation.Observe(craft.Id, 3, true, null, now);
+    Check("replacement route not merged", observation.Observe(craft.Id, 4, false, now.AddSeconds(2), now.AddSeconds(2)) == 0);
+    observation.Observe(craft.Id, 4, true, null, now);
+    Check("observation gap invalidates arrival", observation.Observe(craft.Id, 4, false, now.AddSeconds(5), now.AddSeconds(5)) == 0);
+    observation.Observe(craft.Id, 5, true, null, now);
+    Check("owner changes invalidate arrival", observation.Observe(leves.Id, 5, false, now.AddSeconds(2), now.AddSeconds(2)) == 0);
+    observation.Observe(craft.Id, 6, true, null, now);
+    observation.Reset();
+    Check("no arrival after pause", observation.Observe(craft.Id, 6, false, now.AddSeconds(2), now.AddSeconds(2)) == 0);
+    foreach (var duration in new[]{-1, 1801, 50, 60, 999}) routeHistory.Record(craft.Id,duration);
+    routeHistory.Record("Unknown", 60);
+    Check("bounded route median excludes invalid samples", routeHistory.Seconds(craft.Id)==60 && routeHistory.Seconds("Unknown")==0);
+    for(int n=1;n<=12;n++)routeHistory.Record(leves.Id,n);
+    Check("keep latest eleven durations", routeHistory.Samples[leves.Id].Count==11 && routeHistory.Seconds(leves.Id)==7);
+    var loadedBook=JsonSerializer.Deserialize<Agenda>(JsonSerializer.Serialize(travelBook))!;
+    loadedBook.Clean();
+    Check("history persists without dirty flags", loadedBook.Travel.Seconds(craft.Id)==60 && !loadedBook.Travel.Dirty);
+    Check("old calendar keeps empty history", JsonSerializer.Deserialize<Agenda>("{}")!.Travel.Seconds(craft.Id)==0);
+    var travelOptions = new CoordinationSettings { Enabled=true, AllowInterruptions=true };
+    var travelCoordinator = new Coordination();
+    Dispatch TravelChoice(int trainIn, double fishIn, bool moving = false) =>
+        travelCoordinator.Choose(travelOptions, [craft], true, "", false, fishIn, trainIn, false, routeHistory.Seconds, moving);
+    Check("train preparation includes observed travel", TravelChoice(1259, 60).Action=="");
+    Check("fishing preparation includes observed travel", TravelChoice(-1, 10.5).Action=="");
+    Check("travel fits exactly", TravelChoice(1260, 11).Action=="Start");
+    Check("manual movement holds a handoff", TravelChoice(-1, 60, true).Action=="");
+    Check("reservation still pauses only at a safe boundary", travelCoordinator.Choose(travelOptions,
+        [running], true, craft.Id, true, 0, -1, false, routeHistory.Seconds, true).Action=="Pause");
+    travelOptions.UseTravelEstimates=false;
+    Check("travel opt out preserves original gap", new Coordination().Choose(travelOptions, [craft],
+        true, "", false, 10.5, 1205, false, routeHistory.Seconds).Action=="Start");
+}
 var coop = new Agenda();
 Check("Duo requires accepted and ready",!coop.ImportDuo("""{"Minutes":25,"Ready":true}""",now) &&
     !coop.ImportDuo("""{"Minutes":25,"Accepted":true,"Ready":false}""",now));

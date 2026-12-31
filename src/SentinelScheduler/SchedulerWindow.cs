@@ -249,7 +249,10 @@ internal sealed partial class SchedulerWindow : Window, IDisposable
         SentinelStatusCard.Draw("monitor", "Schedule monitor", Label(plan.State),
             ready ? SentinelCardTone.Enabled : SentinelCardTone.Neutral, UiScale, plan.Reason);
         if (config.Coordination.Enabled)
+        {
             Value("Sentinel workflows", monitor.CoordinationStatus);
+            Value("Movement", monitor.MovementStatus);
+        }
         MonitorControls(active,ready);
         if (ImGui.Button("Reevaluate Schedule"))
             monitor.Refresh();
@@ -478,6 +481,17 @@ internal sealed partial class SchedulerWindow : Window, IDisposable
         if (options.ReserveForTrain)
             Minutes("Train preparation", options.TrainLeadMinutes, v => options.TrainLeadMinutes = v);
         Minutes("Minimum free time before preparation", options.MinimumGapMinutes, v => options.MinimumGapMinutes = v);
+        Toggle("Reserve estimated travel time", options.UseTravelEstimates, v => options.UseTravelEstimates = v);
+        if (options.UseTravelEstimates)
+        {
+            ImGui.TextWrapped("Reserve the median of up to 11 successful routes in addition to the minimum gap. This can advance reminders but never starts a queue before its scheduled time.");
+            foreach (var (id, name) in CoordinationSettings.Supported)
+            {
+                int seconds = monitor.TravelSeconds(Book, id);
+                if (seconds > 0) Value(name + " travel", $"{seconds}s");
+            }
+        }
+        Value("Movement", monitor.MovementStatus);
         Toggle("Pause selected workflows for reservations or higher priorities", options.AllowInterruptions, v => options.AllowInterruptions = v);
         if (options.AllowInterruptions)
             Toggle("Resume only workflows paused by Scheduler", options.ResumeInterrupted, v => options.ResumeInterrupted = v);

@@ -13,7 +13,7 @@ public sealed partial class Plugin
     private ICallGateProvider<string,bool>? planPort;
     private ICallGateProvider<string,bool>? drawHubPort;
     private ulong owner;
-    private DateTimeOffset nextAllowanceCheck;
+    private DateTimeOffset nextAllowanceCheck, nextTravelSave;
     private bool capAnnounced;
 
     private void CheckAllowances(DateTimeOffset now,Agenda book)
@@ -124,6 +124,7 @@ public sealed partial class Plugin
         {
             File.WriteAllText(calendarPath+".tmp",JsonSerializer.Serialize(window.Book));
             File.Move(calendarPath+".tmp",calendarPath!,true);
+            window.Book.Travel.Dirty=false;
             return true;
         }
         catch {window.CalendarError="Could not save this character’s calendar.";return false;}
@@ -133,7 +134,7 @@ public sealed partial class Plugin
     {
         if(owner!=character)
         {
-            owner=character;calendarPath=null;nextAllowanceCheck=default;capAnnounced=false;announced.Clear();window.SetCalendar(null);
+            owner=character;calendarPath=null;nextTravelSave=default;nextAllowanceCheck=default;capAnnounced=false;announced.Clear();window.SetCalendar(null);
             if(character==0)return;
             try
             {
@@ -153,13 +154,19 @@ public sealed partial class Plugin
             CheckAllowances(now,book);
         else window.AllowanceTip="";
         if (book.AdvanceQueues(now,window.Timer)) SaveCalendar();
+        if (book.Travel.Dirty && now >= nextTravelSave && !window.CalendarBusy)
+        {
+            nextTravelSave=now.AddMinutes(2);
+            SaveCalendar();
+        }
         window.Recalculate(now);
         if (!book.Alerts || monitor.Mode!=MonitorMode.Monitoring) return;
         foreach(var row in window.Slots)
         {
             if (row.Preview) continue;
-            var due=row.Requested.AddMinutes(-book.Lead);
-            if(now<due || now>row.Requested.AddMinutes(1) || !announced.Add((row.Item.Id,due.ToUnixTimeSeconds())))continue;
+            int travel=monitor.TravelSeconds(book,row.Item.Activity.Plugin);
+            var due=row.Requested.AddMinutes(-book.Lead).AddSeconds(-travel);
+            if(now<due || now>row.Requested.AddMinutes(1) || !announced.Add((row.Item.Id,row.Requested.ToUnixTimeSeconds())))continue;
             announce($"Calendar · {row.Item.Activity.Plugin} at {row.Requested.ToLocalTime():HH:mm}"+(row.Moved?" · conflict, review the revised time":""));
             if(announced.Count>512)announced.RemoveWhere(x=>x.Item2<now.AddDays(-1).ToUnixTimeSeconds());
         }

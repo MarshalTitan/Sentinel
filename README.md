@@ -70,3 +70,7 @@ Scheduler does not initiate routes or require MappingTheRealm. Keep the dependen
 ## 0.1.4.2 · Appearance
 
 Scheduler now follows Hub’s theme and scale when embedded. Standalone appearance settings and saved schedules are preserved.
+
+## 0.1.4.3 · Travel time
+
+Use Priorities to opt into route estimates from the last eleven observed successful trips per plugin for this character. The median is an estimate across routes. Earlier reminders never authorize earlier starts. Navigation leases and manual motion reported by Hub defer starts and resumes.

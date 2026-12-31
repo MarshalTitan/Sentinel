@@ -4,6 +4,7 @@ public sealed class CoordinationSettings
 {
     // An empty allowlist is the default for both upgrades and fresh installs.
     public bool Enabled { get; set; }
+    public bool UseTravelEstimates { get; set; } = true;
     public bool CalendarOnly { get; set; }
     public bool AllowInterruptions { get; set; }
     public bool ResumeInterrupted { get; set; } = true;
@@ -76,7 +77,7 @@ public sealed class Coordination
 
     public Dispatch Choose(CoordinationSettings options, IReadOnlyList<ActivitySlot> slots,
         bool ready, string owner, bool fishingReserved, double minutesUntilFishing,
-        int trainSeconds, bool trainRunning)
+        int trainSeconds, bool trainRunning, Func<string, int>? travelSeconds = null, bool playerMoving = false)
     {
         if (!options.Enabled) return new("Coordination off");
         interrupted.RemoveWhere(id => !slots.Any(s => s.Id == id && s.Phase is "Paused" or "Stopping"));
@@ -94,14 +95,17 @@ public sealed class Coordination
         var lead = PlanningSettings.ClampMinutes(options.TrainLeadMinutes) * 60;
         bool train = options.ReserveForTrain && trainSeconds >= 0 && trainSeconds <= lead;
         var gap = PlanningSettings.ClampMinutes(options.MinimumGapMinutes);
-        bool shortGap = minutesUntilFishing < gap ||
-            (options.ReserveForTrain && trainSeconds >= 0 && trainSeconds < lead + gap * 60);
         var next = slots.Where(s => (s.CanStart && s.Phase == "Idle" &&
                 (options.CalendarOnly && Agenda.Queue(s.Id)
                     ? s.Scheduled is { Launch: true } a && Agenda.Eligible(a) && a.Activity.Plugin == s.Id
                     : !used.Contains(s.Id)))
                 || (s.CanResume && s.Phase == "Paused" && options.ResumeInterrupted && interrupted.Contains(s.Id)))
             .OrderBy(s => s.Priority).ThenBy(s => interrupted.Contains(s.Id) ? 0 : 1).FirstOrDefault();
+        var travel = next != null && options.UseTravelEstimates
+            ? Math.Clamp(travelSeconds?.Invoke(next.Id) ?? 0, 0, 1800) : 0;
+        bool shortGap = minutesUntilFishing * 60 < gap * 60 + travel ||
+            (options.ReserveForTrain && trainSeconds >= 0 && trainSeconds < lead + gap * 60 + travel);
+        if (playerMoving && !fishingReserved && !train) return new("Waiting for movement to finish");
         if (work != null)
         {
             // The native plugin alone knows the safe boundary between crafts, quests or targets.
@@ -112,7 +116,7 @@ public sealed class Coordination
         }
         if (fishingReserved) return new("Fishing preparation");
         if (trainRunning || train) return new(trainRunning ? "Hunt train active" : "Preparing for the hunt train");
-        if (shortGap) return new("Gap too short to start a queue");
+        if (shortGap) return new(travel > 0 ? $"Gap too short including {travel}s travel" : "Gap too short to start a queue");
         if (next == null) return new("Waiting for an eligible queue");
         return next.Phase == "Paused" ? new($"Resuming {next.Name}", next.Id, "Resume")
             : new($"Starting {next.Name}", next.Id, "Start");

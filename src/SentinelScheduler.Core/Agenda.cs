@@ -22,6 +22,7 @@ public sealed class Agenda
 {
     public List<Appointment> Items { get; set; } = [];
     public List<Sample> Completed { get; set; } = [];
+    public TravelHistory Travel { get; set; } = new();
     public int Lead { get; set; } = 10;
     public bool Alerts { get; set; }
     public static readonly string[] Plugins = ["SentinelHub","SentinelGoals","SentinelReset","SentinelLeves","SentinelWorkshop",
@@ -35,6 +36,7 @@ public sealed class Agenda
         Items = (Items ?? []).Where(i => i is not null && i.Id != Guid.Empty && Valid(i.Activity) && i.Due.Year is >= 2000 and < 2200 &&
             i.Interval is 0 or 1 or 7 && i.Priority is >=1 and <=5).DistinctBy(i => i.Id).Take(128).ToList();
         Completed = (Completed ?? []).Where(c => c is { Minutes: >= 1 and <= 1440 } && Plugins.Contains(c.Plugin)).TakeLast(512).ToList();
+        (Travel ??= new()).Clean();
         Lead = Math.Clamp(Lead, 0, 120);
     }
 

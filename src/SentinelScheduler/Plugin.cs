@@ -84,6 +84,7 @@ public sealed partial class Plugin : IDalamudPlugin
     public void Dispose()
     {
         framework.Update -= Update;
+        if (window.Book?.Travel.Dirty == true && !window.CalendarBusy) SaveCalendar();
         try { windowProvider?.UnregisterFunc(); }
         catch { /* Dalamud may have already closed the gate. */ }
         try { summary?.UnregisterFunc(); } catch { }

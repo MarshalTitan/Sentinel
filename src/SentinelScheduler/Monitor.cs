@@ -122,6 +122,8 @@ internal sealed partial class Monitor(
         Mode = mode;
         if (mode != MonitorMode.Monitoring)
         {
+            observation.Reset();
+            quietUntil = default;
             lastObservedAt = null;
             lastReservation = null;
             seenVoyage = false;

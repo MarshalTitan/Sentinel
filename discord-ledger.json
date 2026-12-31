@@ -404,7 +404,7 @@
     },
     "SentinelAzure:0.3.0.0": {
       "commit": "2136e69f038a595d4c35163e589dfd19ffe9e44e",
-      "status": "queued"
+      "status": "pending"
     }
   }
 }

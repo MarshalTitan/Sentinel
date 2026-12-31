@@ -459,7 +459,8 @@
     },
     "SentinelAzure:0.3.0.1": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-31T12:47:23.485Z"
     },
     "SentinelPrism:0.2.3.3": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",

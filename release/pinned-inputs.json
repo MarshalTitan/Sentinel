@@ -114,10 +114,10 @@
       "api": "navigationApi"
     },
     "SentinelWorkshop": {
-      "tag": "v0.4.0.3",
-      "commit": "fc37ae26af81601be11e78150e9776e87e8a4f2f",
+      "tag": "v0.4.0.4",
+      "commit": "901a6331ea05f766a1d4579b8dc1ad58f0636799",
       "workflow": "release.yml",
-      "job": 163988436925,
+      "job": 163995018817,
       "api": "navigationApi"
     },
     "SentinelAzure": {

@@ -80,8 +80,8 @@
     "sha256": "8468dfc8ff74b16bf116da21c15533bfd13aaaf16bd338caefb871e5a0f79948"
   },
   "SentinelWorkshop": {
-    "version": "0.4.0.2",
-    "sha256": "20dce54018c31d7b5834846816fa286a87e093029227e1db27fe9174b9a0234d"
+    "version": "0.4.0.3",
+    "sha256": "074e5d1f63dc0662faa7c71c44bfca03edb5dfac082ae1a1db2c607e290aeb2d"
   },
   "SentinelAzure": {
     "version": "0.3.0.0",

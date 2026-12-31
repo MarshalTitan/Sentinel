@@ -144,9 +144,9 @@
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.4.0.3",
-      "commit": "fc37ae26af81601be11e78150e9776e87e8a4f2f",
-      "sha256": "074e5d1f63dc0662faa7c71c44bfca03edb5dfac082ae1a1db2c607e290aeb2d"
+      "version": "0.4.0.4",
+      "commit": "901a6331ea05f766a1d4579b8dc1ad58f0636799",
+      "sha256": "fce973d04512868d3dd25f42d8cb6849e22068ae06029a47c600f1f6f8a1c986"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",

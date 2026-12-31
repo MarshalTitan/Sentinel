@@ -20,12 +20,12 @@
     "sha256": "6ee4d9309497a6a1aab439ed058e6683a09ac698751d4bce9d471ee0e2d982fb"
   },
   "SentinelHub": {
-    "version": "0.23.1.2",
-    "sha256": "de371e2aac9e3271ca58aabb38f5d8a1a008512bfa67c7507ffd4b012cc77686"
+    "version": "0.24.0.0",
+    "sha256": "1d118869a4008c028d1bcc445e92f2e32bd598c0779135da66ac5978b47b3ef1"
   },
   "SentinelTrain": {
-    "version": "0.1.1.3",
-    "sha256": "a002567760f1e3d37e725c1e5d5e90963ab0a299d56522c3ea6008b3ea77000a"
+    "version": "0.1.1.4",
+    "sha256": "a5eb541e91bccf6d4791378f591bd1ef9a7aed046b0db0fd43893761ed909dd4"
   },
   "SentinelLeves": {
     "version": "0.3.1.3",

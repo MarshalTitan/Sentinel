@@ -469,7 +469,7 @@
     },
     "SentinelHub:0.24.0.1": {
       "commit": "35f17b9f4f9fef45231139145f1c495cf701067a",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelTrain:0.1.1.5": {
       "commit": "35f17b9f4f9fef45231139145f1c495cf701067a",

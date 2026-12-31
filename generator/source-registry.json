@@ -4,9 +4,9 @@
     "SRankSentinel": {
       "repository": "SRankSentinel",
       "branch": "main",
-      "version": "0.8.4.2",
-      "commit": "86115d76a16b3abc6d92805d54023318bd224cd6",
-      "sha256": "98c3d3768d54991ecdff444dba3fc14f29a08b3bfef764767decc7324840324d"
+      "version": "0.8.4.3",
+      "commit": "affaec3c0bc9c5e6890cd75e219c1964bfbe3985",
+      "sha256": "ca7f1ebc6f4b55984912f977e0a39476dc60b99f52ff98ba92d6b59e36dee756"
     },
     "ClassySentinel": {
       "repository": "ClassySentinel",
@@ -39,9 +39,9 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.23.1.2",
-      "commit": "24cec9d73abc2c0e8c1c2eccebcb1168325daca2",
-      "sha256": "de371e2aac9e3271ca58aabb38f5d8a1a008512bfa67c7507ffd4b012cc77686"
+      "version": "0.24.0.0",
+      "commit": "be4e27974799de13ddf4fdb4f1e944d32bd9026e",
+      "sha256": "1d118869a4008c028d1bcc445e92f2e32bd598c0779135da66ac5978b47b3ef1"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
@@ -53,9 +53,9 @@
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.3.1.3",
-      "commit": "6ed30c7ee7613e794c4b961501c6077d15449e2a",
-      "sha256": "76a7506e7b3926c2ca5087557feb5c2a0e9513d32ddaf2f16e3c7a243fd0eb6d"
+      "version": "0.3.1.4",
+      "commit": "da86ec4989794e072046cbc437e48d13e81e9677",
+      "sha256": "c8b1a882c2dc1b85049dea5b29f03a58012936a9af05855521b692b46a922516"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
@@ -116,9 +116,9 @@
     "SentinelRoster": {
       "repository": "SentinelRoster",
       "branch": "main",
-      "version": "0.2.0.3",
-      "commit": "373008f9fb710d87dae616510898bcaf9c975b60",
-      "sha256": "929377212fd93c13f16e058e09bd720d0a2872eb790ef612a98da2c7e0adcd01"
+      "version": "0.2.0.4",
+      "commit": "1ebb125016b6baeaf348695ff7417d56b9af8303",
+      "sha256": "22eb17a367f36af71e358eb0cba4e4caab99a8aebde62ace7c9a4e8623688ec7"
     },
     "SentinelGlamour": {
       "repository": "SentinelGlamour",
@@ -144,9 +144,9 @@
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.4.0.2",
-      "commit": "7e2fddf2868b745728021d24a3b847a04926ea91",
-      "sha256": "20dce54018c31d7b5834846816fa286a87e093029227e1db27fe9174b9a0234d"
+      "version": "0.4.0.3",
+      "commit": "fc37ae26af81601be11e78150e9776e87e8a4f2f",
+      "sha256": "074e5d1f63dc0662faa7c71c44bfca03edb5dfac082ae1a1db2c607e290aeb2d"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",
@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.2.3.2",
-      "commit": "d04ee8ec065256db8bb909568e40f4aaf9ca6318",
-      "sha256": "36f200561f010d87ed8c424d05a83542080cdca775b17cb4063538b6a04cba78"
+      "version": "0.2.3.3",
+      "commit": "af6ad6aa63b47593ac9a8ab5e2a40255d2577b42",
+      "sha256": "310170a51de96dc3e67ef6b78dd7ae8f6702521d964ba072db7d7871daafde8e"
     }
   },
   "core": {
@@ -297,6 +297,23 @@
         "MarshalTitan.SentinelCore.UI.0.12.0.2.nupkg": {
           "sha256": "d555c5423981de64c287724c4b0d326377d6744bdae5af5c06cca931a7f04840",
           "sha512": "vFX6eWKDrq+yLFWUqKpvuR+0A+AixuHxrQ5P+rVrtRHtFPf+4VDqwUP1qDTOjU8PPUuQreQdJtKU3/TeM1sDEw=="
+        }
+      }
+    },
+    "v0.13.0.1": {
+      "commit": "60f3102b31ceb96c6e4a82c0aa9e588e7d86d800",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.13.0.1.nupkg": {
+          "sha256": "14c4ec5a58723c12fbd42d5a6f861fc111713692a0ca2602f1bc79c1998d26d3",
+          "sha512": "NraKbbskNnxRe2MOEt+Qxx0BUeMSv7TshRFos/IoxZHl+kVvy7748P6yjdcVxBfAwKZwKjT1W9ZvVVzbHS1UOA=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.13.0.1.nupkg": {
+          "sha256": "cb432103d4c9564cc4a90ff82df6e8067c61e43cf2867f902af92e5594c767a6",
+          "sha512": "v0myCOinbuqDfJ0ff3ab8eh4KbEVWUROX/z6pfeGLxju0GlqEhuxXK7rHeCTWhdyCkbEMPbV0mdlugB1EyuNLw=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.13.0.1.nupkg": {
+          "sha256": "d825667b1de8ea3339cfdde3973d0aea14df69dfaa2587b5ca5e2419e64c17aa",
+          "sha512": "irE3fMDPzKXKxodDFoAtkhP/5v3wlsGGWMYNpIPsUUMxglEg9JbaNlhNMEenUPP4h93wvtZfVTzsCWulc+QQpw=="
         }
       }
     }

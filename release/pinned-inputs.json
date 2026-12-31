@@ -6,10 +6,10 @@
   },
   "repositories": {
     "SRankSentinel": {
-      "tag": "v0.8.4.2",
-      "commit": "86115d76a16b3abc6d92805d54023318bd224cd6",
+      "tag": "v0.8.4.3",
+      "commit": "affaec3c0bc9c5e6890cd75e219c1964bfbe3985",
       "workflow": "build.yml",
-      "job": 160942588975,
+      "job": 163988447609,
       "api": "navigationApi"
     },
     "ClassySentinel": {
@@ -38,10 +38,10 @@
       "coreCommit": "1b7aacefb6efcf696301beeaf52c243779736621"
     },
     "SentinelHub": {
-      "tag": "v0.23.1.2",
-      "commit": "24cec9d73abc2c0e8c1c2eccebcb1168325daca2",
+      "tag": "v0.24.0.0",
+      "commit": "be4e27974799de13ddf4fdb4f1e944d32bd9026e",
       "workflow": "build.yml",
-      "job": 163030341964
+      "job": 163988236253
     },
     "SentinelRewind": {
       "tag": "v0.6.0.1",
@@ -88,10 +88,10 @@
       "job": 160942800248
     },
     "SentinelRoster": {
-      "tag": "v0.2.0.3",
-      "commit": "373008f9fb710d87dae616510898bcaf9c975b60",
+      "tag": "v0.2.0.4",
+      "commit": "1ebb125016b6baeaf348695ff7417d56b9af8303",
       "workflow": "release.yml",
-      "job": 160942792273
+      "job": 163989151036
     },
     "SentinelGlamour": {
       "tag": "v0.2.0.2",
@@ -114,10 +114,10 @@
       "api": "navigationApi"
     },
     "SentinelWorkshop": {
-      "tag": "v0.4.0.2",
-      "commit": "7e2fddf2868b745728021d24a3b847a04926ea91",
+      "tag": "v0.4.0.3",
+      "commit": "fc37ae26af81601be11e78150e9776e87e8a4f2f",
       "workflow": "release.yml",
-      "job": 163030470959,
+      "job": 163988436925,
       "api": "navigationApi"
     },
     "SentinelAzure": {
@@ -128,17 +128,17 @@
       "api": "navigationApi"
     },
     "SentinelCore": {
-      "tag": "v0.12.0.2",
-      "commit": "1b7aacefb6efcf696301beeaf52c243779736621",
+      "tag": "v0.13.0.1",
+      "commit": "60f3102b31ceb96c6e4a82c0aa9e588e7d86d800",
       "workflow": "build.yml",
-      "job": 163029080578,
+      "job": 163987472631,
       "api": "navigationApi"
     },
     "SentinelPrism": {
-      "tag": "v0.2.3.2",
-      "commit": "d04ee8ec065256db8bb909568e40f4aaf9ca6318",
+      "tag": "v0.2.3.3",
+      "commit": "af6ad6aa63b47593ac9a8ab5e2a40255d2577b42",
       "workflow": "release.yml",
-      "job": 163030322726,
+      "job": 163987266720,
       "api": "navigationApi"
     }
   },

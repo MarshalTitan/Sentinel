@@ -1,7 +1,7 @@
 {
   "SRankSentinel": {
-    "version": "0.8.4.1",
-    "sha256": "bb15cd9d4a01f7d725670cb66d31ab8e6f135dc572a84fb16e68c96fa711d82d"
+    "version": "0.8.4.2",
+    "sha256": "98c3d3768d54991ecdff444dba3fc14f29a08b3bfef764767decc7324840324d"
   },
   "ClassySentinel": {
     "version": "0.8.10.0",
@@ -20,16 +20,16 @@
     "sha256": "6ee4d9309497a6a1aab439ed058e6683a09ac698751d4bce9d471ee0e2d982fb"
   },
   "SentinelHub": {
-    "version": "0.23.1.1",
-    "sha256": "2f7fbcacf062d2bf74fa1333429dbb53f19c277c9a4a0f31ef0e4f67b514aec4"
+    "version": "0.23.1.2",
+    "sha256": "de371e2aac9e3271ca58aabb38f5d8a1a008512bfa67c7507ffd4b012cc77686"
   },
   "SentinelTrain": {
     "version": "0.1.1.2",
     "sha256": "7d8a5b2a7577a5d182aed1349d225a72f0423c593b80ed7406ab6d75a5ffab95"
   },
   "SentinelLeves": {
-    "version": "0.3.1.2",
-    "sha256": "8889d40abaf984a84c5e39be060d2fb0844da2a706239b1077e1e483e7e36b35"
+    "version": "0.3.1.3",
+    "sha256": "76a7506e7b3926c2ca5087557feb5c2a0e9513d32ddaf2f16e3c7a243fd0eb6d"
   },
   "SentinelScheduler": {
     "version": "0.1.4.1",
@@ -64,8 +64,8 @@
     "sha256": "1c92203a86a35bb016a2482a5a033613f7c166d9834420bb56f96d6728a640d1"
   },
   "SentinelRoster": {
-    "version": "0.2.0.2",
-    "sha256": "d9b9ccf6e20e59fa2a9cac57ba167fdf69d5b7f78d3def09d65735534dca7278"
+    "version": "0.2.0.3",
+    "sha256": "929377212fd93c13f16e058e09bd720d0a2872eb790ef612a98da2c7e0adcd01"
   },
   "SentinelGlamour": {
     "version": "0.2.0.1",
@@ -80,15 +80,15 @@
     "sha256": "93beb6b267f50c82c4b7ba6eab0ad1a8614e44ce790688bd3be4186249cd0dbe"
   },
   "SentinelWorkshop": {
-    "version": "0.4.0.1",
-    "sha256": "f220e3d826a582eb478a4c2b31985a440a9486cacc108187d4f384a1580793a7"
+    "version": "0.4.0.2",
+    "sha256": "20dce54018c31d7b5834846816fa286a87e093029227e1db27fe9174b9a0234d"
   },
   "SentinelAzure": {
     "version": "0.2.1.2",
     "sha256": "98e82dca3efa8b564e01154c6a33727a86a6896383d242d5f55d0ddc627aca20"
   },
   "SentinelPrism": {
-    "version": "0.2.3.1",
-    "sha256": "4d7f8bd2321a6a594fb9ab054a8a6a45626a473239a4bdc62a2deaace812b589"
+    "version": "0.2.3.2",
+    "sha256": "36f200561f010d87ed8c424d05a83542080cdca775b17cb4063538b6a04cba78"
   }
 }

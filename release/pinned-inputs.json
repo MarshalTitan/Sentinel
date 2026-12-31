@@ -135,10 +135,10 @@
       "api": "navigationApi"
     },
     "SentinelPrism": {
-      "tag": "v0.2.3.6",
-      "commit": "0681d7c66e72071a36b44bd40567698db93e3ec9",
+      "tag": "v0.2.3.7",
+      "commit": "e58beab0a74a3206ed84bb30b8a97cd981e05385",
       "workflow": "release.yml",
-      "job": 164020788597,
+      "job": 164025466299,
       "api": "navigationApi"
     }
   },

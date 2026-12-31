@@ -419,7 +419,8 @@
     },
     "SentinelTrain:0.1.1.4": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2026-12-31T12:46:57.343Z"
     },
     "SentinelLeves:0.3.1.4": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",

@@ -28,8 +28,8 @@
     "sha256": "a5eb541e91bccf6d4791378f591bd1ef9a7aed046b0db0fd43893761ed909dd4"
   },
   "SentinelLeves": {
-    "version": "0.3.1.3",
-    "sha256": "76a7506e7b3926c2ca5087557feb5c2a0e9513d32ddaf2f16e3c7a243fd0eb6d"
+    "version": "0.3.1.4",
+    "sha256": "c8b1a882c2dc1b85049dea5b29f03a58012936a9af05855521b692b46a922516"
   },
   "SentinelScheduler": {
     "version": "0.1.4.2",
@@ -88,7 +88,7 @@
     "sha256": "65ace5b4c98980bd0abba355f747ed900166c94881ce99972c5e747aae2ea88a"
   },
   "SentinelPrism": {
-    "version": "0.2.3.3",
-    "sha256": "310170a51de96dc3e67ef6b78dd7ae8f6702521d964ba072db7d7871daafde8e"
+    "version": "0.2.3.4",
+    "sha256": "f52af596351ae7a7d2fdd6189ec026b63fad7ac9eb6583339659b4b6e422b97d"
   }
 }

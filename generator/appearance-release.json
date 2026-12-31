@@ -6,7 +6,7 @@
   "SentinelHUD": "0.8.15.2",
   "SentinelHub": "0.24.0.1",
   "SentinelTrain": "0.1.1.5",
-  "SentinelLeves": "0.3.1.4",
+  "SentinelLeves": "0.3.1.5",
   "SentinelScheduler": "0.1.4.3",
   "SentinelRewind": "0.6.1.0",
   "SentinelDuo": "0.4.0.3",
@@ -21,5 +21,5 @@
   "SentinelExchange": "0.3.0.2",
   "SentinelWorkshop": "0.4.0.4",
   "SentinelAzure": "0.3.0.1",
-  "SentinelPrism": "0.2.3.4"
+  "SentinelPrism": "0.2.3.5"
 }

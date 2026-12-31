@@ -199,15 +199,15 @@
     "Punchline": "Plan worldwide leves, prepare Workshop batches and level crafting or gathering jobs.",
     "Description": "Open /sentinelleves or Sentinel Hub. Review the queue, allowances, materials and acquisition permissions before Start Full Automation. Job Leveling requests one useful batch at a time. Review acquisition modes, ingredient vendors and limits in Materials. Automated gil shopping requires separate permission in Workshop. Supported routes need supervised testing. Partial routes need player help. Movement requires MappingTheRealm 2.0+ from Puni.sh.",
     "InternalName": "SentinelLeves",
-    "AssemblyVersion": "0.3.1.4",
-    "TestingAssemblyVersion": "0.3.1.4",
+    "AssemblyVersion": "0.3.1.5",
+    "TestingAssemblyVersion": "0.3.1.5",
     "DalamudApiLevel": 15,
     "TestingDalamudApiLevel": 15,
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/MarshalTitan/SentinelLeves",
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.4/SentinelLeves.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.4/SentinelLeves.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.4/SentinelLeves.zip",
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.5/SentinelLeves.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.5/SentinelLeves.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelLeves/releases/download/v0.3.1.5/SentinelLeves.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
     "IsAvailableForTesting": true,
@@ -219,7 +219,7 @@
       "tradecraft"
     ],
     "DownloadCount": 0,
-    "LastUpdate": 1798720548,
+    "LastUpdate": 1798723704,
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelLeves/main/assets/leves-crest.png",
     "SupportsProfiles": true
   },
@@ -630,11 +630,11 @@
   {
     "AcceptsFeedback": true,
     "ApplicableVersion": "any",
-    "AssemblyVersion": "0.2.3.4",
+    "AssemblyVersion": "0.2.3.5",
     "Author": "MTitan",
     "CanUnloadAsync": false,
     "DalamudApiLevel": 15,
-    "Description": "Improves DoW/DoM and DoH/DoL readability in Character → Classes/Jobs. Both labels use bright outlined text on the themed switch, including nested and dimmed captions. Preserves native selection, job rows and Delivery Moogle styling. Enable Character, tabs and Automatic text contrast. Open /sprism diagnostics for live contrast and resource checks or local Rewind review. Use /sprism contrast for installed layouts. Native styling requires game build approval. Use /sprism off to stop it. Manage packs separately in Penumbra. In-game visual verification remains pending.",
+    "Description": "Fixes partial styling of the DoW/DoM and DoH/DoL switch under Classes/Jobs. Prism now styles both labels and the selected segment together, or keeps the entire native selector. Check Last Classes/Jobs selector in diagnostics. Enable Character, tabs and Automatic text contrast. Open /sprism diagnostics for live contrast and resource checks or local Rewind review. Use /sprism contrast for installed layouts. Native styling requires game build approval. Use /sprism off to stop it. Manage packs separately in Penumbra. In-game visual verification remains pending.",
     "IconUrl": "https://raw.githubusercontent.com/MarshalTitan/SentinelPrism/main/assets/icon.png",
     "InternalName": "SentinelPrism",
     "LoadPriority": 0,
@@ -649,13 +649,13 @@
       "ui",
       "appearance"
     ],
-    "TestingAssemblyVersion": "0.2.3.4",
+    "TestingAssemblyVersion": "0.2.3.5",
     "TestingDalamudApiLevel": 15,
-    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.4/SentinelPrism.zip",
-    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.4/SentinelPrism.zip",
-    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.4/SentinelPrism.zip",
+    "DownloadLinkInstall": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.5/SentinelPrism.zip",
+    "DownloadLinkUpdate": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.5/SentinelPrism.zip",
+    "DownloadLinkTesting": "https://github.com/MarshalTitan/SentinelPrism/releases/download/v0.2.3.5/SentinelPrism.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "LastUpdate": 1798722530
+    "LastUpdate": 1798723701
   }
 ]

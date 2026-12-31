@@ -128,17 +128,17 @@
       "api": "navigationApi"
     },
     "SentinelCore": {
-      "tag": "v0.13.0.2",
-      "commit": "e6f520713f716cad7f2688d7bf73d552e7159ebd",
+      "tag": "v0.13.0.3",
+      "commit": "7e70218f164ddde2db38dcb39ad4237d8fb1314c",
       "workflow": "build.yml",
-      "job": 163994145510,
+      "job": 164011714112,
       "api": "navigationApi"
     },
     "SentinelPrism": {
-      "tag": "v0.2.3.4",
-      "commit": "f80f6fae94d58f8c40d1b923bafa50078b8aa800",
+      "tag": "v0.2.3.5",
+      "commit": "52fcdff2a37e365f38bff3bde22b47ab638b6a05",
       "workflow": "release.yml",
-      "job": 164003684538,
+      "job": 164012824789,
       "api": "navigationApi"
     }
   },

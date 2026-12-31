@@ -53,9 +53,9 @@
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.3.1.4",
-      "commit": "da86ec4989794e072046cbc437e48d13e81e9677",
-      "sha256": "c8b1a882c2dc1b85049dea5b29f03a58012936a9af05855521b692b46a922516"
+      "version": "0.3.1.5",
+      "commit": "516151625a4b4efaae5da0ecefc5d63c7117cf30",
+      "sha256": "f11754e3bf838eca1c3a8f0d28e1cea1a3e71cb0b4d05adfc47c5ae3e20ac0f9"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.2.3.4",
-      "commit": "f80f6fae94d58f8c40d1b923bafa50078b8aa800",
-      "sha256": "f52af596351ae7a7d2fdd6189ec026b63fad7ac9eb6583339659b4b6e422b97d"
+      "version": "0.2.3.5",
+      "commit": "52fcdff2a37e365f38bff3bde22b47ab638b6a05",
+      "sha256": "e7d36350c21553aa5244baa02a8645dc8558cac087ff002902cb05d75b211a6d"
     }
   },
   "core": {
@@ -331,6 +331,23 @@
         "MarshalTitan.SentinelCore.UI.0.13.0.2.nupkg": {
           "sha256": "18a49ed5ffdd6c186d25146e9791e486332355cad69287972b14e520efc9b07f",
           "sha512": "4wNxMxN8w/N0jR2X/HCwbhyQu+X83+PnkoYaezR3/KqgMO39slDsMMcbcyEuiCWd8IP9hXq04izUyVEA8UP7hw=="
+        }
+      }
+    },
+    "v0.13.0.3": {
+      "commit": "7e70218f164ddde2db38dcb39ad4237d8fb1314c",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.13.0.3.nupkg": {
+          "sha256": "c157d3f29560bf4ac35b82b3c5400a4d6d64acd576df7f84f8a0906bae1b3921",
+          "sha512": "eqVynSET2+N8MHpRCw+UBMToCtakOjcrPyy0PWRvy4CTEac2criMt8z+UJuxBEqsVmVdv2E/mEHdSFPNlSBbxw=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.13.0.3.nupkg": {
+          "sha256": "4da4c78e79c9ed396ecd5ee5828063a3ee97ea0ec1c7f6da003e9e92c3fd0b2e",
+          "sha512": "DvMUdJVu4+/igD9CJge0/LoAc2qHfCtRShSjSUR9Oejt1i+hW1bxql1CiHHUxYCZJ/2XiQgegJh5bttXImz3eQ=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.13.0.3.nupkg": {
+          "sha256": "b10caf1b0139926778b401911138cfa0254672db81f1ae7b38601d51acd371f2",
+          "sha512": "feEn0vxaWaWCgT0mXJY5EC/Ne277BsQpNqVo2q0zv8+euRavPvd7+s7iyoeILH8S18PGztciCcimGvGeq2AljQ=="
         }
       }
     }

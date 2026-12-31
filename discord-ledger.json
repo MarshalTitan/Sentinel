@@ -439,7 +439,7 @@
     },
     "SentinelSpoils:0.2.0.4": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",
-      "status": "queued"
+      "status": "pending"
     },
     "SentinelRoster:0.2.0.4": {
       "commit": "fbe09b25a4848cd585ae0e36b31fc4bd869a33bb",

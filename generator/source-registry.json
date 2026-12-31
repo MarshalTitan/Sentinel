@@ -60,9 +60,9 @@
     "SentinelScheduler": {
       "repository": "Sentinel",
       "branch": "scheduler-releases",
-      "version": "0.1.4.2",
-      "commit": "6544fb19476ec441224c0af7b30ca1791cb3eac2",
-      "sha256": "12af7fa6acfe8926e9e5c19043cb86d4cd17856b070a19c96b4c418c65861bff"
+      "version": "0.1.4.3",
+      "commit": "83b191aa7ca1a5da1b4604d1c827edfa5b4bdc82",
+      "sha256": "67256be32416d8cce2723434e370f570a58c424877515282225eb930fb189c95"
     },
     "SentinelRewind": {
       "repository": "SentinelRewind",
@@ -95,9 +95,9 @@
     "SentinelSpoils": {
       "repository": "SentinelSpoils",
       "branch": "main",
-      "version": "0.2.0.3",
-      "commit": "9d2213eb9ac95ba12ddc2c3e7b74e008c315daae",
-      "sha256": "f08a0db29cbaed33c7d21fce80be3776f860b12b317df888beec79701fd9789c"
+      "version": "0.2.0.4",
+      "commit": "6e73807bac6edb49749d2171fd5452ace447b06b",
+      "sha256": "60430e17695f4d934301e16997a1863f0cbcd7d7524f641847172c1d9932880b"
     },
     "SentinelFarms": {
       "repository": "SentinelFarms",
@@ -137,9 +137,9 @@
     "SentinelExchange": {
       "repository": "SentinelExchange",
       "branch": "main",
-      "version": "0.3.0.1",
-      "commit": "b47e24762b1d3756927f1494fe82bd75b4d39874",
-      "sha256": "8468dfc8ff74b16bf116da21c15533bfd13aaaf16bd338caefb871e5a0f79948"
+      "version": "0.3.0.2",
+      "commit": "7d5f39e4054b4f590e46dffe9bb5130b3e42e0d3",
+      "sha256": "74fcbaea199096019df841a1624d56c01266e5ef496d95e7b7393b368bfd82f3"
     },
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",

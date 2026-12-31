@@ -32,8 +32,8 @@
     "sha256": "76a7506e7b3926c2ca5087557feb5c2a0e9513d32ddaf2f16e3c7a243fd0eb6d"
   },
   "SentinelScheduler": {
-    "version": "0.1.4.1",
-    "sha256": "a19aefb93d68eeeb149f306e17211eb18bb76240fd5a57b4d0aabff4d30d59c7"
+    "version": "0.1.4.2",
+    "sha256": "12af7fa6acfe8926e9e5c19043cb86d4cd17856b070a19c96b4c418c65861bff"
   },
   "SentinelRewind": {
     "version": "0.6.0.1",
@@ -52,8 +52,8 @@
     "sha256": "44aa07dc5105a89d753d973cd78702ce53f390ee9f9847fbd091431aead7402b"
   },
   "SentinelSpoils": {
-    "version": "0.2.0.2",
-    "sha256": "4fec76ac1a5b515ccbcc1485a3eb505123c7f98d8f27d9e184cc5df5df121bf5"
+    "version": "0.2.0.3",
+    "sha256": "f08a0db29cbaed33c7d21fce80be3776f860b12b317df888beec79701fd9789c"
   },
   "SentinelFarms": {
     "version": "0.2.0.2",
@@ -76,8 +76,8 @@
     "sha256": "a105d9c15efb06312c4d6c2a5bc00d2b60fc1fb545aeea7a61df90827f75fef7"
   },
   "SentinelExchange": {
-    "version": "0.3.0.0",
-    "sha256": "93beb6b267f50c82c4b7ba6eab0ad1a8614e44ce790688bd3be4186249cd0dbe"
+    "version": "0.3.0.1",
+    "sha256": "8468dfc8ff74b16bf116da21c15533bfd13aaaf16bd338caefb871e5a0f79948"
   },
   "SentinelWorkshop": {
     "version": "0.4.0.2",

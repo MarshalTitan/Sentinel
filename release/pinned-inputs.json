@@ -70,10 +70,10 @@
       "job": 160942745814
     },
     "SentinelSpoils": {
-      "tag": "v0.2.0.3",
-      "commit": "9d2213eb9ac95ba12ddc2c3e7b74e008c315daae",
+      "tag": "v0.2.0.4",
+      "commit": "6e73807bac6edb49749d2171fd5452ace447b06b",
       "workflow": "release.yml",
-      "job": 160942732088
+      "job": 163991746033
     },
     "SentinelFarms": {
       "tag": "v0.2.0.3",
@@ -107,10 +107,10 @@
       "api": "navigationApi"
     },
     "SentinelExchange": {
-      "tag": "v0.3.0.1",
-      "commit": "b47e24762b1d3756927f1494fe82bd75b4d39874",
+      "tag": "v0.3.0.2",
+      "commit": "7d5f39e4054b4f590e46dffe9bb5130b3e42e0d3",
       "workflow": "release.yml",
-      "job": 163030487372,
+      "job": 163991933290,
       "api": "navigationApi"
     },
     "SentinelWorkshop": {

@@ -121,10 +121,10 @@
       "api": "navigationApi"
     },
     "SentinelAzure": {
-      "tag": "v0.2.1.2",
-      "commit": "ad1c4e9b239b3bd587f0b5e7fcca3af905701df0",
+      "tag": "v0.3.0.0",
+      "commit": "5cd06f3c28b99bcb357e82aa46803f37c8ac6aab",
       "workflow": "release.yml",
-      "job": 160942839111,
+      "job": 163785088368,
       "api": "navigationApi"
     },
     "SentinelCore": {

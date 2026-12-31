@@ -84,8 +84,8 @@
     "sha256": "f220e3d826a582eb478a4c2b31985a440a9486cacc108187d4f384a1580793a7"
   },
   "SentinelAzure": {
-    "version": "0.2.1.1",
-    "sha256": "f53c0beb381a3f2ab2c94a9e707d3f3602cc8e0cc543da91fb5df15f3100f751"
+    "version": "0.2.1.2",
+    "sha256": "98e82dca3efa8b564e01154c6a33727a86a6896383d242d5f55d0ddc627aca20"
   },
   "SentinelPrism": {
     "version": "0.2.3.1",

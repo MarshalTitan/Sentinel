@@ -151,9 +151,9 @@
     "SentinelAzure": {
       "repository": "SentinelAzure",
       "branch": "main",
-      "version": "0.2.1.2",
-      "commit": "ad1c4e9b239b3bd587f0b5e7fcca3af905701df0",
-      "sha256": "98e82dca3efa8b564e01154c6a33727a86a6896383d242d5f55d0ddc627aca20"
+      "version": "0.3.0.0",
+      "commit": "5cd06f3c28b99bcb357e82aa46803f37c8ac6aab",
+      "sha256": "65ace5b4c98980bd0abba355f747ed900166c94881ce99972c5e747aae2ea88a"
     },
     "SentinelPrism": {
       "repository": "SentinelPrism",

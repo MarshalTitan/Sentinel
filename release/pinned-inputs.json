@@ -44,10 +44,10 @@
       "job": 163988236253
     },
     "SentinelRewind": {
-      "tag": "v0.6.0.1",
-      "commit": "352f4a94e109abd69a6691056a079e4c8d7b85af",
+      "tag": "v0.6.1.0",
+      "commit": "1fb5b67d91134e94d095da9ead0b4ba2b84862a1",
       "workflow": "release.yml",
-      "job": 160942675323,
+      "job": 163989793780,
       "api": "navigationApi"
     },
     "SentinelDuo": {
@@ -121,10 +121,10 @@
       "api": "navigationApi"
     },
     "SentinelAzure": {
-      "tag": "v0.3.0.0",
-      "commit": "5cd06f3c28b99bcb357e82aa46803f37c8ac6aab",
+      "tag": "v0.3.0.1",
+      "commit": "a244a507b48c9b8c89e384ec88a8c3f7af872da3",
       "workflow": "release.yml",
-      "job": 163785088368,
+      "job": 163989781420,
       "api": "navigationApi"
     },
     "SentinelCore": {

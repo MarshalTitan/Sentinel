@@ -46,9 +46,9 @@
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
       "branch": "main",
-      "version": "0.1.1.3",
-      "commit": "0431f038186162bdb79fccb590d97f5628dc6367",
-      "sha256": "a002567760f1e3d37e725c1e5d5e90963ab0a299d56522c3ea6008b3ea77000a"
+      "version": "0.1.1.4",
+      "commit": "18b54aec9636162e885fa7465733dea09fc7e35a",
+      "sha256": "a5eb541e91bccf6d4791378f591bd1ef9a7aed046b0db0fd43893761ed909dd4"
     },
     "SentinelLeves": {
       "repository": "SentinelLeves",
@@ -67,9 +67,9 @@
     "SentinelRewind": {
       "repository": "SentinelRewind",
       "branch": "main",
-      "version": "0.6.0.1",
-      "commit": "352f4a94e109abd69a6691056a079e4c8d7b85af",
-      "sha256": "54f3e0a1e2d0e2a131eb161518c01b82bc14823779063d37334a2e0065db65bb"
+      "version": "0.6.1.0",
+      "commit": "1fb5b67d91134e94d095da9ead0b4ba2b84862a1",
+      "sha256": "e2d38c2737ca2bf72bd80d7da76550356655b606e9eb2b840d33f264c5149230"
     },
     "SentinelDuo": {
       "repository": "SentinelDuo",
@@ -151,9 +151,9 @@
     "SentinelAzure": {
       "repository": "SentinelAzure",
       "branch": "main",
-      "version": "0.3.0.0",
-      "commit": "5cd06f3c28b99bcb357e82aa46803f37c8ac6aab",
-      "sha256": "65ace5b4c98980bd0abba355f747ed900166c94881ce99972c5e747aae2ea88a"
+      "version": "0.3.0.1",
+      "commit": "a244a507b48c9b8c89e384ec88a8c3f7af872da3",
+      "sha256": "62d3ebcfd28d9c9210d965b4ddcc9f59f704020dce9bbe8a9cd84a97472c86d3"
     },
     "SentinelPrism": {
       "repository": "SentinelPrism",

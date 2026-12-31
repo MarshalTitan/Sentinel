@@ -5,10 +5,10 @@
   "SentinelRelay": "0.5.0.23",
   "SentinelHUD": "0.8.15.2",
   "SentinelHub": "0.24.0.0",
-  "SentinelTrain": "0.1.1.3",
+  "SentinelTrain": "0.1.1.4",
   "SentinelLeves": "0.3.1.4",
   "SentinelScheduler": "0.1.4.2",
-  "SentinelRewind": "0.6.0.1",
+  "SentinelRewind": "0.6.1.0",
   "SentinelDuo": "0.4.0.3",
   "SentinelGoals": "0.3.1.1",
   "SentinelInventory": "0.2.0.2",
@@ -20,6 +20,6 @@
   "SentinelAtlas": "0.1.2.2",
   "SentinelExchange": "0.3.0.1",
   "SentinelWorkshop": "0.4.0.3",
-  "SentinelAzure": "0.3.0.0",
+  "SentinelAzure": "0.3.0.1",
   "SentinelPrism": "0.2.3.3"
 }

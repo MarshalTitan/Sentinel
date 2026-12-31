@@ -158,9 +158,9 @@
     "SentinelPrism": {
       "repository": "SentinelPrism",
       "branch": "main",
-      "version": "0.2.3.3",
-      "commit": "af6ad6aa63b47593ac9a8ab5e2a40255d2577b42",
-      "sha256": "310170a51de96dc3e67ef6b78dd7ae8f6702521d964ba072db7d7871daafde8e"
+      "version": "0.2.3.4",
+      "commit": "f80f6fae94d58f8c40d1b923bafa50078b8aa800",
+      "sha256": "f52af596351ae7a7d2fdd6189ec026b63fad7ac9eb6583339659b4b6e422b97d"
     }
   },
   "core": {

@@ -4,9 +4,9 @@
     "SRankSentinel": {
       "repository": "SRankSentinel",
       "branch": "main",
-      "version": "0.8.4.3",
-      "commit": "affaec3c0bc9c5e6890cd75e219c1964bfbe3985",
-      "sha256": "ca7f1ebc6f4b55984912f977e0a39476dc60b99f52ff98ba92d6b59e36dee756"
+      "version": "0.8.4.4",
+      "commit": "93b5ad9ab2fc8c08295ee8410e680af23979a596",
+      "sha256": "aece6ef780fea1182bef45b915fd43e106ab1be708f27a95f56832fa73170ab1"
     },
     "ClassySentinel": {
       "repository": "ClassySentinel",
@@ -39,23 +39,23 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.24.0.1",
-      "commit": "c693a0c77567b4bab30b8dfb0586a547e002db58",
-      "sha256": "73c31fdbe6db105c823ac8325ea61d023ec7926ea1a25c059a23bc4b5df3964e"
+      "version": "0.24.0.2",
+      "commit": "a636bf5191da8cab33ba9e73cd160b321309b22a",
+      "sha256": "09237c9f173c8e0fd5b5ff84090f9cd6246153062825d91860dde8334b4825d3"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",
       "branch": "main",
-      "version": "0.1.1.5",
-      "commit": "682f912266f9e89f0ae4a3806b5091cd222744c2",
-      "sha256": "1609bb8127b78efbf8517df0f9a59d4186f40042ad83e3a2d4c36eae2728cf38"
+      "version": "0.1.1.6",
+      "commit": "a678bbc6d1e7f03f7e83290d8bedd21cbe63c955",
+      "sha256": "a3ed69c9a641d664fd884318b267b3cea9567e4efda52baed64c18e09721f6f3"
     },
     "SentinelLeves": {
       "repository": "SentinelLeves",
       "branch": "main",
-      "version": "0.3.1.7",
-      "commit": "37ac59aa3be17ae14eff011402d07faa3aadb9fb",
-      "sha256": "e0242bda951bacb6564bf0261b60a7e8751bec9643ec4b35498e88aaa027c95c"
+      "version": "0.3.1.8",
+      "commit": "893d682f651eb1cc8ee284c0d2c4009f9d299f71",
+      "sha256": "b4fbd55de8e8605262d921995f22a839b188be251b5a6bcfb97c9f45b47d4f3d"
     },
     "SentinelScheduler": {
       "repository": "Sentinel",
@@ -144,16 +144,16 @@
     "SentinelWorkshop": {
       "repository": "SentinelWorkshop",
       "branch": "main",
-      "version": "0.4.0.4",
-      "commit": "901a6331ea05f766a1d4579b8dc1ad58f0636799",
-      "sha256": "fce973d04512868d3dd25f42d8cb6849e22068ae06029a47c600f1f6f8a1c986"
+      "version": "0.4.0.5",
+      "commit": "27f7b7aaee893d7424cd068d203851fa2f9747e3",
+      "sha256": "6e51fea95eff3f04df8422f4a252063c2c031b46eb9ba2c7781161e579d5c661"
     },
     "SentinelAzure": {
       "repository": "SentinelAzure",
       "branch": "main",
-      "version": "0.3.0.1",
-      "commit": "a244a507b48c9b8c89e384ec88a8c3f7af872da3",
-      "sha256": "62d3ebcfd28d9c9210d965b4ddcc9f59f704020dce9bbe8a9cd84a97472c86d3"
+      "version": "0.3.0.2",
+      "commit": "89bcd629e831feb23efed3bbaeae36e5901d8a0a",
+      "sha256": "8d7ab839f2a9fa99563db20a81ea904342f94dad57ea6529277df268f1133ad9"
     },
     "SentinelPrism": {
       "repository": "SentinelPrism",
@@ -348,6 +348,23 @@
         "MarshalTitan.SentinelCore.UI.0.13.0.3.nupkg": {
           "sha256": "b10caf1b0139926778b401911138cfa0254672db81f1ae7b38601d51acd371f2",
           "sha512": "feEn0vxaWaWCgT0mXJY5EC/Ne277BsQpNqVo2q0zv8+euRavPvd7+s7iyoeILH8S18PGztciCcimGvGeq2AljQ=="
+        }
+      }
+    },
+    "v0.13.0.5": {
+      "commit": "909a92834812e8daa39aea9d6e51161ea3817f03",
+      "packages": {
+        "MarshalTitan.SentinelCore.0.13.0.5.nupkg": {
+          "sha256": "5a8ca9f3b140c4fabdd6d21f58b9d1219eac783db111a28dca621b07c819f202",
+          "sha512": "ezLlXDgwQxYrq1Ha143QJoF1PPGCB7mo5wg04TSwF3JHjDI/40u3wRbGXxJRZYZlt1UCYwYAe9o83Hrox7cenw=="
+        },
+        "MarshalTitan.SentinelCore.Dalamud.0.13.0.5.nupkg": {
+          "sha256": "f3e17868f34b7e80c9ef0a239707f94f7240d9c9c25eb056e30b59615bfa53fb",
+          "sha512": "nz5GqzZgVgGaK/1Ka4dFsbChjscinthEgSd4seTid1eE4v+CfV3Im+slCN6xbDK/NqLa0sccEYq9JuN6fsTCgw=="
+        },
+        "MarshalTitan.SentinelCore.UI.0.13.0.5.nupkg": {
+          "sha256": "d825273280dc75333c6449898d4d253ed0037faf30ab4fcdb8d73491046d89ef",
+          "sha512": "4syxI9lWskJfCXpD7SR360bzz/SVvS86DFeKnkhJKEVzbFhoU5ktQavkcm7CySbxSKSMehWvgqc4pM3o3RFgow=="
         }
       }
     }

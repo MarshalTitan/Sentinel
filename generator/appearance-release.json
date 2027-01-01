@@ -1,12 +1,12 @@
 {
-  "SRankSentinel": "0.8.4.3",
+  "SRankSentinel": "0.8.4.4",
   "ClassySentinel": "0.8.10.1",
   "SentinelProfiles": "0.2.5.1",
   "SentinelRelay": "0.5.0.23",
   "SentinelHUD": "0.8.15.2",
-  "SentinelHub": "0.24.0.1",
-  "SentinelTrain": "0.1.1.5",
-  "SentinelLeves": "0.3.1.7",
+  "SentinelHub": "0.24.0.2",
+  "SentinelTrain": "0.1.1.6",
+  "SentinelLeves": "0.3.1.8",
   "SentinelScheduler": "0.1.4.3",
   "SentinelRewind": "0.6.1.0",
   "SentinelDuo": "0.4.0.3",
@@ -19,7 +19,7 @@
   "SentinelGlamour": "0.2.0.2",
   "SentinelAtlas": "0.1.2.2",
   "SentinelExchange": "0.3.0.2",
-  "SentinelWorkshop": "0.4.0.4",
-  "SentinelAzure": "0.3.0.1",
+  "SentinelWorkshop": "0.4.0.5",
+  "SentinelAzure": "0.3.0.2",
   "SentinelPrism": "0.2.3.7"
 }

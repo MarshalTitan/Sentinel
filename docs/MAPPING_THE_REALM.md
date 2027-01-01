@@ -33,11 +33,30 @@ Hub's travel defaults apply to shared MTR travel calls. Local routes use the ini
 | Busy | Check the active owner, manual routes and any external providers. Finish the old trip before starting another. |
 | Failed or stalled | Verify the destination's floor, flight access and current objective. Retry the point route or use the owning workflow to rebuild an approved path. Use **Copy navigation report** or request a sanitized capture from Rewind. |
 
+## Blocked ground routes
+
+In Hub, run `/shub movement` and expand **Routes and recovery**. Set **Character defaults** or choose a movement plugin and enable **Use independent settings**. **Fly over blocked routes** starts on. To keep recovery on foot, switch off obstacle flight. Under `/shub navigation` → **Travel preferences**, allow automatic recovery and at least one retry. Existing limits on mounts, flight and dismounting still apply.
+
+On eligible ground trips the route owner checks alternative paths to either side when movement stalls or stops short. It checks both legs before moving and tries up to two ground detours within the retry limit. If those fail, eligible trips can mount outside combat, confirm takeoff, fly to a checked landing area, verify touchdown and dismount. The owner rechecks the original destination before interacting. Stop or pause the owning workflow to interrupt recovery.
+
+| Route owner | Where recovery applies |
+| --- | --- |
+| Leves | Local and worldwide approaches use Leves’ existing objective-aware detours and flight. Both the Leves and Hub switches must permit flight. |
+| Workshop | Gathering, vendors and field approaches. Appraiser and scrip desks use ground detours only. Exchange purchases handed to Workshop follow its settings. |
+| Azure | Field hunts and solo leveling. The final Celestium approach stays on foot. |
+| Train | Approved travel legs. Short access walks and mark approaches can detour on the ground. The train planner retains control of mark flight. |
+| S Rank | Ground travel to a report before the mark is found. Eligible zones already use flight. Parking, proximity and tag paths retain their special checks. |
+
+Exact landings, combat positioning, restricted waypoints, duty movement and other providers’ trips keep their own routing. An Atlas preview cannot start recovery. If no permitted route works, review the owning plugin’s status and move to clear ground before resuming.
+
 ## Developer and tester references
 
-Use the [shared Core controller](https://github.com/MarshalTitan/SentinelCore/blob/v0.10.0.0/docs/NAVIGATION.md) for new movement. The [native API](https://github.com/PunishXIV/MappingTheRealm/blob/2.0.0.0/IPC/MappingTheRealmIpc.cs) distinguishes route requests, queries and caller-specific cancellation. The [options](https://github.com/PunishXIV/MappingTheRealm/blob/2.0.0.0/IPC/MovementOptions.cs) apply to supported travel calls. Keep work on the framework thread and validate the actual arrival before interaction.
+Use the [shared Core controller](https://github.com/MarshalTitan/SentinelCore/blob/v0.13.0.5/docs/NAVIGATION.md) for new movement. The [native API](https://github.com/PunishXIV/MappingTheRealm/blob/2.0.0.0/IPC/MappingTheRealmIpc.cs) distinguishes route requests, queries and caller-specific cancellation. The [options](https://github.com/PunishXIV/MappingTheRealm/blob/2.0.0.0/IPC/MovementOptions.cs) apply to supported travel calls. Keep work on the framework thread and validate the actual arrival before interaction.
 
 ### Supervised client checks
+
+- Try a blocked ground approach in an unlocked flight zone. Check the detour or confirmed takeoff, landing and objective recheck. Repeat with flight disabled and in a ground-only area.
+- Pause during planning, interrupt a detour manually and change zones. Confirm stale paths cannot restart or take over a second workflow.
 
 - Use an idle client. Check missing, disabled, older and current MTR. Repeat with the compatibility bridge off, with vnavmesh absent and with both plugins loaded. Confirm that controls target the right owner and leave a manual MTR route alone.
 - Confirm ground arrival in a no-mount area, a flight-enabled route and a cave with overlapping floors. Include a first mesh build, interrupted mount or takeoff, an unreachable point and a zone transition while calculating. Check that pending work cannot act on the old zone.

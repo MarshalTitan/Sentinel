@@ -559,7 +559,8 @@
     },
     "SentinelHub:0.24.0.5": {
       "commit": "ba1b98ab6081b905e58d05da4205d186e7954659",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2027-01-01T22:30:17.990Z"
     }
   }
 }

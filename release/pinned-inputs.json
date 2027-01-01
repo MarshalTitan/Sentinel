@@ -38,10 +38,10 @@
       "coreCommit": "1b7aacefb6efcf696301beeaf52c243779736621"
     },
     "SentinelHub": {
-      "tag": "v0.24.0.3",
-      "commit": "9775ead09ff632f88eef2fb3f3ac30b4aa1d7376",
+      "tag": "v0.24.0.4",
+      "commit": "173165ebac83d6e7ed5635d398039c50776483c0",
       "workflow": "build.yml",
-      "job": 164748395612
+      "job": 164756867659
     },
     "SentinelRewind": {
       "tag": "v0.6.1.0",

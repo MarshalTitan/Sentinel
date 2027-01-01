@@ -39,9 +39,9 @@
     "SentinelHub": {
       "repository": "SentinelHub",
       "branch": "main",
-      "version": "0.24.0.4",
-      "commit": "173165ebac83d6e7ed5635d398039c50776483c0",
-      "sha256": "305f3e564425e213968a06096d134518b039127530b815655b0a32c3d6ce3d41"
+      "version": "0.24.0.5",
+      "commit": "4cc1280144111ea2de497d07226271f72ff9d95d",
+      "sha256": "604ca3bb58f1be09f71af17fa49720b15c37e2994b1c0a905eab47a573869e64"
     },
     "SentinelTrain": {
       "repository": "SentinelTrain-Releases",

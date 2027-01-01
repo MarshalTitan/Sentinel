@@ -20,8 +20,8 @@
     "sha256": "6ee4d9309497a6a1aab439ed058e6683a09ac698751d4bce9d471ee0e2d982fb"
   },
   "SentinelHub": {
-    "version": "0.24.0.1",
-    "sha256": "73c31fdbe6db105c823ac8325ea61d023ec7926ea1a25c059a23bc4b5df3964e"
+    "version": "0.24.0.2",
+    "sha256": "09237c9f173c8e0fd5b5ff84090f9cd6246153062825d91860dde8334b4825d3"
   },
   "SentinelTrain": {
     "version": "0.1.1.5",

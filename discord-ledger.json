@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "cursor": "c9aa08295781cac173cfabea76aeef49c10d62af",
+  "cursor": "ba1b98ab6081b905e58d05da4205d186e7954659",
   "baseline": {
     "SRankSentinel": "0.8.3.1",
     "ClassySentinel": "0.8.8.1",
@@ -556,6 +556,10 @@
       "commit": "c9aa08295781cac173cfabea76aeef49c10d62af",
       "status": "sent",
       "sentAt": "2027-01-01T21:51:03.602Z"
+    },
+    "SentinelHub:0.24.0.5": {
+      "commit": "ba1b98ab6081b905e58d05da4205d186e7954659",
+      "status": "queued"
     }
   }
 }

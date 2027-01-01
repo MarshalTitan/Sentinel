@@ -534,7 +534,8 @@
     },
     "SentinelLeves:0.3.1.8": {
       "commit": "235ef3a7c55f5ac5cd0e376e657e99f67b84ea90",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2027-01-01T20:01:09.416Z"
     },
     "SentinelWorkshop:0.4.0.5": {
       "commit": "235ef3a7c55f5ac5cd0e376e657e99f67b84ea90",

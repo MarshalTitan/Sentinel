@@ -514,7 +514,8 @@
     },
     "SentinelLeves:0.3.1.7": {
       "commit": "329d4bc55192f0986c5b1095cfdaf6fc519e3145",
-      "status": "pending"
+      "status": "sent",
+      "sentAt": "2027-01-01T19:40:48.075Z"
     }
   }
 }
